@@ -5,7 +5,7 @@
   /* Fotos recortadas: la imagen va en absolute, adelante (z-index), dentro de un contenedor del mismo color del fondo; se ve completa */
   .portada-foto, .promo-foto { position: relative; isolation: isolate; align-self: end; justify-self: center; max-width: 100%; }
   .portada-foto { aspect-ratio: 1200 / 977; width: min(100%, calc(50svh * 1200 / 977)); background: var(--color-fondo); }
-  .promo-foto { aspect-ratio: 837 / 940; width: min(100%, 440px, calc(60svh * 837 / 940)); background: transparent; order: 2; }
+  .promo-foto { aspect-ratio: 1000 / 896; width: min(100%, 560px, calc(55svh * 1000 / 896)); background: transparent; order: 2; }
   /* Fondo como el banner de marca: degradé blanco → lila del banner con contornos suaves */
   .promo-fondo { background: linear-gradient(180deg, #fdfcff 0%, #f3effd 45%, #dcdcfb 100%); }
   .promo-linea { position: absolute; pointer-events: none; border: 26px solid rgba(0, 76, 198, 0.07); border-radius: 56px; transform: skewX(-24deg); }
@@ -16,6 +16,6 @@
   @media (min-width: 640px) and (max-width: 1023.98px) and (min-aspect-ratio: 5/4) { .portada-foto { width: min(100%, calc(38svh * 1200 / 977)); } }
   @media (min-width: 1024px) {
     .portada-foto { width: min(100%, calc(min(78svh, 760px) * 1200 / 977)); justify-self: end; }
-    .promo-foto { order: 0; width: min(100%, calc(min(660px, 76svh) * 837 / 940)); justify-self: start; }
+    .promo-foto { order: 0; width: min(100%, calc(min(660px, 76svh) * 1000 / 896)); justify-self: start; }
   }
 }

@@ -1,7 +1,7 @@
 /* Textos con degradado de la marca para palabras destacadas en fondos oscuros */
 @utility degradado-1 {
-  @apply bg-gradient-to-r from-rosa via-rojo to-rojo bg-clip-text text-transparent;
+  @apply bg-linear-to-r from-rosa via-rojo to-rojo bg-clip-text text-transparent;
 }
 @utility degradado-2 {
-  @apply bg-gradient-to-r from-lila-claro via-white to-lila-claro bg-clip-text text-transparent;
+  @apply bg-linear-to-r from-lila-claro via-white to-lila-claro bg-clip-text text-transparent;
 }

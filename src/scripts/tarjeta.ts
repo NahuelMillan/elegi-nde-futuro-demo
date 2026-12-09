@@ -20,7 +20,7 @@ export interface Extra { razon?: string; chips?: string[]; comparar?: boolean; e
 
 export function tarjeta(c: CarreraCliente, x: Extra = {}) {
   const chips = (x.chips || []).map((t) => `<span class="rounded-full bg-violeta-claro px-2.5 py-1 text-[11px] font-bold text-violeta">${esc(t)}</span>`).join('');
-  return `<article class="relative flex flex-col rounded-[32px] bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(101,68,255,0.18)]">
+  return `<article class="relative flex flex-col rounded-4xl bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(101,68,255,0.18)]">
     <div class="flex flex-wrap items-center gap-2">
       <span class="rounded-full bg-violeta-claro px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-violeta">Universidad ${c.tipo === 'Pública' ? 'pública' : 'privada'}</span>
       ${c.patrocinado ? '<span class="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-amber-800">Patrocinado</span>' : ''}

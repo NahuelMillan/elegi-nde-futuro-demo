@@ -69,7 +69,7 @@ export function iniciarTest(raiz: HTMLElement = document.body) {
     const perfil = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 } as Record<Letra, number>;
     PREGUNTAS.forEach(([l], k) => (perfil[l] += resp[k] ?? 0));
     const orden = (Object.keys(perfil) as Letra[]).sort((a, b) => perfil[b] - perfil[a]);
-    $('[data-perfil]').innerHTML = orden.map((l, k) => `<div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl ${k < 2 ? 'bg-violeta text-white' : 'bg-white/10 text-white'} font-black">${l}</span><span class="w-28 text-sm font-semibold">${LETRAS[l]}</span><span class="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10"><span class="block h-full rounded-full bg-gradient-to-r from-azul to-rojo" style="width:${(perfil[l] / 4) * 100}%"></span></span></div>`).join('');
+    $('[data-perfil]').innerHTML = orden.map((l, k) => `<div class="flex items-center gap-3"><span class="grid size-9 place-items-center rounded-xl ${k < 2 ? 'bg-violeta text-white' : 'bg-white/10 text-white'} font-black">${l}</span><span class="w-28 text-sm font-semibold">${LETRAS[l]}</span><span class="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10"><span class="block h-full rounded-full bg-linear-to-r from-azul to-rojo" style="width:${(perfil[l] / 4) * 100}%"></span></span></div>`).join('');
     $('[data-titulo-perfil]').textContent = `${LETRAS[orden[0]]} e ${LETRAS[orden[1]]}`;
     const rec = recomendar(perfil, ctx, datos).slice(0, 6);
     $('[data-recomendadas]').innerHTML = rec.map((r) => tarjeta(r.c, { razon: r.razon, chips: r.chips })).join('');

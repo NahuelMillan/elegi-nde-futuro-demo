@@ -7,7 +7,7 @@ const e = ESTADOS[estado];
 const orden: Estado[] = ['verde', 'amarillo', 'naranja', 'gris'];
 ---
 {grande ? (
-  <div class="flex flex-col gap-4 rounded-[28px] bg-white p-5 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 sm:flex-row sm:gap-5 sm:rounded-[32px] sm:p-6">
+  <div class="flex flex-col gap-4 rounded-[28px] bg-white p-5 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 sm:flex-row sm:gap-5 sm:rounded-4xl sm:p-6">
     <div class="flex flex-row gap-2 self-start rounded-2xl bg-marino p-2.5 sm:flex-col" aria-hidden="true">
       {orden.map((o) => <span class:list={['size-6 rounded-full', o === estado ? ESTADOS[o].clase : 'bg-white/15']}></span>)}
     </div>

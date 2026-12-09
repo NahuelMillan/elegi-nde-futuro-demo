@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DEPARTAMENTOS, MODALIDADES, RUTAS, paraCliente } from '../../data/carreras';
+
+const datos = JSON.stringify(paraCliente());
+const sel = 'w-full rounded-xl border border-gray-200 bg-fondo px-4 py-3 font-semibold focus:border-violeta focus:outline-none focus:ring-4 focus:ring-violeta/20';
+---
+<Base titulo="Test vocacional gratis: descubrí qué estudiar en Paraguay" activa="test" descripcion="Test vocacional RIASEC gratuito para jóvenes de Paraguay, con recomendaciones de carreras habilitadas.">
+  <script type="application/json" id="datos" set:html={datos}></script>
+  <section class="bg-gradient-to-b from-[#f7f6fe] to-fondo px-5 pb-10 pt-16 text-center">
+    <h1 class="text-5xl font-black uppercase italic tracking-tight md:text-6xl">Test <span class="text-violeta">vocacional</span> gratis</h1>
+    <p class="mx-auto mt-5 max-w-2xl text-gris">Descubrí qué te apasiona. Doce preguntas basadas en el modelo RIASEC y cuatro sobre tu situación. Con eso cruzamos las carreras habilitadas por el CONES y te mostramos las que podés cursar, con su semáforo de calidad.</p>
+  </section>
+
+  <div class="mx-auto max-w-4xl px-5">
+    <a href={RUTAS.inicio} class="inline-flex items-center gap-2 rounded-full border border-violeta/30 px-4 py-1.5 text-xs font-bold text-violeta">← Volver</a>
+    <div id="test" class="mt-6 scroll-mt-28 rounded-[40px] bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 sm:p-10">
+      <!-- 1 · preguntas -->
+      <section data-paso="preguntas">
+        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-gris">
+          <span data-cuenta>Pregunta 1 de 12</span>
+          <button type="button" data-volver class="rounded-full px-3 py-1 hover:bg-fondo disabled:opacity-30">← Anterior</button>
+        </div>
+        <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-fondo"><div data-barra class="h-full w-0 rounded-full bg-gradient-to-r from-azul to-rojo transition-all duration-500"></div></div>
+        <p data-texto class="mt-10 min-h-[5rem] text-center text-3xl font-black uppercase italic leading-tight tracking-tight md:text-4xl"></p>
+        <div data-opciones class="mt-8 grid gap-3 sm:grid-cols-3"></div>
+      </section>
+
+      <!-- 2 · contexto: ordena, nunca excluye (RN-06) -->
+      <section data-paso="contexto" class="hidden">
+        <h2 class="text-center text-3xl font-black uppercase italic tracking-tight">¡Listo! Contanos de vos</h2>
+        <p class="mt-2 text-center text-gris">Solo lo usamos para ordenar las recomendaciones. Ninguna carrera queda afuera por tus respuestas.</p>
+        <form data-contexto class="mt-8 grid gap-5 sm:grid-cols-2">
+          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">¿Dónde querés estudiar?</span>
+            <select name="departamento" class={sel}><option value="no-se">No lo sé</option>{DEPARTAMENTOS.map((d) => <option>{d}</option>)}</select></label>
+          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Modalidad preferida</span>
+            <select name="modalidad" class={sel}><option value="no-se">No lo sé</option>{MODALIDADES.map((m) => <option>{m}</option>)}</select></label>
+          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Tipo de colegio</span>
+            <select name="colegio" class={sel}><option value="no-se">No lo sé</option><option value="publico">Público</option><option value="subvencionado">Subvencionado</option><option value="privado">Privado</option></select></label>
+          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Presupuesto mensual</span>
+            <select name="presupuesto" class={sel}><option value="no-se">No lo sé</option><option value="0">Necesito que sea sin arancel</option><option value="1000000">Hasta Gs. 1.000.000</option><option value="1500000">Hasta Gs. 1.500.000</option><option value="99999999">Más de Gs. 1.500.000</option></select></label>
+          <button class="rounded-xl bg-rojo px-6 py-4 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30 transition hover:bg-marino sm:col-span-2">Ver mis carreras</button>
+        </form>
+      </section>
+
+      <!-- 3 · resultados -->
+      <section data-paso="resultados" class="hidden">
+        <div class="grid gap-6 rounded-[28px] bg-noche p-6 text-white md:grid-cols-[1fr_1.2fr] md:p-8">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-lila-claro">Tu perfil</p>
+            <h2 class="mt-2 text-4xl font-black uppercase italic leading-none tracking-tight degradado-2" data-titulo-perfil></h2>
+            <p class="mt-4 text-white/70">El modelo RIASEC de Holland agrupa los intereses en seis tipos. Tus dos más fuertes guían las recomendaciones.</p>
+          </div>
+          <div data-perfil class="grid gap-2.5 [&_.text-sm]:text-white"></div>
+        </div>
+        <div class="mt-10 flex flex-wrap items-end justify-between gap-3">
+          <h3 class="text-3xl font-black uppercase italic tracking-tight">Carreras para <span class="text-violeta">vos</span></h3>
+          <button type="button" data-reiniciar class="text-xs font-extrabold uppercase tracking-widest text-violeta hover:underline">Repetir el test</button>
+        </div>
+        <p class="mt-1 text-sm text-gris">Solo carreras habilitadas por el CONES. El patrocinio de una institución no cambia este orden.</p>
+        <div data-recomendadas class="mt-6 grid gap-5 sm:grid-cols-2"></div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { iniciarTest } from '../../scripts/test';
+  iniciarTest(document.getElementById('test')!);
+</script>

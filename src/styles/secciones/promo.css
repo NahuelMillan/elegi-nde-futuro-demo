@@ -1,0 +1,11 @@
+/* "¿Ya sabés qué querés estudiar?": tipografía fluida que se adapta al ancho */
+.promo-t1 { font-size: clamp(2rem, 7.5vw, 4rem); }
+.promo-t2 { font-size: clamp(2.6rem, 11vw, 6rem); white-space: nowrap; }
+.promo-t3 { font-size: clamp(2.3rem, 9vw, 5rem); }
+.promo-p { font-size: clamp(1rem, 0.7rem + 1.2vw, 1.5rem); }
+@media (min-width: 1024px) {
+  .promo-alto { min-height: calc(100svh - var(--cabecera, 100px)); }
+  .promo-t1 { font-size: clamp(2.6rem, 4vw, 4.5rem); }
+  .promo-t2 { font-size: clamp(3.6rem, 6.2vw, 6.5rem); }
+  .promo-t3 { font-size: clamp(3.2rem, 5vw, 6rem); }
+}

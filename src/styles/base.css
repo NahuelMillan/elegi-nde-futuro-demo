@@ -1,0 +1,13 @@
+/* Estilos base del documento */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-medium text-tinta antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+
+/* Evita que algo empuje la página hacia los lados en pantallas chicas */
+html, body { overflow-x: clip; }
+
+/* Armonía Paraguay: franja tricolor (rojo · blanco · azul) bajo la cabecera y sobre el pie */
+.franja-py { height: 6px; background: linear-gradient(to bottom, var(--color-rojo) 0 33.34%, #fff 33.34% 66.67%, var(--color-azul) 66.67% 100%); }
+footer .franja-py { height: 9px; }

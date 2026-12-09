@@ -1,0 +1,26 @@
+---
+// Versión estática de la tarjeta; la del navegador está en src/scripts/tarjeta.ts.
+import Semaforo from './Semaforo.astro';
+import { RUTAS, type CarreraCliente } from '../data/carreras';
+
+interface Props { c: CarreraCliente }
+const { c } = Astro.props;
+const arancel = c.arancelMensual === 0 ? 'Sin arancel' : `Gs. ${c.arancelMensual.toLocaleString('es-PY')}`;
+---
+<article class="relative flex flex-col rounded-[32px] bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_25px_60px_rgba(101,68,255,0.18)]">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="rounded-full bg-violeta-claro px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-violeta">Universidad {c.tipo === 'Pública' ? 'pública' : 'privada'}</span>
+    {c.patrocinado && <span class="rounded-full bg-amber-100 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-amber-800">Patrocinado</span>}
+  </div>
+  <h3 class="mt-4 text-2xl font-black uppercase italic leading-none tracking-tight text-violeta">{c.nombre}</h3>
+  <div class="mt-4 flex items-center gap-3 rounded-2xl bg-fondo p-3">
+    <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-sm font-black text-tinta ring-1 ring-black/5">{c.sigla}</span>
+    <div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-gris">Impartido por</p><p class="truncate text-sm font-extrabold uppercase text-tinta">{c.institucionNombre}</p></div>
+  </div>
+  <div class="mt-3"><Semaforo estado={c.estado} fechaConsulta={c.fechaConsulta} /></div>
+  <div class="mt-3 grid grid-cols-2 gap-2">
+    <div class="rounded-2xl p-3 ring-1 ring-black/5"><p class="text-[10px] font-bold uppercase tracking-widest text-gris">Arancel mensual</p><p class="mt-1 text-sm font-black">{arancel}</p></div>
+    <div class="rounded-2xl bg-marino p-3 text-white"><p class="text-[10px] font-bold uppercase tracking-widest text-white/60">{c.ciudad}</p><p class="mt-1 text-sm font-black">{c.duracion} años · {c.modalidad}</p></div>
+  </div>
+  <a href={RUTAS.carrera(c.slug)} class="mt-5 rounded-full bg-violeta-claro py-2.5 text-center text-xs font-extrabold uppercase tracking-widest text-violeta after:absolute after:inset-0">Ver detalles ↗</a>
+</article>

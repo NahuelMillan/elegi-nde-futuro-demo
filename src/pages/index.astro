@@ -1,0 +1,25 @@
+---
+// Página de inicio: solo compone secciones. El contenido vive en src/data/inicio.ts.
+import Base from '../layouts/Base.astro';
+import Portada from '../components/inicio/Portada.astro';
+import CarrerasDestacadas from '../components/inicio/CarrerasDestacadas.astro';
+import ArancelCero from '../components/inicio/ArancelCero.astro';
+import Herramientas from '../components/inicio/Herramientas.astro';
+import PromoTest from '../components/inicio/PromoTest.astro';
+import SemaforoExplicado from '../components/inicio/SemaforoExplicado.astro';
+import PreguntasFrecuentes from '../components/inicio/PreguntasFrecuentes.astro';
+---
+<Base titulo="Orientación vocacional y carreras en Paraguay" activa="inicio">
+  <Portada />
+  <CarrerasDestacadas />
+  <ArancelCero />
+  <Herramientas />
+  <PromoTest />
+  <SemaforoExplicado />
+  <PreguntasFrecuentes />
+</Base>
+
+<script>
+  import { iniciarPaginaInicio } from '../scripts/inicio';
+  iniciarPaginaInicio();
+</script>

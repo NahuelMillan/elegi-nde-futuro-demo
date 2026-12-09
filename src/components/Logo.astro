@@ -1,0 +1,11 @@
+---
+// Logo oficial de Elige Tu Futuro Paraguay (kit de marca ETF_PY).
+interface Props { claro?: boolean; clase?: string }
+const { claro = false, clase = 'h-12 w-auto' } = Astro.props;
+---
+<img
+  src={claro ? '/marca/logo-etf-py-blanco.svg' : '/marca/logo-etf-py.svg'}
+  alt="Elegí tu futuro Paraguay"
+  width="250" height="150"
+  class={clase}
+/>

@@ -1,0 +1,60 @@
+---
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/900-italic.css';
+import '@fontsource/montserrat/500.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { RUTAS } from '../data/carreras';
+
+interface Props { titulo: string; descripcion?: string; activa?: 'inicio' | 'test' | 'buscador' }
+const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay. Test vocacional, buscador y semáforo regulatorio.', activa } = Astro.props;
+const nav = [
+  { id: 'test', href: RUTAS.test, texto: 'Test vocacional' },
+  { id: 'buscador', href: RUTAS.buscador, texto: 'Carreras' },
+  { id: 'arancel', href: '/#arancel-cero', texto: 'Arancel Cero' },
+  { id: 'faq', href: '/#preguntas', texto: 'Preguntas' },
+];
+---
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#161766" />
+    <link rel="icon" type="image/svg+xml" href="/marca/favicon-32.svg" />
+    <title>{titulo} · Elige Tu Futuro Paraguay</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:locale" content="es_PY" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body class="min-h-screen bg-fondo">
+    <p class="bg-rojo px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-widest text-white">Demo · instituciones y estados regulatorios ficticios</p>
+    <header class="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+      <div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5">
+        <a href={RUTAS.inicio} aria-label="Elige Tu Futuro Paraguay, inicio"><Logo clase="h-14 w-auto sm:h-[64px]" /></a>
+        <nav class="hidden items-center gap-1 md:flex">
+          {nav.map((n) => (
+            <a href={n.href} class:list={['rounded-full px-4 py-2 text-[13px] font-bold uppercase tracking-wide transition hover:bg-violeta/5', activa === n.id ? 'text-violeta' : 'text-gray-600']}>{n.texto}</a>
+          ))}
+        </nav>
+        <a href={RUTAS.buscador} class="inline-flex items-center gap-2 rounded-xl bg-rojo px-5 py-3 text-[13px] font-extrabold uppercase tracking-wide text-white transition hover:bg-marino">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>Explorar
+        </a>
+      </div>
+      <div class="franja-py" aria-hidden="true"></div>
+    </header>
+    <main><slot /></main>
+    <footer class="mt-24 bg-noche text-white">
+      <div class="franja-py" aria-hidden="true"></div>
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div class="space-y-4"><Logo claro clase="h-16 w-auto" /><p class="max-w-xs text-sm text-white/60">La plataforma gratuita que te ayuda a elegir tu carrera en Paraguay.</p></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-widest">Herramientas</p><ul class="mt-4 space-y-2.5 text-sm text-white/60"><li><a href={RUTAS.test} class="hover:text-white">Test vocacional</a></li><li><a href={RUTAS.buscador} class="hover:text-white">Buscador de carreras</a></li><li><a href="/#semaforo" class="hover:text-white">Semáforo regulatorio</a></li></ul></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-widest">Información</p><ul class="mt-4 space-y-2.5 text-sm text-white/60"><li><a href="/#arancel-cero" class="hover:text-white">Arancel Cero</a></li><li><a href="/#preguntas" class="hover:text-white">Preguntas frecuentes</a></li><li><span>Política de privacidad</span></li></ul></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-widest">Un proyecto de</p><span class="mt-4 inline-block rounded-xl bg-white p-2.5"><img src="/ipg.png" alt="IPG · Instituto Profesional de la Universidad Autónoma de Chile" class="h-9 w-auto" /></span></div>
+      </div>
+      <div class="border-t border-white/10 px-5 py-6 text-center"><p class="text-xs text-white/40">2026 Elige Tu Futuro Paraguay · Demo de la versión paraguaya de EligeTuFuturo.cl</p><p class="mt-2 text-sm font-semibold text-white/80">Demo by Nahuel Millán - Nayely Soto</p></div>
+    </footer>
+  </body>
+</html>

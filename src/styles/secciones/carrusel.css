@@ -1,0 +1,10 @@
+/* Carrusel de carreras destacadas */
+@layer components {
+  .pista { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 4px 28px; }
+  .pista::-webkit-scrollbar { display: none; }
+  .diapo { flex: 0 0 86%; scroll-snap-align: start; display: flex; }
+  .diapo > * { flex: 1; }
+  @media (min-width: 640px) { .diapo { flex-basis: calc((100% - 1.5rem) / 2); } }
+  @media (min-width: 1024px) { .diapo { flex-basis: calc((100% - 3rem) / 3); } }
+  @media (prefers-reduced-motion: reduce) { .pista { scroll-behavior: auto; } }
+}

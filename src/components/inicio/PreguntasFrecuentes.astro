@@ -1,0 +1,27 @@
+---
+// Preguntas frecuentes en acordeón (scripts/inicio/acordeon.ts).
+import { PREGUNTAS_FRECUENTES } from '../../data/inicio';
+---
+<section id="preguntas" class="mx-auto max-w-4xl scroll-mt-24 px-4 pt-16 sm:px-5 sm:pt-24">
+  <h2 class="faq-titulo text-center font-black uppercase italic leading-none tracking-tight text-tinta">Preguntas <span class="text-rojo">frecuentes</span></h2>
+  <div class="mt-6 space-y-3 sm:mt-10">
+    {PREGUNTAS_FRECUENTES.map(({ pregunta, respuesta }, indice) => {
+      const idRespuesta = `faq-${indice}`;
+      return (
+        <div class="faq-item rounded-2xl bg-white ring-1 ring-black/5" data-faq>
+          <button type="button" class="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5" aria-expanded="false" aria-controls={idRespuesta}>
+            <span class="faq-pregunta min-w-0 flex-1 text-[15px] font-bold leading-snug sm:text-lg">{pregunta}</span>
+            <span class="faq-mas grid size-8 shrink-0 place-items-center rounded-full bg-violeta-claro text-azul sm:size-9">
+              <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </span>
+          </button>
+          <div id={idRespuesta} class="faq-resp">
+            <div class="overflow-hidden">
+              <p class="px-4 pb-4 text-sm leading-relaxed text-gris sm:px-6 sm:pb-6 sm:text-base">{respuesta}</p>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>

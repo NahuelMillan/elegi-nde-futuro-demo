@@ -1,0 +1,15 @@
+/* Herramientas: entran al hacer scroll y reaccionan al pasar el mouse */
+@layer components {
+  .aparece { opacity: 0; transform: translateY(32px) scale(.97); transition: opacity .6s cubic-bezier(.2,.8,.25,1), transform .7s cubic-bezier(.2,.8,.25,1), box-shadow .35s; transition-delay: calc(var(--i, 0) * 90ms); }
+  .aparece.visible { opacity: 1; transform: none; }
+  .herr.visible:hover { transform: translateY(-8px); box-shadow: 0 28px 60px rgba(0, 76, 198, .18); transition-delay: 0s; }
+  .herr-ic { transition: transform .4s cubic-bezier(.2,.8,.25,1), box-shadow .3s; }
+  .herr:hover .herr-ic { transform: rotate(-10deg) scale(1.15); box-shadow: 0 10px 24px rgba(255, 25, 53, 0.25); }
+  .herr.visible .herr-ic { animation: rebote .7s cubic-bezier(.2,.8,.25,1) both; animation-delay: calc(var(--i, 0) * 90ms + .25s); }
+  @keyframes rebote { 0% { transform: scale(.4) rotate(-20deg); } 60% { transform: scale(1.15) rotate(6deg); } 100% { transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aparece { opacity: 1; transform: none; transition: none; }
+    .herr.visible .herr-ic { animation: none; }
+  }
+}

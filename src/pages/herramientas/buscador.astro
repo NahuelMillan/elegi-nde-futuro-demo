@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DEPARTAMENTOS, ESTADOS, MODALIDADES, paraCliente, type Estado } from '../../data/carreras';
+
+const datos = JSON.stringify(paraCliente());
+const sel = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-violeta focus:outline-none focus:ring-4 focus:ring-violeta/20';
+const estados = Object.keys(ESTADOS) as Estado[];
+---
+<Base titulo="Buscador de carreras en Paraguay" activa="buscador" descripcion="Buscá y compará carreras en Paraguay por departamento, modalidad y estado regulatorio.">
+  <script type="application/json" id="datos" set:html={datos}></script>
+  <section class="relative overflow-hidden bg-noche px-6 pb-20 pt-16 text-center">
+    <div class="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-lila/30 blur-3xl"></div>
+    <h1 class="relative text-5xl font-black uppercase italic leading-none tracking-tight text-white md:text-6xl">Buscador de <span class="degradado-1">carreras</span></h1>
+    <p class="relative mx-auto mt-4 max-w-2xl text-white/70">Filtrá por departamento, modalidad y semáforo regulatorio. Elegí hasta 4 para compararlas lado a lado.</p>
+  </section>
+
+  <div id="buscador" class="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[280px_1fr]">
+    <aside class="space-y-5 rounded-[28px] bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.06)] ring-1 ring-black/5 lg:sticky lg:top-28 lg:self-start">
+      <label class="block space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Buscar</span><input data-f="q" type="search" placeholder="Carrera, institución o ciudad" class={sel} /></label>
+      <label class="block space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Departamento</span><select data-f="dep" class={sel}><option value="">Todos</option>{DEPARTAMENTOS.map((d) => <option>{d}</option>)}</select></label>
+      <label class="block space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Modalidad</span><select data-f="mod" class={sel}><option value="">Todas</option>{MODALIDADES.map((m) => <option>{m}</option>)}</select></label>
+      <fieldset class="space-y-2"><legend class="mb-2 text-xs font-extrabold uppercase tracking-widest text-gris">Semáforo</legend>
+        {estados.map((e) => (
+          <label class="flex cursor-pointer items-center gap-2.5 text-sm font-semibold"><input data-f="estado" type="checkbox" value={e} checked class="size-4 accent-violeta" /><span class:list={['size-3 rounded-full', ESTADOS[e].clase]}></span>{ESTADOS[e].corto}</label>
+        ))}
+      </fieldset>
+      <label class="flex cursor-pointer items-center gap-2.5 rounded-xl bg-violeta-claro p-3 text-sm font-bold text-violeta"><input data-f="pub" type="checkbox" class="size-4 accent-violeta" />Solo universidades públicas</label>
+      <p class="text-xs text-gris">Las carreras sin habilitación del CONES no se publican.</p>
+    </aside>
+
+    <div>
+      <p data-total class="text-xs font-extrabold uppercase tracking-widest text-gris"></p>
+      <div data-resultados class="mt-4 grid gap-5 sm:grid-cols-2"></div>
+      <div data-tabla class="mt-10 hidden scroll-mt-28 overflow-x-auto rounded-[28px] bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.06)] ring-1 ring-black/5"><h2 class="mb-4 text-3xl font-black uppercase italic tracking-tight">Compará</h2><table class="w-full min-w-[640px]"></table></div>
+    </div>
+
+    <div data-bandeja class="fixed inset-x-0 bottom-4 z-40 mx-auto hidden w-[min(92%,560px)] rounded-2xl bg-noche p-3 pl-5 text-white shadow-2xl ring-1 ring-white/10">
+      <div class="flex items-center gap-3">
+        <span data-n class="mr-auto text-sm font-bold"></span>
+        <span data-max class="hidden text-xs text-amber-300">Máximo 4</span>
+        <button type="button" data-limpiar class="rounded-full px-3 py-2 text-xs font-bold uppercase tracking-widest text-white/60 hover:text-white">Limpiar</button>
+        <button type="button" data-ver class="rounded-xl bg-rojo px-4 py-2 text-xs font-extrabold uppercase tracking-widest">Comparar</button>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { iniciarBuscador } from '../../scripts/buscador';
+  iniciarBuscador(document.getElementById('buscador')!);
+</script>

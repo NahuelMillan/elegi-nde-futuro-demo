@@ -1,0 +1,13 @@
+---
+// Flecha circular del carrusel. `direccion` define el ícono y el atributo que lee scripts/inicio/carrusel.ts.
+interface Props {
+  direccion: 'anterior' | 'siguiente';
+}
+const { direccion } = Astro.props;
+const esAnterior = direccion === 'anterior';
+const trazo = esAnterior ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6';
+const atributo = esAnterior ? { 'data-ant': '' } : { 'data-sig': '' };
+---
+<button type="button" {...atributo} aria-label={esAnterior ? 'Carrera anterior' : 'Carrera siguiente'} class="grid size-11 place-items-center rounded-full bg-white text-tinta shadow-md ring-1 ring-black/5 transition hover:bg-rojo hover:text-white">
+  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={trazo} /></svg>
+</button>

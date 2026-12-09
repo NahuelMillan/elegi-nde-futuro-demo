@@ -1,0 +1,21 @@
+/* Portada y fotos recortadas (portada y promo) */
+@layer components {
+  /* Portada: ocupa el alto de la pantalla menos la cabecera fija y el aviso de demo */
+  .portada-alto { min-height: calc(100svh - var(--cabecera, 100px)); }
+  /* Fotos recortadas: la imagen va en absolute, adelante (z-index), dentro de un contenedor del mismo color del fondo; se ve completa */
+  .portada-foto, .promo-foto { position: relative; isolation: isolate; align-self: end; justify-self: center; max-width: 100%; }
+  .portada-foto { aspect-ratio: 1200 / 977; width: min(100%, calc(50svh * 1200 / 977)); background: var(--color-fondo); }
+  .promo-foto { aspect-ratio: 837 / 940; width: min(100%, 440px, calc(60svh * 837 / 940)); background: transparent; order: 2; }
+  /* Fondo como el banner de marca: degradé blanco → lila del banner con contornos suaves */
+  .promo-fondo { background: linear-gradient(180deg, #fdfcff 0%, #f3effd 45%, #dcdcfb 100%); }
+  .promo-linea { position: absolute; pointer-events: none; border: 26px solid rgba(0, 76, 198, 0.07); border-radius: 56px; transform: skewX(-24deg); }
+  .promo-linea-1 { left: -6%; top: 22%; width: 52%; height: 38%; }
+  .promo-linea-2 { left: 30%; top: 70%; width: 30%; height: 50%; }
+  .recorte { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 24px 30px rgba(22, 23, 102, 0.18)); }
+  @media (min-width: 640px) and (max-width: 1023.98px) and (max-aspect-ratio: 5/4) { .portada-foto { width: min(100%, calc(46svh * 1200 / 977)); } }
+  @media (min-width: 640px) and (max-width: 1023.98px) and (min-aspect-ratio: 5/4) { .portada-foto { width: min(100%, calc(38svh * 1200 / 977)); } }
+  @media (min-width: 1024px) {
+    .portada-foto { width: min(100%, calc(min(78svh, 760px) * 1200 / 977)); justify-self: end; }
+    .promo-foto { order: 0; width: min(100%, calc(min(660px, 76svh) * 837 / 940)); justify-self: start; }
+  }
+}

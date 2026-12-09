@@ -1,0 +1,16 @@
+/* Preguntas frecuentes: acordeón responsivo con la paleta de la marca */
+.faq-titulo { font-size: clamp(2rem, 7vw, 3.5rem); }
+.faq-item { position: relative; overflow: hidden; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.faq-item button { cursor: pointer; outline: none; }
+.faq-item::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--color-rojo); transform: scaleY(0); transform-origin: top; transition: transform .35s ease; }
+.faq-pregunta { transition: color .3s ease; }
+.faq-mas { transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .3s ease, color .3s ease; }
+.faq-resp { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s ease, opacity .3s ease; }
+.faq-item:hover, .faq-item:focus-within { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 76, 198, 0.12); }
+.faq-item:hover .faq-mas { background-color: var(--color-azul); color: #fff; }
+.faq-item.abierto { box-shadow: 0 18px 40px rgba(0, 76, 198, 0.16); }
+.faq-item.abierto::before { transform: scaleY(1); }
+.faq-item.abierto .faq-pregunta { color: var(--color-azul); }
+.faq-item.abierto .faq-mas { background-color: var(--color-rojo); color: #fff; transform: rotate(45deg); }
+.faq-item.abierto .faq-resp { grid-template-rows: 1fr; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .faq-item, .faq-mas, .faq-resp { transition: none; } .faq-item:hover, .faq-item:focus-within { transform: none; } }

@@ -1,0 +1,28 @@
+/* Kit de marca Elige Tu Futuro Paraguay (ETF_PY)
+   Fondos #EDEDFF · Principal #FF1935 y #004CC6 · Secundario #161766 · Textos #2A0056
+   Tonos claros (Logos.aic, Adobe CC): rosa #FF7F8F y celeste #3B73FD.
+   Títulos: Poppins Black Italic · Subtítulos: Poppins Bold · Desarrollo: Montserrat.
+   Alias heredados (lila, violeta, noche, uva...) apuntan a la paleta oficial para no romper clases existentes. */
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-rojo: #ff1935;
+  --color-azul: #004cc6;
+  --color-marino: #161766;
+  --color-rosa: #ff7f8f;
+  --color-celeste: #3b73fd;
+  --color-lila: #3b73fd;
+  --color-lila-claro: #ff7f8f;
+  --color-violeta: #004cc6;
+  --color-violeta-2: #3b73fd;
+  --color-violeta-claro: #e3e8fb;
+  --color-tinta: #2a0056;
+  --color-noche: #161766;
+  --color-uva: #2a0056;
+  --color-fondo: #ededff;
+  --color-gris: #5b5478;
+  --color-sema-verde: #138a63;
+  --color-sema-amarillo: #c98a0b;
+  --color-sema-naranja: #d9641a;
+  --color-sema-gris: #8a93a8;
+}

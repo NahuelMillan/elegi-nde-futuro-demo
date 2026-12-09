@@ -1,0 +1,29 @@
+---
+// Portada a pantalla completa: título, accesos rápidos y foto recortada del kit de marca.
+import { ACCESOS_RAPIDOS, rutaIcono } from '../../data/inicio';
+---
+<section class="overflow-hidden bg-fondo">
+  <div class="portada-alto mx-auto grid max-w-7xl grid-rows-[auto_1fr] items-center gap-6 px-5 pt-6 lg:grid-cols-2 lg:grid-rows-1 lg:gap-10 lg:pt-10">
+    <div>
+      <h1 class="flex flex-col items-start gap-2 font-black uppercase italic leading-[0.9] tracking-tight sm:gap-3">
+        <span class="text-[2.6rem] text-tinta sm:text-7xl">Tu futuro</span>
+        <span class="rounded-2xl bg-rojo px-4 py-1.5 text-[2.1rem] text-white shadow-lg shadow-rojo/25 sm:px-5 sm:py-2 sm:text-6xl">Empieza con</span>
+        <span class="text-[2.6rem] text-tinta sm:text-7xl">una decisión</span>
+      </h1>
+      <p class="mt-5 max-w-md border-l-4 border-azul pl-4 text-base font-semibold text-tinta/80 sm:mt-7 sm:text-lg">
+        Descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay que se adapten a lo que buscás.
+      </p>
+      <nav aria-label="Accesos rápidos" class="mt-5 grid max-w-xl grid-cols-4 gap-2 sm:mt-8 sm:gap-3">
+        {ACCESOS_RAPIDOS.map((acceso) => (
+          <a href={acceso.enlace} class="flex flex-col items-center gap-1.5 rounded-2xl bg-white p-3 text-center text-[11px] font-bold leading-tight text-tinta shadow-[0_10px_30px_rgba(42,0,86,0.08)] ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:text-rojo sm:items-start sm:p-4 sm:text-left sm:text-sm">
+            <img src={rutaIcono(acceso.icono)} alt="" width="24" height="24" class="h-6 w-auto" />
+            {acceso.etiqueta}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <div class="portada-foto">
+      <img src="/marca/hero-recorte.webp" alt="Dos estudiantes sonriendo con libros y cuadernos" width="1200" height="977" fetchpriority="high" class="recorte" />
+    </div>
+  </div>
+</section>

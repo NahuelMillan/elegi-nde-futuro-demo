@@ -1,0 +1,14 @@
+---
+// Grilla de herramientas con encabezado oscuro.
+import TarjetaHerramienta from './TarjetaHerramienta.astro';
+import { HERRAMIENTAS } from '../../data/inicio';
+---
+<section class="relative mt-24 overflow-hidden bg-noche px-6 pb-40 pt-20 text-center">
+  <div class="pointer-events-none absolute -right-32 top-10 size-96 rounded-full bg-azul/40 blur-3xl"></div>
+  <h2 class="relative text-5xl font-black uppercase italic leading-[1.05] tracking-tight text-white md:text-7xl">Nuestras <span class="degradado-2">herramientas</span></h2>
+  <p class="relative mt-5 text-lg text-white/70">Todo lo que necesitás para elegir tu futuro con confianza</p>
+</section>
+
+<section class="relative z-10 mx-auto -mt-28 grid max-w-7xl grid-cols-2 gap-4 px-5 lg:grid-cols-4">
+  {HERRAMIENTAS.map((herramienta, orden) => <TarjetaHerramienta herramienta={herramienta} orden={orden} />)}
+</section>

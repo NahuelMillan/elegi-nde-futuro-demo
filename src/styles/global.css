@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Orden: marca (tokens) → base → utilidades → secciones. Cada sección tiene su archivo. */
+@import "./marca.css";
+@import "./base.css";
+@import "./utilidades.css";
+@import "./secciones/portada.css";
+@import "./secciones/carrusel.css";
+@import "./secciones/herramientas.css";
+@import "./secciones/promo.css";
+@import "./secciones/semaforo.css";
+@import "./secciones/faq.css";

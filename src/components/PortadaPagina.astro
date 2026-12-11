@@ -1,0 +1,27 @@
+---
+// Portada de las páginas internas, según el frame "Carreras" de Figma: foto a todo el ancho, título blanco en líneas,
+// bajada y un buscador con borde que filtra la lista de la página (scripts/buscador.ts → conectarBusquedaPortada).
+interface Props {
+  imagen: string;
+  lineas: string[];
+  bajada: string;
+  placeholder: string;
+  /** id del bloque al que baja la página al buscar */
+  destino: string;
+  /** Degradado marino + velo oscuro de Figma; desactivarlo en fotos que ya son oscuras */
+  velo?: boolean;
+}
+const { imagen, lineas, bajada, placeholder, destino, velo = true } = Astro.props;
+---
+<section class:list={['portada-pagina', velo && 'con-velo']} style={`background-image:url('${imagen}')`}>
+  <div class="portada-pagina-contenido">
+    <h1 class="portada-pagina-titulo">{lineas.map((linea) => <span>{linea}</span>)}</h1>
+    <p class="portada-pagina-bajada">{bajada}</p>
+    <form class="busqueda-portada" role="search" data-busqueda-portada data-destino={destino}>
+      <button type="submit" class="busqueda-portada-lupa" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      </button>
+      <input type="search" name="q" placeholder={placeholder} aria-label={placeholder} />
+    </form>
+  </div>
+</section>

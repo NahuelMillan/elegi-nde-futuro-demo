@@ -1,0 +1,82 @@
+---
+// Catálogo real de universidades e institutos (ETL). Los filtros corren en el navegador (scripts/catalogo.ts).
+import Base from '../../layouts/Base.astro';
+import PortadaPagina from '../../components/PortadaPagina.astro';
+import {
+  DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, INSTITUCIONES, RESUMEN_CATALOGO, TIPOS_INSTITUCION,
+  nombreDepartamento, normalizar, rutaInstitucion,
+} from '../../data/catalogo';
+
+const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
+const etiqueta = 'text-xs font-extrabold uppercase tracking-widest text-gris';
+const cifras = [
+  { valor: RESUMEN_CATALOGO.instituciones, texto: 'Instituciones' },
+  { valor: RESUMEN_CATALOGO.universidades, texto: 'Universidades' },
+  { valor: RESUMEN_CATALOGO.ofertasActivas, texto: 'Carreras activas' },
+  { valor: RESUMEN_CATALOGO.conAcreditadas, texto: 'Con carreras acreditadas' },
+];
+const niveles = (i: (typeof INSTITUCIONES)[number]) =>
+  [['Grado', i.grado], ['Técnico', i.tecnico], ['Docente', i.docente], ['Posgrado', i.posgrado]].filter(([, n]) => Number(n) > 0);
+---
+<Base titulo="Universidades e institutos en Paraguay" activa="instituciones" descripcion="Catálogo de universidades e institutos de Paraguay con sus carreras habilitadas, por departamento, tipo de institución y acreditación.">
+  <PortadaPagina
+    imagen="/marca/instituciones-fondo.webp"
+    lineas={['Encontrá', 'dónde estudiar']}
+    bajada="Conocé universidades e institutos de Paraguay que mejor se adapten a tus intereses y objetivos."
+    placeholder="Buscar institución"
+    destino="catalogo"
+    velo={false}
+  />
+
+  <div id="catalogo" class="mx-auto max-w-7xl scroll-mt-28 px-5 py-10" data-catalogo>
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {cifras.map((c) => <div class="catalogo-cifra"><strong>{c.valor.toLocaleString('es-PY')}</strong><span>{c.texto}</span></div>)}
+    </div>
+
+    <div class="mt-8 grid gap-8 lg:grid-cols-[280px_1fr]">
+      <aside class="space-y-5 self-start rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.06)] ring-1 ring-black/5 lg:sticky lg:top-40">
+        <label class="block space-y-2"><span class={etiqueta}>Buscar</span><input data-filtro="q" data-f="q" type="search" placeholder="Nombre de la institución" class={campo} /></label>
+        <label class="block space-y-2"><span class={etiqueta}>Tipo</span><select data-filtro="tipo" class={campo}><option value="">Todos</option>{TIPOS_INSTITUCION.map((t) => <option>{t}</option>)}</select></label>
+        <label class="block space-y-2"><span class={etiqueta}>Gestión</span><select data-filtro="gestion" class={campo}><option value="">Todas</option>{GESTIONES.map((g) => <option>{g}</option>)}</select></label>
+        <label class="block space-y-2"><span class={etiqueta}>Departamento</span><select data-filtro="departamento" class={campo}><option value="">Todos</option>{DEPARTAMENTOS_CATALOGO.map((d) => <option>{d}</option>)}</select></label>
+        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl bg-violeta-claro p-3 text-sm font-bold text-azul"><input data-filtro="acreditadas" type="checkbox" class="size-4 accent-azul" />Solo con carreras acreditadas</label>
+        <p class="text-xs text-gris">{FUENTE_CATALOGO}</p>
+      </aside>
+
+      <div>
+        <p data-contador class="text-xs font-extrabold uppercase tracking-widest text-gris"></p>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {INSTITUCIONES.map((i) => (
+            <a
+              href={rutaInstitucion(i.slug)}
+              class="tarjeta-institucion"
+              data-institucion
+              data-texto={normalizar(`${i.nombre} ${i.departamentos.join(' ')}`)}
+              data-tipo={i.tipo}
+              data-gestion={i.gestion}
+              data-departamentos={i.departamentos.map(nombreDepartamento).join('|')}
+              data-acreditadas={i.acreditadas > 0 ? 'si' : 'no'}
+            >
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-azul">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
+              <h2 class="mt-2 text-lg font-extrabold leading-snug text-tinta">{i.nombre}</h2>
+              <p class="mt-1 text-sm text-gris">{i.departamentos.map(nombreDepartamento).join(', ')} · {i.sedes} {i.sedes === 1 ? 'sede' : 'sedes'}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {niveles(i).map(([nombre, n]) => <span class="etiqueta-nivel">{nombre} <b>{n}</b></span>)}
+                {i.acreditadas > 0 && <span class="etiqueta-acreditada">{i.acreditadas} acreditada{i.acreditadas > 1 && 's'}</span>}
+              </div>
+              <p class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo">{i.activas > 0 ? `Ver ${i.activas} carreras activas →` : 'Sin carreras activas'}</p>
+            </a>
+          ))}
+        </div>
+        <p data-vacio hidden class="mt-6 rounded-2xl bg-white p-6 text-center text-gris">No encontramos instituciones con esos filtros.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { iniciarCatalogoInstituciones } from '../../scripts/catalogo';
+  import { conectarBusquedaPortada } from '../../scripts/buscador';
+  iniciarCatalogoInstituciones(document.querySelector<HTMLElement>('[data-catalogo]')!);
+  conectarBusquedaPortada();
+</script>

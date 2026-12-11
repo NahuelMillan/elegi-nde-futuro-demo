@@ -4,12 +4,19 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "probar": "npm install && astro dev --open",
     "dev": "astro dev --open",
     "build": "astro build",
     "preview": "astro preview --open",
-    "astro": "astro"
+    "astro": "astro",
+    "subir": "git rm -r -f --ignore-unmatch --quiet src/components/carreras/PortadaCarreras.astro src/styles/secciones/carreras.css && git add -A && git commit -m \"Buscador con carreras reales, catálogo de instituciones y lupa en la portada\" && git push origin pre-prod",
+    "etl": "python etl/catalogo_a_json.py",
+    "publicar": "vercel --prod",
+    "subir-prod": "git checkout main && git pull --ff-only origin main && git merge --no-edit pre-prod && git push origin main && git checkout pre-prod",
+    "todo-a-produccion": "npm run subir && npm run subir-prod && npm run publicar"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.1.0",
     "@fontsource/montserrat": "^5.1.0",
     "@fontsource/poppins": "^5.1.0",
     "@tailwindcss/vite": "^4.1.0",

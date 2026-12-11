@@ -1,0 +1,16 @@
+/* Catálogo real de instituciones: tarjetas, cifras y etiquetas de nivel */
+.catalogo-cifra { display: flex; flex-direction: column; gap: 2px; border-radius: 20px; background: #fff; padding: 18px 20px; box-shadow: 0 10px 30px rgba(22, 23, 102, 0.06); outline: 1px solid rgba(0, 0, 0, 0.05); }
+.catalogo-cifra strong { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1; color: var(--color-azul); }
+.catalogo-cifra span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-gris); }
+
+.tarjeta-institucion { display: flex; flex-direction: column; border-radius: 24px; background: #fff; padding: 22px; box-shadow: 0 14px 34px rgba(22, 23, 102, 0.06); outline: 1px solid rgba(0, 0, 0, 0.05); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.tarjeta-institucion:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(0, 76, 198, 0.16); }
+.tarjeta-institucion[hidden], .oferta[hidden], .grupo-nivel[hidden] { display: none; }
+
+.etiqueta-nivel { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; background: var(--color-fondo); padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--color-tinta); }
+.etiqueta-nivel b { color: var(--color-azul); }
+.etiqueta-acreditada { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #e6f6ef; padding: 4px 10px; font-size: 11px; font-weight: 800; color: var(--color-sema-verde); }
+.etiqueta-acreditada::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--color-sema-verde); }
+
+.oferta { display: grid; gap: 4px 16px; border-radius: 18px; background: #fff; padding: 16px 18px; outline: 1px solid rgba(0, 0, 0, 0.05); }
+@media (min-width: 768px) { .oferta { grid-template-columns: 1fr auto; align-items: center; } }

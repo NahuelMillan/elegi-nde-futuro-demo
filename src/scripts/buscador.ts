@@ -1,58 +1,120 @@
-// Buscador y comparador de carreras (hasta 4 lado a lado).
-import { ESTADOS, gs, type CarreraCliente, type Estado } from '../data/carreras';
-import { leerDatos, tarjeta, semaforo } from './tarjeta';
+// Buscador de carreras sobre el catálogo real (pages/herramientas/carreras.json). No importa data/catalogo.ts
+// para no meter el catálogo completo en el JavaScript de la página: lo descarga una vez y filtra en memoria.
+import type { DatosBuscador } from '../data/catalogo';
 
-export function iniciarBuscador(raiz: HTMLElement = document.body) {
-  const datos = leerDatos();
-  const $ = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
-  const q = $<HTMLInputElement>('[data-f="q"]'), dep = $<HTMLSelectElement>('[data-f="dep"]'), mod = $<HTMLSelectElement>('[data-f="mod"]');
-  const pub = $<HTMLInputElement>('[data-f="pub"]'), estados = [...raiz.querySelectorAll<HTMLInputElement>('[data-f="estado"]')];
-  const lista = $('[data-resultados]'), total = $('[data-total]'), bandeja = $('[data-bandeja]'), tabla = $('[data-tabla]');
-  const elegidas = new Set<string>();
+const POR_PAGINA = 24;
 
-  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const normalizar = (texto: string): string => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const escapar = (texto: string): string =>
+  texto.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-  function filtrar(): CarreraCliente[] {
-    const t = norm(q.value.trim()), on = new Set(estados.filter((e) => e.checked).map((e) => e.value as Estado));
-    // Orden alfabético: el pago no cambia el orden (RN-03).
-    return datos.filter((c) =>
-      (!t || norm(`${c.nombre} ${c.institucionNombre} ${c.ciudad}`).includes(t)) &&
-      (!dep.value || c.departamento === dep.value) && (!mod.value || c.modalidad === mod.value) &&
-      (!pub.checked || c.tipo === 'Pública') && on.has(c.estado),
-    ).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  }
+interface Carrera {
+  carrera: string;
+  titulo: string;
+  institucion: string;
+  ruta: string;
+  gestion: string;
+  nivel: string;
+  modalidad: string;
+  departamento: string;
+  distrito: string;
+  area: string;
+  acreditada: string;
+  texto: string;
+}
 
-  function pintar() {
-    const r = filtrar();
-    total.textContent = `${r.length} ${r.length === 1 ? 'carrera' : 'carreras'}`;
-    lista.innerHTML = r.length ? r.map((c) => tarjeta(c, { comparar: true, elegida: elegidas.has(c.slug) })).join('')
-      : '<p class="col-span-full rounded-2xl border border-dashed border-slate-300 p-10 text-center text-gris">No hay carreras con esos filtros. Probá quitar alguno.</p>';
-    pintarBandeja();
-  }
-
-  function pintarBandeja() {
-    const sel = datos.filter((c) => elegidas.has(c.slug));
-    bandeja.classList.toggle('hidden', sel.length === 0);
-    bandeja.querySelector('[data-n]')!.textContent = `${sel.length} de 4 para comparar`;
-    if (!sel.length) { tabla.classList.add('hidden'); return; }
-    const fila = (t: string, f: (c: CarreraCliente) => string) => `<tr class="border-t border-slate-100"><th class="py-3 pr-4 text-left text-xs font-semibold uppercase tracking-wide text-gris">${t}</th>${sel.map((c) => `<td class="px-3 py-3 align-top text-sm">${f(c)}</td>`).join('')}</tr>`;
-    tabla.querySelector('table')!.innerHTML = `<thead><tr><th></th>${sel.map((c) => `<th class="px-3 pb-3 text-left align-bottom"><span class="block text-base font-bold">${c.nombre}</span><span class="text-xs font-medium text-gris">${c.institucionNombre}</span></th>`).join('')}</tr></thead><tbody>
-      ${fila('Estado', (c) => semaforo(c) + `<p class="mt-2 text-xs text-gris">${ESTADOS[c.estado].mensaje}</p>`)}
-      ${fila('Ciudad', (c) => `${c.ciudad}, ${c.departamento}`)}
-      ${fila('Modalidad', (c) => c.modalidad)}
-      ${fila('Duración', (c) => `${c.duracion} años`)}
-      ${fila('Arancel', (c) => gs(c.arancelMensual) + (c.tipo === 'Pública' ? '<p class="mt-1 text-xs font-semibold text-sema-verde">Podría aplicar Arancel Cero</p>' : ''))}
-      ${fila('Ingreso', (c) => c.ingreso)}</tbody>`;
-  }
-
-  lista.addEventListener('change', (e) => {
-    const t = e.target as HTMLInputElement; if (!t.dataset.comparar) return;
-    if (t.checked && elegidas.size >= 4) { t.checked = false; alertaMax(); return; }
-    t.checked ? elegidas.add(t.dataset.comparar) : elegidas.delete(t.dataset.comparar); pintarBandeja();
+function desempacar(d: DatosBuscador): Carrera[] {
+  return d.filas.map(([carrera, titulo, inst, nivel, modalidad, departamento, distrito, area, acreditada]) => {
+    const [institucion, ruta, gestion] = d.instituciones[inst];
+    return {
+      carrera, titulo, institucion, ruta, gestion, distrito,
+      nivel: d.niveles[nivel], modalidad: d.modalidades[modalidad], departamento: d.departamentos[departamento],
+      area: d.areas[area], acreditada: d.acreditaciones[acreditada],
+      texto: normalizar(`${carrera} ${titulo} ${institucion} ${distrito}`),
+    };
   });
-  const alertaMax = () => { const a = bandeja.querySelector('[data-max]')!; a.classList.remove('hidden'); setTimeout(() => a.classList.add('hidden'), 2500); };
-  bandeja.querySelector('[data-ver]')!.addEventListener('click', () => { tabla.classList.toggle('hidden'); tabla.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  bandeja.querySelector('[data-limpiar]')!.addEventListener('click', () => { elegidas.clear(); tabla.classList.add('hidden'); pintar(); });
-  [q, dep, mod, pub, ...estados].forEach((el) => el.addEventListener('input', pintar));
-  pintar();
+}
+
+function tarjeta(c: Carrera): string {
+  const lugar = [c.distrito, c.departamento].filter(Boolean).join(', ');
+  return `<article class="tarjeta-institucion">
+    <p class="text-[11px] font-extrabold uppercase tracking-widest text-azul">${escapar(c.nivel)}${c.area ? ` · ${escapar(c.area)}` : ''}</p>
+    <h2 class="mt-2 text-lg font-extrabold leading-snug text-tinta">${escapar(c.carrera)}</h2>
+    ${c.titulo ? `<p class="mt-1 text-sm text-gris">${escapar(c.titulo)}</p>` : ''}
+    <div class="mt-4 flex flex-wrap gap-1.5">
+      ${c.acreditada ? `<span class="etiqueta-acreditada">Acreditada ${escapar(c.acreditada)}</span>` : ''}
+      ${c.modalidad ? `<span class="etiqueta-nivel">${escapar(c.modalidad)}</span>` : ''}
+      ${lugar ? `<span class="etiqueta-nivel">${escapar(lugar)}</span>` : ''}
+    </div>
+    <a href="${c.ruta}" class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo hover:underline">${escapar(c.institucion)} →</a>
+  </article>`;
+}
+
+/** Conecta el buscador real: filtros `[data-filtro]`, resultados en `[data-resultados]`, botón `[data-mas]`. */
+export async function iniciarBuscador(raiz: HTMLElement): Promise<void> {
+  const resultados = raiz.querySelector<HTMLElement>('[data-resultados]')!;
+  const contador = raiz.querySelector<HTMLElement>('[data-contador]')!;
+  const vacio = raiz.querySelector<HTMLElement>('[data-vacio]')!;
+  const mas = raiz.querySelector<HTMLButtonElement>('[data-mas]')!;
+  const control = <T extends HTMLInputElement | HTMLSelectElement>(nombre: string) =>
+    raiz.querySelector<T>(`[data-filtro="${nombre}"]`)!;
+  const q = control<HTMLInputElement>('q');
+  const acreditadas = control<HTMLInputElement>('acreditadas');
+  const selects = ['departamento', 'nivel', 'modalidad', 'area', 'gestion'].map((nombre) => [nombre, control<HTMLSelectElement>(nombre)] as const);
+
+  let carreras: Carrera[] = [];
+  try {
+    const respuesta = await fetch(raiz.dataset.datos!);
+    carreras = desempacar(await respuesta.json());
+  } catch {
+    contador.textContent = 'No se pudo cargar el catálogo. Recargá la página.';
+    return;
+  }
+
+  let filtradas: Carrera[] = [];
+  let mostradas = 0;
+
+  const pintarMas = () => {
+    resultados.insertAdjacentHTML('beforeend', filtradas.slice(mostradas, mostradas + POR_PAGINA).map(tarjeta).join(''));
+    mostradas = Math.min(mostradas + POR_PAGINA, filtradas.length);
+    mas.hidden = mostradas >= filtradas.length;
+    mas.textContent = `Ver más (${(filtradas.length - mostradas).toLocaleString('es-PY')} restantes)`;
+  };
+
+  const aplicar = () => {
+    const palabras = normalizar(q.value.trim()).split(/\s+/).filter(Boolean);
+    const elegidos = selects.filter(([, s]) => s.value);
+    filtradas = carreras.filter((c) =>
+      palabras.every((p) => c.texto.includes(p)) &&
+      elegidos.every(([nombre, s]) => c[nombre as keyof Carrera] === s.value) &&
+      (!acreditadas.checked || c.acreditada !== ''));
+    contador.textContent = `${filtradas.length.toLocaleString('es-PY')} ${filtradas.length === 1 ? 'carrera' : 'carreras'}`;
+    vacio.hidden = filtradas.length > 0;
+    resultados.innerHTML = '';
+    mostradas = 0;
+    pintarMas();
+  };
+
+  let espera: number | undefined;
+  q.addEventListener('input', () => { clearTimeout(espera); espera = window.setTimeout(aplicar, 150); });
+  [acreditadas, ...selects.map(([, s]) => s)].forEach((el) => el.addEventListener('change', aplicar));
+  mas.addEventListener('click', pintarMas);
+  aplicar();
+}
+
+/** Conecta el buscador de la portada (PortadaPagina) con el filtro de texto `[data-f="q"]` de la página. */
+export function conectarBusquedaPortada(raiz: ParentNode = document): void {
+  const formulario = raiz.querySelector<HTMLFormElement>('[data-busqueda-portada]');
+  const campo = formulario?.querySelector<HTMLInputElement>('input');
+  const filtro = raiz.querySelector<HTMLInputElement>('[data-f="q"]');
+  if (!formulario || !campo || !filtro) return;
+
+  campo.addEventListener('input', () => {
+    filtro.value = campo.value;
+    filtro.dispatchEvent(new Event('input'));
+  });
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    document.getElementById(formulario.dataset.destino ?? 'buscador')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }

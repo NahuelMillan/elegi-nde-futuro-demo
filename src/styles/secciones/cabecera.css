@@ -1,0 +1,29 @@
+/* Cabecera según Figma: logo 205×123, menú Inter 700 16 px #4A5565 con flecha, botón Explorar 162×48 en degradado */
+.cabecera { height: 88px; padding-inline: 20px; }
+.cabecera-logo { height: 56px; }
+.menu-grupo + .menu-grupo { margin-left: clamp(12px, 1.3vw, 25px); }
+.menu-boton {
+  display: inline-flex; align-items: center; gap: 10px; padding-block: 8px; cursor: pointer;
+  font-family: var(--font-inter); font-weight: 700; font-size: clamp(12px, 0.84vw, 16px); line-height: 21px;
+  letter-spacing: 0.35px; text-transform: uppercase; color: #4a5565; transition: color 0.2s ease;
+}
+.menu-boton:hover, .menu-grupo:focus-within .menu-boton, .menu-boton.activa { color: var(--color-azul); }
+.menu-desplegable {
+  position: absolute; left: 0; top: 100%; z-index: 10; display: flex; min-width: 230px; flex-direction: column; padding: 8px;
+  border-radius: 12px; background: #fff; box-shadow: 0 20px 40px rgba(22, 23, 102, 0.14); outline: 1px solid rgba(0, 0, 0, 0.05);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.menu-grupo:hover .menu-desplegable, .menu-grupo:focus-within .menu-desplegable { opacity: 1; visibility: visible; transform: translateY(0); }
+.menu-desplegable a { border-radius: 8px; padding: 10px 12px; font-size: 14px; font-weight: 600; color: var(--color-tinta); transition: background-color 0.15s ease, color 0.15s ease; }
+.menu-desplegable a:hover, .menu-desplegable a:focus { background: var(--color-fondo); color: var(--color-rojo); outline: none; }
+.boton-explorar {
+  display: inline-flex; height: 48px; flex-shrink: 0; align-items: center; justify-content: center; gap: 8px; padding-inline: 20px;
+  border-radius: 12px; background: linear-gradient(90deg, #ff1935 0%, #ff0062 100%); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  font-weight: 800; font-size: 14px; text-transform: uppercase; color: #fff; transition: filter 0.2s ease, transform 0.2s ease;
+}
+.boton-explorar:hover { filter: brightness(1.08); transform: translateY(-1px); }
+@media (min-width: 1024px) {
+  .cabecera { height: clamp(104px, 7.45vw, 143px); padding-inline: clamp(20px, 10.26vw, 197px) clamp(20px, 5.6vw, 107px); }
+  .cabecera-logo { height: clamp(80px, 6.4vw, 123px); }
+  .boton-explorar { width: 162px; padding-inline: 0; }
+}

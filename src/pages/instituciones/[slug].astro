@@ -1,0 +1,84 @@
+---
+// Ficha de una institución del catálogo real: sus carreras activas agrupadas por nivel.
+import Base from '../../layouts/Base.astro';
+import {
+  FUENTE_CATALOGO, INSTITUCIONES, NIVELES, RUTA_INSTITUCIONES, nombreDepartamento, normalizar, ofertasDe, type Institucion,
+} from '../../data/catalogo';
+
+export function getStaticPaths() {
+  return INSTITUCIONES.map((institucion) => ({ params: { slug: institucion.slug }, props: { institucion } }));
+}
+
+interface Props { institucion: Institucion }
+const { institucion: i } = Astro.props;
+
+const ofertas = ofertasDe(i);
+const grupos = NIVELES.map((nivel) => ({ ...nivel, ofertas: ofertas.filter((o) => o.nivel === nivel.clave) })).filter((g) => g.ofertas.length > 0);
+const departamentos = i.departamentos.map(nombreDepartamento).join(', ');
+const cifras = [
+  { valor: ofertas.length, texto: 'Carreras activas' },
+  { valor: i.sedes, texto: i.sedes === 1 ? 'Sede' : 'Sedes' },
+  { valor: i.departamentos.length, texto: i.departamentos.length === 1 ? 'Departamento' : 'Departamentos' },
+  { valor: i.acreditadas, texto: 'Acreditadas' },
+];
+const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
+---
+<Base titulo={`${i.nombre}: carreras en ${departamentos}`} activa="instituciones" descripcion={`${i.nombre} (${i.tipo}, ${departamentos}): ${ofertas.length} carreras activas y habilitadas.`}>
+  <section class="relative overflow-hidden bg-linear-to-br from-marino via-marino to-azul px-5 pb-28 pt-12 text-white">
+    <div class="mx-auto max-w-7xl">
+      <a href={RUTA_INSTITUCIONES} class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold ring-1 ring-white/15 hover:bg-white/20">← Todas las instituciones</a>
+      <p class="mt-6 text-xs font-extrabold uppercase tracking-widest text-rosa">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
+      <h1 class="mt-2 max-w-4xl font-display text-[2rem] font-black uppercase italic leading-[1.02] tracking-tight wrap-anywhere sm:text-5xl">{i.nombre}</h1>
+      <p class="mt-3 text-white/75">{departamentos}</p>
+    </div>
+  </section>
+
+  <div class="relative z-10 mx-auto -mt-16 max-w-7xl px-5" data-ofertas>
+    <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {cifras.map((c) => <div class="catalogo-cifra"><strong>{c.valor.toLocaleString('es-PY')}</strong><span>{c.texto}</span></div>)}
+    </div>
+
+    {ofertas.length === 0 ? (
+      <p class="mt-10 rounded-3xl bg-white p-8 text-center text-gris">Esta institución no tiene carreras activas en el catálogo.</p>
+    ) : (
+      <>
+        <div class="mt-8 flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-[0_14px_34px_rgba(22,23,102,0.06)] ring-1 ring-black/5 sm:flex-row sm:items-center">
+          <input data-filtro="q" type="search" placeholder="Buscar carrera" aria-label="Buscar carrera" class={campo} />
+          <select data-filtro="nivel" aria-label="Nivel" class:list={[campo, 'sm:max-w-72']}>
+            <option value="">Todos los niveles</option>
+            {grupos.map((g) => <option value={g.clave}>{g.nombre} ({g.ofertas.length})</option>)}
+          </select>
+          <p data-contador class="shrink-0 text-xs font-extrabold uppercase tracking-widest text-gris sm:px-2"></p>
+        </div>
+
+        {grupos.map((g) => (
+          <section class="grupo-nivel mt-10" data-nivel={g.clave}>
+            <h2 class="font-display text-2xl font-black uppercase italic tracking-tight text-tinta sm:text-3xl">{g.nombre}</h2>
+            <ul class="mt-4 grid gap-3">
+              {g.ofertas.map((o) => (
+                <li class="oferta" data-oferta data-texto={normalizar(`${o.carrera} ${o.titulo} ${o.distrito} ${o.area}`)}>
+                  <div class="min-w-0">
+                    <p class="font-extrabold leading-snug text-tinta">{o.carrera}</p>
+                    <p class="mt-1 text-sm text-gris">{[o.titulo, o.area].filter(Boolean).join(' · ')}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 md:justify-end">
+                    {o.acreditada && <span class="etiqueta-acreditada">Acreditada {o.acreditada}</span>}
+                    {o.modalidad && <span class="etiqueta-nivel">{o.modalidad}</span>}
+                    <span class="etiqueta-nivel">{[o.distrito, nombreDepartamento(o.departamento)].filter(Boolean).join(', ')}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </>
+    )}
+    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras listadas figuran como habilitadas.</p>
+  </div>
+</Base>
+
+<script>
+  import { iniciarOfertasInstitucion } from '../../scripts/catalogo';
+  const raiz = document.querySelector<HTMLElement>('[data-ofertas]');
+  if (raiz) iniciarOfertasInstitucion(raiz);
+</script>

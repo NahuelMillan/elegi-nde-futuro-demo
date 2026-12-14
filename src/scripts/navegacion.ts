@@ -43,4 +43,22 @@ export function iniciarNavegacion(): void {
       if (e.key === 'Escape') (grupo.querySelector('.menu-boton') as HTMLElement | null)?.blur();
     });
   });
+
+  revelarSecciones();
+}
+
+/** Las secciones que arrancan fuera de pantalla aparecen con un fundido al llegar a ellas. */
+function revelarSecciones(): void {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const alto = window.innerHeight;
+  const secciones = [...document.querySelectorAll<HTMLElement>('main section')]
+    .filter((s) => !s.parentElement?.closest('section') && s.getBoundingClientRect().top > alto);
+  if (!secciones.length) return;
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.filter((e) => e.isIntersecting).forEach((e) => {
+      e.target.classList.add('visible');
+      observador.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  secciones.forEach((s) => { s.classList.add('revelar'); observador.observe(s); });
 }

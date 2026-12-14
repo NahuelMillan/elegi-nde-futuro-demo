@@ -32,6 +32,7 @@
 .semaforo.naranja::before, .semaforo-punto.naranja { background: var(--color-sema-naranja); }
 .semaforo.amarillo::before, .semaforo-punto.amarillo { background: var(--color-sema-amarillo); }
 .semaforo-punto.gris { background: var(--color-sema-gris); }
+.semaforo.rojo::before, .semaforo-punto.rojo { background: var(--color-sema-rojo); }
 
 /* Buscador: panel de filtros plegable en celular, siempre abierto en escritorio */
 .panel-filtros > summary::-webkit-details-marker { display: none; }

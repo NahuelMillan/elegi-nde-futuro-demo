@@ -8,5 +8,5 @@ const logo = logoDe(slug);
 const iniciales = nombre.replace(/["“”]/g, '').split(/\s+/).filter((p) => /^[A-ZÁÉÍÓÚÑ]/.test(p) && p.length > 2).slice(0, 3).map((p) => p[0]).join('');
 ---
 <span class:list={['logo-institucion', tamano, logo?.oscuro && 'oscuro', !logo && 'sin-logo']} aria-hidden={logo ? undefined : 'true'}>
-  {logo ? <img src={logo.src} alt={`Logo de ${nombre}`} loading="lazy" decoding="async" /> : iniciales}
+  {logo ? <img src={logo.src} alt={`Logo de ${nombre}`} width="96" height="96" loading="lazy" decoding="async" /> : iniciales}
 </span>

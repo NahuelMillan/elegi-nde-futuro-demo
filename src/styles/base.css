@@ -23,3 +23,37 @@ html, body { overflow-x: clip; }
 /* Armonía Paraguay: franja tricolor (rojo · blanco · azul) bajo la cabecera y sobre el pie */
 .franja-py { height: 6px; background: linear-gradient(to bottom, var(--color-rojo) 0 33.34%, #fff 33.34% 66.67%, var(--color-azul) 66.67% 100%); }
 footer .franja-py { height: 9px; }
+
+/* Fluidez: transición suave entre páginas (navegadores que la soportan; el resto navega normal) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 160ms ease-out both salir-pagina; }
+::view-transition-new(root) { animation: 260ms cubic-bezier(.2,.8,.25,1) both entrar-pagina; }
+@keyframes salir-pagina { to { opacity: 0; } }
+@keyframes entrar-pagina { from { opacity: 0; transform: translateY(8px); } }
+/* La cabecera queda quieta mientras cambia el contenido */
+.cabecera-fija { view-transition-name: cabecera; }
+
+/* Secciones que aparecen al bajar (solo las que están fuera de pantalla al cargar; sin JS se ven siempre) */
+.revelar { opacity: 0; transform: translateY(28px); transition: opacity .6s cubic-bezier(.2,.8,.25,1), transform .7s cubic-bezier(.2,.8,.25,1); }
+.revelar.visible { opacity: 1; transform: none; }
+
+/* Tarjetas nuevas del buscador entran con un fundido corto */
+.entra { animation: entrar-tarjeta .35s cubic-bezier(.2,.8,.25,1) both; animation-delay: calc(var(--i, 0) * 25ms); }
+@keyframes entrar-tarjeta { from { opacity: 0; transform: translateY(10px); } }
+
+/* Enlaces chicos: más zona para tocar con el dedo (24 px) sin cambiar cómo se ven */
+@layer components {
+  .tocable { display: inline-block; padding-block: 4px; margin-block: -4px; }
+}
+
+/* Respuesta al tocar botones (en la capa base: las clases de Tailwind siguen mandando) */
+@layer base {
+  :where(button, .boton-portada, .boton-tarjeta, [class*="rounded-xl"][href]) { transition-property: color, background-color, border-color, box-shadow, transform, scale, opacity, width; transition-duration: .2s; }
+  :where(button, .boton-portada, .boton-tarjeta, [class*="rounded-xl"][href]):active { scale: .97; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .revelar, .entra { opacity: 1; transform: none; transition: none; animation: none; }
+  :where(button, .boton-portada, .boton-tarjeta, [class*="rounded-xl"][href]):active { scale: none; }
+}

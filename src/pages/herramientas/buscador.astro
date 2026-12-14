@@ -5,14 +5,11 @@ import Base from '../../layouts/Base.astro';
 import PortadaPagina from '../../components/PortadaPagina.astro';
 import {
   AREAS_CATALOGO, DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, MODALIDADES_CATALOGO, NIVELES, RESUMEN_CATALOGO,
-  RUTA_DATOS_BUSCADOR, RUTA_INSTITUCIONES, semaforoCatalogo,
+  RUTA_DATOS_BUSCADOR, RUTA_INSTITUCIONES,
 } from '../../data/catalogo';
-import { ESTADOS, type Estado } from '../../data/carreras';
+import { HABILITACION } from '../../data/acreditacion';
 
-// Los 4 colores del semáforo con las cifras que calcula el ETL; gris no tiene fuente todavía.
-const real = semaforoCatalogo();
-const cantidad: Record<Estado, number> = { verde: real.verde.carreras, amarillo: real.amarillo.carreras, naranja: real.naranja.carreras, gris: 0 };
-const estados = Object.keys(ESTADOS) as Estado[];
+// Acreditada / No acreditada, con las cifras que calcula el ETL.
 
 const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
 const etiqueta = 'text-xs font-extrabold uppercase tracking-widest text-gris';
@@ -25,6 +22,7 @@ const filtros = [
 ];
 ---
 <Base titulo="Buscador de carreras en Paraguay" activa="buscador" descripcion={`Buscá entre ${RESUMEN_CATALOGO.ofertasActivas.toLocaleString('es-PY')} carreras habilitadas en Paraguay por departamento, nivel, modalidad y área de estudio.`}>
+  <link slot="head" rel="preload" href={RUTA_DATOS_BUSCADOR} as="fetch" crossorigin="anonymous" />
   <PortadaPagina
     imagen="/marca/carreras-fondo.webp"
     lineas={['Encontrá', 'la carrera que', 'estás buscando']}
@@ -49,17 +47,10 @@ const filtros = [
           <select data-filtro={f.nombre} class={campo}><option value="">{f.todos}</option>{f.opciones.map((o) => <option>{o}</option>)}</select>
         </label>
       ))}
-      <fieldset class="space-y-2">
-        <legend class:list={[etiqueta, 'mb-2']}>Semáforo</legend>
-        {estados.map((e) => (
-          <label class:list={['flex items-start gap-2.5 text-sm font-semibold', cantidad[e] ? 'cursor-pointer' : 'opacity-50']} title={ESTADOS[e].mensaje}>
-            <input data-filtro="estado" type="checkbox" value={e} checked={cantidad[e] > 0} disabled={!cantidad[e]} class="mt-0.5 size-4 accent-azul" />
-            <span class:list={['semaforo-punto', e]}></span>
-            <span>{ESTADOS[e].corto} <span class="text-xs font-bold text-gris">({cantidad[e].toLocaleString('es-PY')})</span></span>
-          </label>
-        ))}
-        <p class="text-xs text-gris">Amarillo: ofertas inscritas en la ANEAES para evaluación (Convocatoria 2026). Gris: sin fuente oficial todavía.</p>
-      </fieldset>
+      <p class="flex items-start gap-2.5 text-sm font-semibold" title={HABILITACION.habilitada.ayuda}>
+        <span class:list={['semaforo-punto', HABILITACION.habilitada.clase]}></span>
+        <span>Todas las carreras del buscador están <strong>habilitadas</strong> por el CONES.</span>
+      </p>
       <p class="text-xs text-gris">{FUENTE_CATALOGO} Solo carreras activas. <a href={RUTA_INSTITUCIONES} class="font-bold text-azul hover:underline">Ver por institución</a></p>
       </div>
     </details>
@@ -68,7 +59,7 @@ const filtros = [
       <div class="flex flex-wrap items-center gap-2">
         <p data-contador role="status" aria-live="polite" class="mr-2 text-xs font-extrabold uppercase tracking-widest text-gris">Cargando carreras…</p>
         <div data-chips class="contents"></div>
-        <button type="button" data-limpiar hidden class="text-xs font-extrabold uppercase tracking-widest text-rojo hover:underline">Limpiar filtros</button>
+        <button type="button" data-limpiar hidden class="text-xs font-extrabold uppercase tracking-widest text-rojo-accesible hover:underline">Limpiar filtros</button>
       </div>
       <div data-resultados class="mt-4 grid gap-4 sm:grid-cols-2" aria-busy="true">
         {Array.from({ length: 6 }, () => <div class="tarjeta-esqueleto" aria-hidden="true"><span></span><span></span><span></span></div>)}

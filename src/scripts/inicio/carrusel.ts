@@ -5,7 +5,8 @@ const AJUSTE_BORDE_PX = 4;
 const RETARDO_SCROLL_MS = 60;
 const INTERVALO_AUTOAVANCE_MS = 5000;
 
-const CLASE_PUNTO = 'h-2.5 rounded-full transition-all duration-300';
+// El punto se ve chico, pero la zona para tocar (after) mide 26 px.
+const CLASE_PUNTO = 'relative h-2.5 rounded-full transition-all duration-300 after:absolute after:-inset-2';
 const CLASE_PUNTO_ACTIVO = 'w-8 bg-rojo';
 const CLASE_PUNTO_INACTIVO = 'w-2.5 bg-marino/20 hover:bg-marino/40';
 
@@ -62,17 +63,22 @@ export function iniciarCarrusel(raiz: HTMLElement): void {
     clearTimeout(esperaScroll);
     esperaScroll = window.setTimeout(pintarPuntos, RETARDO_SCROLL_MS);
   }, { passive: true });
-  window.addEventListener('resize', pintarPuntos);
+  let esperaResize: number | undefined;
+  window.addEventListener('resize', () => { clearTimeout(esperaResize); esperaResize = window.setTimeout(pintarPuntos, 120); }, { passive: true });
 
   // Avance automático: se detiene mientras la persona interactúa con el carrusel.
   let autoavance: number | undefined;
+  let enPantalla = true;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; }).observe(raiz);
+  }
   const detener = (): void => clearInterval(autoavance);
   const arrancar = (): void => {
     if (prefiereMenosMovimiento()) return;
     detener();
     autoavance = window.setInterval(() => {
-      const estaVisible = raiz.offsetParent !== null;
-      if (estaVisible) irA(paginaActual() + 1);
+      // Solo avanza si el carrusel está en pantalla y la pestaña está abierta: no gasta trabajo de más.
+      if (enPantalla && !document.hidden) irA(paginaActual() + 1);
     }, INTERVALO_AUTOAVANCE_MS);
   };
 

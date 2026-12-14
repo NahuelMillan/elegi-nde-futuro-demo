@@ -12,7 +12,7 @@ import { CATEGORIAS, NOTICIAS, RUTAS_CONTENIDO } from '../../data/contenido';
   <div class="mt-10 grid gap-5 md:grid-cols-3">
     {NOTICIAS.slice(0, 3).map((noticia) => <TarjetaNoticia noticia={noticia} />)}
   </div>
-  <a href={RUTAS_CONTENIDO.noticias} class="mt-10 inline-flex items-center gap-3 rounded-full bg-rojo px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-marino">
+  <a href={RUTAS_CONTENIDO.noticias} class="mt-10 inline-flex items-center gap-3 rounded-full bg-rojo-accesible px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-marino">
     Ver todas las noticias <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
   </a>
 </section>

@@ -68,7 +68,7 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
                 {niveles(i).map(([nombre, n]) => <span class="etiqueta-nivel">{nombre} <b>{n}</b></span>)}
                 {i.acreditadas > 0 && <span class="etiqueta-acreditada">{i.acreditadas} acreditada{i.acreditadas > 1 && 's'}</span>}
               </div>
-              <p class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo">{i.activas > 0 ? `Ver ${i.activas} carreras activas →` : 'Sin carreras activas'}</p>
+              <p class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo-accesible">{i.activas > 0 ? `Ver ${i.activas} carreras activas →` : 'Sin carreras activas'}</p>
             </a>
           ))}
         </div>

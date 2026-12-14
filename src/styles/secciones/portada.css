@@ -28,7 +28,7 @@
   transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 .boton-portada:hover { transform: translateY(-2px); color: var(--color-rojo); }
-.boton-portada.principal { background: var(--color-rojo); color: #fff; box-shadow: 0 12px 28px rgba(255, 25, 53, 0.3); }
+.boton-portada.principal { background: var(--color-rojo-accesible); color: #fff; box-shadow: 0 12px 28px rgba(255, 25, 53, 0.3); }
 .boton-portada.principal img { filter: brightness(0) invert(1); }
 .boton-portada.principal:hover { background: var(--color-marino); color: #fff; }
 @media (min-width: 640px) { .boton-portada { padding: 14px 20px; font-size: 14px; } }

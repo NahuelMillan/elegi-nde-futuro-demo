@@ -1,6 +1,6 @@
 ---
 // Sección 2 · «Carreras que podrían interesarte»: carreras reales del catálogo, en carrusel.
-// Solo carreras universitarias habilitadas y acreditadas (semáforo verde). Para que no se repita siempre la misma
+// Carreras universitarias acreditadas (semáforo verde), más las de la institución destacada en las posiciones 1 y 3. Para que no se repita siempre la misma
 // universidad, se toma una carrera por institución por vuelta y se evita repetir el área en una misma institución.
 import TarjetaCarreraReal from './TarjetaCarreraReal.astro';
 import BotonCarrusel from './BotonCarrusel.astro';
@@ -8,6 +8,9 @@ import { RUTAS } from '../../data/carreras';
 import { INSTITUCIONES, ofertasDe, type Institucion, type Oferta } from '../../data/catalogo';
 
 const CANTIDAD = 12;
+const INSTITUCION_DESTACADA = 'universidad-autonoma-del-paraguay';
+const CARRERAS_DESTACADAS = ['Odontologia', 'Ingenieria en Informatica']; // posiciones 1 y 3
+const ETIQUETA_DESTACADA = 'Destacada';
 const colas = INSTITUCIONES
   .map((institucion) => {
     const vistas = new Set<string>();
@@ -20,11 +23,24 @@ const colas = INSTITUCIONES
   .filter((c) => c.ofertas.length > 0)
   .sort((a, b) => b.ofertas.length - a.ofertas.length);
 
-const destacadas: { institucion: Institucion; oferta: Oferta }[] = [];
+const destacadas: { institucion: Institucion; oferta: Oferta; destacada?: boolean }[] = [];
 for (let vuelta = 0; destacadas.length < CANTIDAD && colas.some((c) => c.ofertas[vuelta]); vuelta++) {
   for (const cola of colas) {
+    if (cola.institucion.slug === INSTITUCION_DESTACADA) continue; // va en sus posiciones fijas
     if (cola.ofertas[vuelta] && destacadas.length < CANTIDAD) destacadas.push({ institucion: cola.institucion, oferta: cola.ofertas[vuelta] });
   }
+}
+
+// Institución destacada: sus carreras van en las posiciones 1 y 3 del carrusel, con la etiqueta ETIQUETA_DESTACADA.
+// Si es un espacio pagado, la marca pide que la etiqueta diga «Patrocinado».
+const uap = INSTITUCIONES.find((i) => i.slug === INSTITUCION_DESTACADA);
+if (uap) {
+  const ofertasUap = ofertasDe(uap);
+  CARRERAS_DESTACADAS.forEach((nombre, k) => {
+    const oferta = ofertasUap.find((o) => o.carrera === nombre && o.nivel === 'Grado');
+    if (oferta) destacadas.splice(k === 0 ? 0 : 2, 0, { institucion: uap, oferta, destacada: true });
+  });
+  destacadas.length = Math.min(destacadas.length, CANTIDAD);
 }
 ---
 <section id="destacadas" class="relative mt-16 scroll-mt-24 overflow-hidden bg-noche px-6 pb-48 pt-24 text-center">
@@ -35,18 +51,18 @@ for (let vuelta = 0; destacadas.length < CANTIDAD && colas.some((c) => c.ofertas
 
 <section class="relative z-10 mx-auto -mt-36 max-w-7xl px-5" data-carrusel aria-roledescription="carrusel" aria-label="Carreras que podrían interesarte">
   <div class="pista" data-pista>
-    {destacadas.map(({ institucion, oferta }) => <div class="diapo"><TarjetaCarreraReal institucion={institucion} oferta={oferta} /></div>)}
+    {destacadas.map(({ institucion, oferta, destacada }) => <div class="diapo"><TarjetaCarreraReal institucion={institucion} oferta={oferta} etiqueta={destacada ? ETIQUETA_DESTACADA : undefined} /></div>)}
   </div>
   <div class="mt-2 flex items-center justify-center gap-5">
     <BotonCarrusel direccion="anterior" />
     <div data-puntos class="flex items-center gap-2"></div>
     <BotonCarrusel direccion="siguiente" />
   </div>
-  <p class="mt-4 text-center text-xs text-gris">Carreras universitarias acreditadas por la ANEAES o ARCU-SUR, del registro de ofertas habilitadas. Duración y costos: los vamos sumando a medida que las instituciones los confirman.</p>
+  <p class="mt-4 text-center text-xs text-gris">Carreras universitarias del registro de ofertas habilitadas: las marcadas como «{ETIQUETA_DESTACADA}» son de una institución destacada; el resto, acreditadas por la ANEAES o ARCU-SUR. Duración y costos: los vamos sumando a medida que las instituciones los confirman.</p>
 </section>
 
 <div class="mt-8 text-center">
-  <a href={RUTAS.buscador} class="inline-flex items-center gap-3 rounded-full bg-rojo px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-marino">
+  <a href={RUTAS.buscador} class="inline-flex items-center gap-3 rounded-full bg-rojo-accesible px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-marino">
     Explorar más carreras <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
   </a>
 </div>

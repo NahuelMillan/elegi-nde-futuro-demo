@@ -31,11 +31,22 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
     <title>{titulo} · Elige Tu Futuro Paraguay</title>
     <meta name="description" content={descripcion} />
     <meta property="og:locale" content="es_PY" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Elige Tu Futuro Paraguay" />
+    <meta property="og:title" content={`${titulo} · Elige Tu Futuro Paraguay`} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL('/marca/og-imagen.jpg', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Elegí tu futuro Paraguay: dos estudiantes con libros" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <slot name="head" />
   </head>
   <body class="min-h-screen bg-fondo">
     <a href="#contenido" class="saltar">Saltar al contenido</a>
-    <p class="bg-rojo px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-widest text-white">Demo · carreras e instituciones del registro oficial · el test vocacional usa carreras de ejemplo</p>
+    <p class="bg-rojo-accesible px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-widest text-white">Demo · carreras e instituciones del registro oficial de Paraguay</p>
     <header class="cabecera-fija sticky top-0 z-50 bg-fondo-claro/95 backdrop-blur" data-cabecera>
       <div class="cabecera mx-auto flex max-w-[1920px] items-center justify-between gap-6">
         <a href={RUTAS.inicio} aria-label="Elegí tu futuro Paraguay, inicio"><Logo clase="cabecera-logo w-auto" /></a>
@@ -87,8 +98,6 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
           <Logo claro clase="h-16 w-auto" />
           <p class="text-sm font-bold">{NOMBRE_PIE}</p>
           <p class="max-w-xs text-[13px] leading-relaxed text-gris-pie">{LEMA_PIE}</p>
-          <p class="pt-2 text-[11px] font-bold uppercase tracking-widest text-white/50">Un proyecto de</p>
-          <span class="inline-block rounded-xl bg-white p-2.5"><img src="/ipg.png" alt="IPG · Instituto Profesional de la Universidad Autónoma de Chile" class="h-9 w-auto" /></span>
         </div>
         {COLUMNAS_PIE.map((columna) => (
           <div>

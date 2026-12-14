@@ -32,7 +32,7 @@ const stats = [
         <div>
           <div class="flex flex-wrap gap-2">
             <span class="rounded-full bg-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white ring-1 ring-white/15">Universidad {c.tipo === 'Pública' ? 'pública' : 'privada'}</span>
-            <span class="rounded-full bg-rojo px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white">Datos de ejemplo</span>
+            <span class="rounded-full bg-rojo-accesible px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white">Datos de ejemplo</span>
             {c.patrocinado && <span class="rounded-full bg-amber-300 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-amber-900">Patrocinado</span>}
           </div>
           <h1 class="mt-3 text-[2.1rem] font-black leading-none tracking-tight text-white wrap-anywhere sm:text-5xl md:text-6xl">{c.nombre}</h1>
@@ -85,7 +85,7 @@ const stats = [
             <label class="block space-y-1.5"><span class="text-[10px] font-extrabold uppercase tracking-widest text-gris">Correo electrónico *</span><input required name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" class={input} /></label>
             <label class="block space-y-1.5"><span class="text-[10px] font-extrabold uppercase tracking-widest text-gris">Celular / WhatsApp</span><input name="telefono" type="tel" placeholder="+595 981 123 456" autocomplete="tel" class={input} /></label>
             <label class="flex gap-3 text-xs text-gris"><input required type="checkbox" name="consentimiento" class="mt-0.5 size-4 shrink-0 accent-violeta" /><span>Acepto que {c.institucionNombre} use mis datos para contactarme sobre esta carrera (política v1.0).</span></label>
-            <button class="w-full rounded-xl bg-rojo py-3.5 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30">Solicitar información</button>
+            <button class="w-full rounded-xl bg-rojo-accesible py-3.5 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30">Solicitar información</button>
             <p data-ok class="hidden rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-sema-verde">Listo. En la demo no se envía nada.</p>
           </form>
         ) : (

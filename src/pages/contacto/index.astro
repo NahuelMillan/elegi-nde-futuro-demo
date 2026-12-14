@@ -1,49 +1,27 @@
 ---
-// Contacto general y publicidad para instituciones (tabla mensajes_contacto en Supabase).
-// /contacto/?tipo=publicidad abre el formulario comercial.
+// Contacto general (tabla mensajes_contacto en Supabase).
 import Base from '../../layouts/Base.astro';
 import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
 import { RUTAS_CONTENIDO } from '../../data/contenido';
 
-const beneficios = [
-  { titulo: 'Más visibilidad', texto: 'Aumentá el reconocimiento de tu institución entre quienes están eligiendo qué estudiar.' },
-  { titulo: 'Tu oferta, completa', texto: 'Promocioná carreras, sedes y modalidades, con costos y requisitos de ingreso.' },
-  { titulo: 'Estudiantes interesados', texto: 'Llegá a jóvenes que ya están buscando una carrera en tu área o departamento.' },
-  { titulo: 'Contactos reales', texto: 'Recibí solicitudes de información que el estudiante envía por voluntad propia.' },
-];
 ---
-<Base titulo="Contacto" activa="contacto" descripcion="Escribinos para consultas sobre Elige Tu Futuro Paraguay o para publicitar tu institución.">
+<Base titulo="Contacto" activa="contacto" descripcion="Escribinos para consultas sobre Elige Tu Futuro Paraguay.">
   <PortadaSeccion
     etiqueta="Contacto"
     titulo="Hablemos"
-    bajada="¿Tenés una consulta, encontraste un dato que hay que corregir o querés publicitar tu institución? Escribinos."
+    bajada="¿Tenés una consulta o encontraste un dato que hay que corregir? Escribinos."
   />
-
-  <section id="publicidad" class="mx-auto max-w-7xl scroll-mt-32 px-5 pt-12">
-    <h2 class="font-display text-3xl font-black uppercase italic tracking-tight text-tinta">Para <span class="text-rojo">instituciones</span></h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {beneficios.map((b) => <div class="tarjeta"><h3 class="text-lg font-extrabold text-tinta">{b.titulo}</h3><p class="mt-2 text-sm text-gris">{b.texto}</p></div>)}
-    </div>
-    <p class="mt-4 text-sm text-gris">Todo espacio pagado se muestra con la etiqueta «Patrocinado» y nunca cambia el orden del buscador, los resultados del test ni el semáforo.</p>
-  </section>
 
   <section class="mx-auto max-w-3xl px-5 pt-12">
     <form class="tarjeta grid gap-5" data-tabla="mensajes_contacto" data-gracias="¡Gracias! Recibimos tu mensaje y te respondemos pronto." novalidate>
-      <fieldset class="flex flex-wrap gap-2">
-        <legend class="sr-only">Motivo</legend>
-        <label class="casilla rounded-xl bg-fondo-claro px-4 py-3"><input type="radio" name="tipo" value="consulta" checked /> Consulta general</label>
-        <label class="casilla rounded-xl bg-fondo-claro px-4 py-3"><input type="radio" name="tipo" value="publicidad" /> Publicidad para instituciones</label>
-      </fieldset>
+      <input type="hidden" name="tipo" value="consulta" />
       <div class="grid gap-5 sm:grid-cols-2">
         <label class="campo-form"><span>Nombre y apellido</span><input name="nombre" required minlength="2" maxlength="120" autocomplete="name" /></label>
         <label class="campo-form"><span>Correo</span><input name="email" type="email" required autocomplete="email" /></label>
         <label class="campo-form"><span>Teléfono (opcional)</span><input name="telefono" type="tel" maxlength="30" autocomplete="tel" /></label>
-        <div data-si="tipo=publicidad" hidden>
-          <label class="campo-form"><span>Institución</span><input name="organizacion" maxlength="200" data-requerido autocomplete="organization" /></label>
-        </div>
       </div>
       <label class="campo-form"><span>Mensaje</span><textarea name="mensaje" rows="5" required minlength="5" maxlength="2000"></textarea></label>
-      <label class="casilla"><input type="checkbox" name="acepta_privacidad" required /> Leí la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline" target="_blank">política de privacidad</a>.</label>
+      <label class="casilla"><input type="checkbox" name="acepta_privacidad" required /> Leí la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline" target="_blank" rel="noopener">política de privacidad</a>.</label>
       <p data-estado hidden role="status"></p>
       <button type="submit" class="boton-enviar justify-self-start">Enviar mensaje</button>
     </form>
@@ -51,11 +29,7 @@ const beneficios = [
 </Base>
 
 <script>
-  import { conectarCondicionales, iniciarFormulario } from '../../scripts/formularios';
+  import { iniciarFormulario } from '../../scripts/formularios';
   const formulario = document.querySelector<HTMLFormElement>('form[data-tabla]')!;
-  if (new URLSearchParams(location.search).get('tipo') === 'publicidad') {
-    formulario.querySelector<HTMLInputElement>('input[name="tipo"][value="publicidad"]')!.checked = true;
-  }
-  conectarCondicionales(formulario);
   iniciarFormulario(formulario);
 </script>

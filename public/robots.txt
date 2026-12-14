@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elegi-nde-futuro-demo.vercel.app/sitemap.xml

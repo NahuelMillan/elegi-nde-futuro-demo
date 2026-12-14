@@ -2,6 +2,7 @@
 // para no meter el catálogo completo en el JavaScript de la página: lo descarga una vez y filtra en memoria.
 import type { ColorSemaforo, DatosBuscador } from '../data/catalogo';
 import { conTildes } from '../data/textos';
+import { ayudaHabilitada, habilitacionDe } from '../data/acreditacion';
 
 const POR_PAGINA = 24;
 
@@ -39,12 +40,11 @@ function desempacar(d: DatosBuscador): Carrera[] {
   });
 }
 
-/** Semáforo con datos reales (lo calcula el ETL): verde = acreditada (ANEAES / ARCU-SUR);
- * amarillo = en proceso de evaluación en la ANEAES; naranja = habilitada sin acreditación. */
+/** Semáforo: todas las carreras del buscador están habilitadas (verde). */
 function semaforo(c: Carrera): string {
-  if (c.semaforo === 'verde') return `<span class="semaforo verde" title="Habilitada por el CONES y acreditada por ${escapar(c.acreditada)}: tiene sello de calidad.">Habilitada y acreditada</span>`;
-  if (c.semaforo === 'amarillo') return '<span class="semaforo amarillo" title="Habilitada; la institución la inscribió en la ANEAES para evaluación (Convocatoria 2026).">En proceso de acreditación</span>';
-  return '<span class="semaforo naranja" title="Habilitada por el CONES, sin acreditación informada. Consultá a la institución.">Sin sello de calidad</span>';
+  const h = habilitacionDe();
+  const ayuda = ayudaHabilitada(c.semaforo === 'verde' ? c.acreditada : null);
+  return `<span class="semaforo ${h.clase}" title="${escapar(ayuda)}">${h.texto}</span>`;
 }
 
 function tarjeta(c: Carrera): string {
@@ -58,8 +58,8 @@ function tarjeta(c: Carrera): string {
       ${c.modalidad ? `<span class="etiqueta-nivel">${escapar(c.modalidad)}</span>` : ''}
       ${lugar ? `<span class="etiqueta-nivel">${escapar(lugar)}</span>` : ''}
     </div>
-    <a href="${c.ruta}" class="mt-auto flex items-center gap-3 pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo hover:underline">
-      ${c.logo ? `<span class="logo-institucion chico${c.logoOscuro ? ' oscuro' : ''}"><img src="${c.logo}" alt="" loading="lazy" decoding="async"></span>` : ''}
+    <a href="${c.ruta}" class="mt-auto flex items-center gap-3 pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo-accesible hover:underline">
+      ${c.logo ? `<span class="logo-institucion chico${c.logoOscuro ? ' oscuro' : ''}"><img src="${c.logo}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>` : ''}
       <span>${escapar(c.institucion)} →</span>
     </a>
   </article>`;
@@ -104,7 +104,7 @@ export async function iniciarBuscador(raiz: HTMLElement): Promise<void> {
     if (valor && [...select.options].some((o) => o.value === valor)) select.value = valor;
   }
   const estadosUrl = parametros.getAll('estado');
-  if (estadosUrl.length) estados.forEach((e) => { e.checked = !e.disabled && estadosUrl.includes(e.value); });
+  if (estadosUrl.length) estados.forEach((e) => { e.checked = estadosUrl.some((v) => v === e.value || e.value.split(',').includes(v)); });
 
   let carreras: Carrera[] = [];
   try {
@@ -124,6 +124,11 @@ export async function iniciarBuscador(raiz: HTMLElement): Promise<void> {
   const pintarMas = () => {
     const primeraNueva = mostradas;
     resultados.insertAdjacentHTML('beforeend', filtradas.slice(mostradas, mostradas + POR_PAGINA).map(tarjeta).join(''));
+    // Fundido corto y escalonado para las tarjetas recién agregadas
+    [...resultados.children].slice(primeraNueva).forEach((t, i) => {
+      (t as HTMLElement).classList.add('entra');
+      (t as HTMLElement).style.setProperty('--i', String(Math.min(i, 12)));
+    });
     mostradas = Math.min(mostradas + POR_PAGINA, filtradas.length);
     mas.hidden = mostradas >= filtradas.length;
     mas.textContent = `Ver más (${(filtradas.length - mostradas).toLocaleString('es-PY')} restantes)`;
@@ -149,7 +154,7 @@ export async function iniciarBuscador(raiz: HTMLElement): Promise<void> {
     }
     const semaforoCambiado = estados.some((e, i) => e.checked !== estadosIniciales[i]);
     if (semaforoCambiado) {
-      activos.push({ texto: `Semáforo: ${estados.filter((e) => e.checked).length} de ${estados.filter((e) => !e.disabled).length}`, quitar: () => estados.forEach((e, i) => { e.checked = estadosIniciales[i]; }) });
+      activos.push({ texto: `Acreditación: ${estados.filter((e) => e.checked).map((e) => e.dataset.texto).join(' y ') || 'ninguna'}`, quitar: () => estados.forEach((e, i) => { e.checked = estadosIniciales[i]; }) });
     }
     chips.innerHTML = activos.map((a, i) => `<button type="button" class="chip-filtro" data-chip="${i}" aria-label="Quitar filtro ${escapar(a.texto)}">${escapar(a.texto)}${ICONO_QUITAR}</button>`).join('');
     chips.querySelectorAll<HTMLButtonElement>('[data-chip]').forEach((boton) => boton.addEventListener('click', () => {
@@ -166,11 +171,11 @@ export async function iniciarBuscador(raiz: HTMLElement): Promise<void> {
   function aplicar() {
     const palabras = normalizar(q.value.trim()).split(/\s+/).filter(Boolean);
     const elegidos = selects.filter(([, s]) => s.value);
-    const colores = new Set(estados.filter((e) => e.checked).map((e) => e.value));
+    const colores = new Set(estados.filter((e) => e.checked).flatMap((e) => e.value.split(',')));
     filtradas = carreras.filter((c) =>
       palabras.every((p) => c.texto.includes(p)) &&
       elegidos.every(([nombre, s]) => c[nombre as keyof Carrera] === s.value) &&
-      colores.has(c.semaforo));
+      (estados.length === 0 || colores.has(c.semaforo)));
     contador.textContent = `${filtradas.length.toLocaleString('es-PY')} ${filtradas.length === 1 ? 'carrera' : 'carreras'}`;
     vacio.hidden = filtradas.length > 0;
     resultados.removeAttribute('aria-busy');
@@ -197,6 +202,12 @@ export async function iniciarBuscador(raiz: HTMLElement): Promise<void> {
     const primera = pintarMas();
     resultados.children[primera]?.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
   });
+  // Carga continua: al acercarse al final de la lista se agregan más tarjetas solas (el botón queda de respaldo).
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entradas) => {
+      if (entradas[0].isIntersecting && !mas.hidden) pintarMas();
+    }, { rootMargin: '600px 0px' }).observe(mas);
+  }
   aplicar();
 }
 

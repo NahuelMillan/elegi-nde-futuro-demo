@@ -11,6 +11,6 @@ const { noticia } = Astro.props;
   <p class="mt-2 flex-1 text-sm text-gris">{noticia.bajada}</p>
   <div class="mt-5 flex items-center justify-between gap-3">
     <time datetime={noticia.publicado_en} class="text-xs font-semibold text-gris">{fechaLarga(noticia.publicado_en)}</time>
-    <a href={RUTAS_CONTENIDO.noticia(noticia.slug)} class="text-xs font-extrabold uppercase tracking-widest text-rojo after:absolute after:inset-0">Leé más ↗</a>
+    <a href={RUTAS_CONTENIDO.noticia(noticia.slug)} class="text-xs font-extrabold uppercase tracking-widest text-rojo-accesible after:absolute after:inset-0">Leé más ↗</a>
   </div>
 </article>

@@ -23,13 +23,13 @@ Una carrera ideal en un lugar al que no podés llegar no sirve. Filtrá por depa
 
 ## 3. Que esté habilitada y, si se puede, acreditada
 
-Revisá el semáforo de cada carrera. Verde significa habilitada y acreditada; naranja, habilitada pero sin acreditación informada. Esa diferencia importa para tu título.
+Revisá el semáforo de cada carrera: «Acreditada» significa que, además de estar habilitada, tiene el sello de calidad de la ANEAES o ARCU-SUR; «No acreditada», que está habilitada pero sin acreditación informada. Esa diferencia importa para tu título.
 
 - Hacé el test vocacional.
 
 - Usá el buscador con tu departamento y tu modalidad.
 
-- Compará el semáforo de las opciones que te queden.', 'Equipo Elige Tu Futuro', '2026-12-12', array['Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)']::text[]),
+- Compará si las opciones que te queden están acreditadas.', 'Equipo Elige Tu Futuro', '2026-12-12', array['Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)']::text[]),
 ('habilitada-no-es-lo-mismo-que-acreditada', 'Habilitada no es lo mismo que acreditada', 'El CONES habilita las carreras y la ANEAES las acredita. Te explicamos la diferencia y cómo leerla en el semáforo.', 'universidades-e-institutos', 'En Paraguay, que una carrera exista en el registro oficial no significa lo mismo que estar acreditada. Son dos pasos distintos, a cargo de dos organismos.
 
 ## Habilitación: el CONES
@@ -42,13 +42,9 @@ La Agencia Nacional de Evaluación y Acreditación de la Educación Superior (AN
 
 ## Cómo lo mostramos
 
-- Verde: habilitada y acreditada (ANEAES o ARCU-SUR).
+- Acreditada (verde): habilitada y acreditada por la ANEAES o ARCU-SUR.
 
-- Amarillo: en proceso de evaluación en la ANEAES.
-
-- Naranja: habilitada, sin acreditación informada.
-
-- Gris: sin dato oficial.
+- No acreditada: habilitada, sin acreditación informada.
 
 Hoy, de las 10.564 carreras activas del catálogo, 74 figuran como acreditadas. Antes de inscribirte, consultá a la institución por el estado actual de tu carrera.', 'Equipo Elige Tu Futuro', '2026-12-12', array['Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)']::text[]),
 ('carrera-universitaria-tecnicatura-o-profesorado', 'Carrera universitaria, tecnicatura o profesorado: ¿cuál va con vos?', 'Tres caminos distintos después del colegio. Qué tiene cada uno y cuántas opciones hay en el país.', 'carreras-y-profesiones', 'Cuando buscás qué estudiar vas a ver tres grandes tipos de carreras. No hay uno mejor que otro: depende de lo que querés hacer y del tiempo que podés dedicar.

@@ -13,7 +13,7 @@ const { etiqueta, titulo, bajada, boton } = Astro.props;
     <p class="eyebrow">{etiqueta}</p>
     <h1 class="mt-5 max-w-4xl font-display text-4xl font-black uppercase italic leading-[1.02] tracking-tight sm:text-6xl">{titulo}</h1>
     <p class="mt-6 max-w-2xl text-lg font-semibold text-fondo/90">{bajada}</p>
-    {boton && <a href={boton.href} class="mt-8 inline-block rounded-xl bg-rojo px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/40 transition hover:bg-white hover:text-rojo">{boton.texto}</a>}
+    {boton && <a href={boton.href} class="mt-8 inline-block rounded-xl bg-rojo-accesible px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/40 transition hover:bg-white hover:text-rojo-accesible">{boton.texto}</a>}
     <slot />
   </div>
 </section>

@@ -8,6 +8,7 @@ import {
 import { RUTAS } from '../../data/carreras';
 import { RUTAS_CONTENIDO } from '../../data/contenido';
 import { conTildes } from '../../data/textos';
+import { HABILITACION, ayudaHabilitada } from '../../data/acreditacion';
 
 export function getStaticPaths() {
   return INSTITUCIONES.map((institucion) => ({ params: { slug: institucion.slug }, props: { institucion } }));
@@ -20,6 +21,16 @@ const ofertas = ofertasDe(i);
 const sitio = sitioDe(i);
 const grupos = NIVELES.map((nivel) => ({ ...nivel, ofertas: ofertas.filter((o) => o.nivel === nivel.clave) })).filter((g) => g.ofertas.length > 0);
 const departamentos = i.departamentos.map(nombreDepartamento).join(', ');
+// Instituciones con el mismo nombre: se distinguen por la ciudad de sus carreras (y un número de sede si coincide).
+const homonimas = INSTITUCIONES.filter((x) => x.nombre === i.nombre);
+const ciudadesDe = (x: Institucion) => [...new Set(ofertasDe(x).map((o) => o.distrito).filter(Boolean))].slice(0, 2).join(', ');
+let lugar = departamentos;
+if (homonimas.length > 1) {
+  const ciudades = ciudadesDe(i);
+  const mismoLugar = homonimas.filter((x) => ciudadesDe(x) === ciudades);
+  lugar = ciudades || departamentos;
+  if (mismoLugar.length > 1) lugar += ` · sede ${mismoLugar.indexOf(i) + 1}`;
+}
 const cifras = [
   { valor: ofertas.length, texto: 'Carreras activas' },
   { valor: i.sedes, texto: i.sedes === 1 ? 'Sede' : 'Sedes' },
@@ -28,7 +39,7 @@ const cifras = [
 ];
 const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
 ---
-<Base titulo={`${i.nombre}: carreras en ${departamentos}`} activa="instituciones" descripcion={`${i.nombre} (${i.tipo}, ${departamentos}): ${ofertas.length} carreras activas y habilitadas.`}>
+<Base titulo={`${i.nombre}: carreras en ${lugar}`} activa="instituciones" descripcion={`${i.nombre} (${i.tipo}, ${departamentos}): ${ofertas.length} carreras activas y habilitadas.`}>
   <section class="relative overflow-hidden bg-linear-to-br from-marino via-marino to-azul px-5 pb-28 pt-12 text-white">
     <div class="mx-auto max-w-7xl">
       <div class="flex flex-wrap items-center gap-3">
@@ -44,9 +55,9 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
         <div class="min-w-0">
           <p class="text-xs font-extrabold uppercase tracking-widest text-rosa">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
           <h1 class="mt-2 max-w-4xl font-display text-[2rem] font-black uppercase italic leading-[1.02] tracking-tight wrap-anywhere sm:text-5xl">{i.nombre}</h1>
-          <p class="mt-3 text-white/75">{departamentos}</p>
+          <p class="mt-3 text-white/75">{lugar}</p>
           <div class="mt-6 flex flex-wrap gap-2">
-            <a href={RUTAS_CONTENIDO.solicitar(i.slug)} class="rounded-xl bg-rojo px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30 transition hover:bg-white hover:text-rojo">Solicitar información</a>
+            <a href={RUTAS_CONTENIDO.solicitar(i.slug)} class="rounded-xl bg-rojo-accesible px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30 transition hover:bg-white hover:text-rojo-accesible">Solicitar información</a>
             <a href={`${RUTAS.buscador}?q=${encodeURIComponent(i.nombre)}`} class="rounded-xl bg-white/10 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white ring-1 ring-white/25 transition hover:bg-white/20">Ver carreras en el buscador</a>
             {sitio && <a href={sitio} target="_blank" rel="noopener" class="rounded-xl bg-white/10 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white ring-1 ring-white/25 transition hover:bg-white/20">Sitio web oficial ↗</a>}
             <a href={RUTAS_CONTENIDO.admision} class="rounded-xl bg-white/10 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white ring-1 ring-white/25 transition hover:bg-white/20">Cómo ingresar</a>
@@ -85,11 +96,7 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
                     {o.titulo && <p class="mt-1 text-sm text-gris">{o.titulo}</p>}
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 md:justify-end">
-                    {o.semaforo === 'verde' || (!o.semaforo && o.acreditada)
-                      ? <span class="semaforo verde" title={`Habilitada por el CONES y acreditada por ${o.acreditada}: tiene sello de calidad.`}>Habilitada y acreditada</span>
-                      : o.semaforo === 'amarillo'
-                        ? <span class="semaforo amarillo" title="Habilitada; la institución la inscribió en la ANEAES para evaluación (Convocatoria 2026).">En proceso de acreditación</span>
-                        : <span class="semaforo naranja" title="Habilitada por el CONES, sin acreditación informada. Consultá a la institución.">Sin sello de calidad</span>}
+                    <span class:list={['semaforo', HABILITACION.habilitada.clase]} title={ayudaHabilitada(o.acreditada)}>{HABILITACION.habilitada.texto}</span>
                     {o.modalidad && <span class="etiqueta-nivel">{o.modalidad}</span>}
                     <span class="etiqueta-nivel">{[o.distrito, nombreDepartamento(o.departamento)].filter(Boolean).join(', ')}</span>
                   </div>
@@ -100,7 +107,7 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
         ))}
       </>
     )}
-    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Semáforo: verde, habilitada por el CONES y acreditada (ANEAES o ARCU-SUR); amarillo, inscrita en la ANEAES para evaluación (Convocatoria 2026); naranja, habilitada sin acreditación informada. Para confirmar el estado vigente de una acreditación, <a href={URL_ANEAES} target="_blank" rel="noopener" class="font-bold text-azul hover:underline">consultá en la ANEAES ↗</a>.</p>
+    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras de esta lista están habilitadas por el CONES (verde). Si una carrera no figura en el registro, no está habilitada. Para saber si además tiene acreditación, <a href={URL_ANEAES} target="_blank" rel="noopener" class="font-bold text-azul hover:underline">consultá en la ANEAES ↗</a>.</p>
   </div>
 </Base>
 

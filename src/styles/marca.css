@@ -9,6 +9,8 @@
   --font-display: "Poppins", "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-rojo: #ff1935;
+  /* Rojo para textos chicos y botones con texto blanco: contraste 5,3:1 (WCAG AA). El rojo de marca queda para títulos grandes y adornos. */
+  --color-rojo-accesible: #d70f2a;
   --color-azul: #004cc6;
   --color-marino: #161766;
   --color-rosa: #ff7f8f;
@@ -31,4 +33,5 @@
   --color-sema-amarillo: #c98a0b;
   --color-sema-naranja: #d9641a;
   --color-sema-gris: #8a93a8;
+  --color-sema-rojo: #d4202c;
 }

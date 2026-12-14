@@ -43,7 +43,7 @@ const instituciones = [...INSTITUCIONES].sort((a, b) => a.nombre.localeCompare(b
           <label class="casilla"><input type="checkbox" name="autorizacion_tutor" data-requerido /> Mi madre, padre o tutor sabe que envío este formulario y está de acuerdo.</label>
         </div>
         <label class="casilla"><input type="checkbox" name="acepta_contacto" required /> Quiero que esta institución me contacte por correo o teléfono.</label>
-        <label class="casilla"><input type="checkbox" name="acepta_privacidad" required /> Leí la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline" target="_blank">política de privacidad</a>.</label>
+        <label class="casilla"><input type="checkbox" name="acepta_privacidad" required /> Leí la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline" target="_blank" rel="noopener">política de privacidad</a>.</label>
       </div>
       <input type="hidden" name="origen" value="" data-origen />
       <p data-estado hidden role="status"></p>

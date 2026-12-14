@@ -1,11 +1,29 @@
 {
   "categorias": [
-    { "slug": "orientacion-vocacional", "nombre": "Orientación vocacional" },
-    { "slug": "carreras-y-profesiones", "nombre": "Carreras y profesiones" },
-    { "slug": "universidades-e-institutos", "nombre": "Universidades e institutos" },
-    { "slug": "becas-y-admision", "nombre": "Becas y admisión" },
-    { "slug": "consejos-para-estudiantes", "nombre": "Consejos para estudiantes" },
-    { "slug": "tendencias-laborales", "nombre": "Tendencias laborales" }
+    {
+      "slug": "orientacion-vocacional",
+      "nombre": "Orientación vocacional"
+    },
+    {
+      "slug": "carreras-y-profesiones",
+      "nombre": "Carreras y profesiones"
+    },
+    {
+      "slug": "universidades-e-institutos",
+      "nombre": "Universidades e institutos"
+    },
+    {
+      "slug": "becas-y-admision",
+      "nombre": "Becas y admisión"
+    },
+    {
+      "slug": "consejos-para-estudiantes",
+      "nombre": "Consejos para estudiantes"
+    },
+    {
+      "slug": "tendencias-laborales",
+      "nombre": "Tendencias laborales"
+    }
   ],
   "noticias": [
     {
@@ -22,12 +40,14 @@
         "## 2. Dónde y cómo podés estudiar",
         "Una carrera ideal en un lugar al que no podés llegar no sirve. Filtrá por departamento y por modalidad: presencial, semipresencial, a distancia o virtual.",
         "## 3. Que esté habilitada y, si se puede, acreditada",
-        "Revisá el semáforo de cada carrera. Verde significa habilitada y acreditada; naranja, habilitada pero sin acreditación informada. Esa diferencia importa para tu título.",
+        "Revisá el semáforo de cada carrera: «Acreditada» significa que, además de estar habilitada, tiene el sello de calidad de la ANEAES o ARCU-SUR; «No acreditada», que está habilitada pero sin acreditación informada. Esa diferencia importa para tu título.",
         "- Hacé el test vocacional.",
         "- Usá el buscador con tu departamento y tu modalidad.",
-        "- Compará el semáforo de las opciones que te queden."
+        "- Compará si las opciones que te queden están acreditadas."
       ],
-      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"]
+      "fuentes": [
+        "Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"
+      ]
     },
     {
       "slug": "habilitada-no-es-lo-mismo-que-acreditada",
@@ -43,13 +63,13 @@
         "## Acreditación: la ANEAES",
         "La Agencia Nacional de Evaluación y Acreditación de la Educación Superior (ANEAES) evalúa la calidad de una carrera. Si la aprueba, la carrera queda acreditada por un período.",
         "## Cómo lo mostramos",
-        "- Verde: habilitada y acreditada (ANEAES o ARCU-SUR).",
-        "- Amarillo: en proceso de evaluación en la ANEAES.",
-        "- Naranja: habilitada, sin acreditación informada.",
-        "- Gris: sin dato oficial.",
+        "- Acreditada (verde): habilitada y acreditada por la ANEAES o ARCU-SUR.",
+        "- No acreditada: habilitada, sin acreditación informada.",
         "Hoy, de las 10.564 carreras activas del catálogo, 74 figuran como acreditadas. Antes de inscribirte, consultá a la institución por el estado actual de tu carrera."
       ],
-      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"]
+      "fuentes": [
+        "Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"
+      ]
     },
     {
       "slug": "carrera-universitaria-tecnicatura-o-profesorado",
@@ -68,7 +88,9 @@
         "Formación para enseñar en la educación inicial, escolar básica o media. Se dicta sobre todo en institutos de formación docente. Hay 793 activos.",
         "Confirmá siempre la duración y el título exacto con la institución: cambian de una carrera a otra."
       ],
-      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"]
+      "fuentes": [
+        "Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"
+      ]
     },
     {
       "slug": "que-es-arancel-cero",
@@ -85,7 +107,9 @@
         "- Las fechas y los requisitos de la convocatoria de este año.",
         "Las condiciones pueden cambiar de un año a otro. Antes de decidir, confirmalas con la universidad pública donde querés estudiar."
       ],
-      "fuentes": ["Ley 6628/2020"]
+      "fuentes": [
+        "Ley 6628/2020"
+      ]
     },
     {
       "slug": "las-areas-con-mas-carreras-en-paraguay",
@@ -106,7 +130,9 @@
         "## Más oferta no siempre es más salida",
         "Un área con muchas carreras también tiene muchos egresados. Cruzá esta información con lo que te gusta y con el campo laboral de cada profesión antes de decidir."
       ],
-      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto). Cifras de carreras activas con área informada."]
+      "fuentes": [
+        "Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto). Cifras de carreras activas con área informada."
+      ]
     }
   ]
 }

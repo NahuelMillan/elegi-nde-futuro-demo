@@ -1,69 +1,138 @@
 ---
+// Test vocacional con el flujo de eligetufuturo.cl, en voseo y con carreras reales de la base de Supabase.
+// Preguntas y textos: src/data/test.ts · lógica: src/scripts/test.ts · recomendaciones: etl/supabase/07_test_vocacional.sql
 import Base from '../../layouts/Base.astro';
-import { DEPARTAMENTOS, MODALIDADES, RUTAS, paraCliente } from '../../data/carreras';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+import { PREGUNTAS, CONTEXTO, ICONOS } from '../../data/test';
 
-const datos = JSON.stringify(paraCliente());
-const sel = 'w-full rounded-xl border border-gray-200 bg-fondo px-4 py-3 font-semibold focus:border-violeta focus:outline-none focus:ring-4 focus:ring-violeta/20';
+const pasos = [
+  { titulo: `Respondés ${PREGUNTAS.length + CONTEXTO.length} preguntas`, texto: `${PREGUNTAS.length} sobre tus intereses, sin respuestas correctas ni incorrectas, y ${CONTEXTO.length} sobre tu situación: dónde querés estudiar, cómo querés cursar, qué tipo de institución preferís y qué tipo de carrera buscás.` },
+  { titulo: 'Calculamos tu perfil RIASEC', texto: 'Tus respuestas se reparten entre seis dimensiones: Realista, Investigador, Artístico, Social, Emprendedor y Convencional. Ves el detalle completo, no solo la ganadora.' },
+  { titulo: 'Recibís carreras concretas', texto: 'Cruzamos tu perfil con las carreras habilitadas del registro oficial de Paraguay y te mostramos las que encajan, con la institución, el departamento y su semáforo de calidad.' },
+];
+const faq = [
+  { p: '¿El test es gratis?', r: 'Sí. Es gratis y no tenés que pagar nada para ver tu resultado.' },
+  { p: '¿Cuánto tarda?', r: 'Unos 5 minutos. Si cerrás la página, al volver seguís donde quedaste (durante 2 horas).' },
+  { p: '¿En qué se basa?', r: 'En el modelo RIASEC de John Holland, uno de los más usados en orientación vocacional. Agrupa los intereses en seis tipos y los relaciona con carreras.' },
+  { p: '¿De dónde salen las carreras?', r: 'Del registro de ofertas habilitadas de educación superior de Paraguay. Solo te recomendamos carreras activas y habilitadas por el CONES: por eso todas salen en verde en el semáforo.' },
+  { p: '¿Qué hacen con mis datos?', r: 'Guardamos tu resultado para que no se pierda y, solo si lo aceptás, para avisarte de becas y fechas de inscripción. No se los pasamos a ninguna institución sin que vos lo pidas.' },
+];
+const ico = (n: keyof typeof ICONOS) => ICONOS[n];
 ---
-<Base titulo="Test vocacional gratis: descubrí qué estudiar en Paraguay" activa="test" descripcion="Test vocacional RIASEC gratuito para jóvenes de Paraguay, con recomendaciones de carreras habilitadas.">
-  <script type="application/json" id="datos" set:html={datos}></script>
-  <section class="bg-linear-to-b from-[#f7f6fe] to-fondo px-5 pb-10 pt-16 text-center">
+<Base titulo="Test vocacional gratis: descubrí qué estudiar en Paraguay" activa="test" descripcion="Test vocacional RIASEC gratuito: descubrí tu perfil y recibí carreras reales de universidades e institutos de Paraguay.">
+  <section class="bg-linear-to-b from-[#f7f6fe] to-fondo px-5 pb-8 pt-14 text-center">
     <p class="eyebrow">Test vocacional</p>
     <h1 class="mx-auto mt-4 max-w-4xl text-4xl font-black uppercase italic leading-[1.02] tracking-tight md:text-6xl">¿No sabés qué estudiar? <span class="text-violeta">Descubrí qué carrera va con vos.</span></h1>
     <p class="mx-auto mt-5 max-w-2xl text-gris">Respondé unas preguntas sobre tus intereses, conocé tu perfil vocacional y explorá carreras relacionadas con lo que te gusta.</p>
-    <a href="#test" class="mt-7 inline-block rounded-xl bg-rojo px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30 transition hover:bg-marino">Comenzar test gratis</a>
   </section>
 
-  <div class="mx-auto max-w-4xl px-5">
-    <a href={RUTAS.inicio} class="inline-flex items-center gap-2 rounded-full border border-violeta/30 px-4 py-1.5 text-xs font-bold text-violeta">← Volver</a>
-    <div id="test" class="mt-6 scroll-mt-28 rounded-[40px] bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5 sm:p-10">
-      <!-- 1 · preguntas -->
-      <section data-paso="preguntas">
-        <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-gris">
-          <span data-cuenta>Pregunta 1 de 12</span>
-          <button type="button" data-volver class="rounded-full px-3 py-1 hover:bg-fondo disabled:opacity-30">← Anterior</button>
+  <div class="mx-auto max-w-5xl px-5">
+    <div id="test" class="test-tarjeta scroll-mt-28" aria-live="polite">
+      <div class="flex min-h-9 items-center justify-between gap-4">
+        <button type="button" data-volver hidden class="rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-widest text-gris hover:bg-fondo">← Anterior</button>
+        <div data-progreso hidden class="flex-1">
+          <p data-cuenta class="text-right text-xs font-extrabold uppercase tracking-widest text-gris"></p>
+          <div class="mt-2 h-2 overflow-hidden rounded-full bg-fondo"><div data-barra class="h-full w-0 rounded-full bg-linear-to-r from-violeta to-rojo transition-all duration-500"></div></div>
         </div>
-        <div class="mt-3 h-2.5 overflow-hidden rounded-full bg-fondo"><div data-barra class="h-full w-0 rounded-full bg-linear-to-r from-azul to-rojo transition-all duration-500"></div></div>
-        <p data-texto class="mt-10 min-h-[5rem] text-center text-3xl font-black uppercase italic leading-tight tracking-tight md:text-4xl"></p>
-        <div data-opciones class="mt-8 grid gap-3 sm:grid-cols-3"></div>
-      </section>
+      </div>
+      <p data-retomado hidden class="aviso mx-auto mb-4 max-w-xl text-center text-sm">Seguís donde habías quedado.</p>
 
-      <!-- 2 · contexto: ordena, nunca excluye (RN-06) -->
-      <section data-paso="contexto" class="hidden">
-        <h2 class="text-center text-3xl font-black uppercase italic tracking-tight">¡Listo! Contanos de vos</h2>
-        <p class="mt-2 text-center text-gris">Solo lo usamos para ordenar las recomendaciones. Ninguna carrera queda afuera por tus respuestas.</p>
-        <form data-contexto class="mt-8 grid gap-5 sm:grid-cols-2">
-          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">¿Dónde querés estudiar?</span>
-            <select name="departamento" class={sel}><option value="no-se">No lo sé</option>{DEPARTAMENTOS.map((d) => <option>{d}</option>)}</select></label>
-          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Modalidad preferida</span>
-            <select name="modalidad" class={sel}><option value="no-se">No lo sé</option>{MODALIDADES.map((m) => <option>{m}</option>)}</select></label>
-          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Tipo de colegio</span>
-            <select name="colegio" class={sel}><option value="no-se">No lo sé</option><option value="publico">Público</option><option value="subvencionado">Subvencionado</option><option value="privado">Privado</option></select></label>
-          <label class="space-y-2"><span class="text-xs font-extrabold uppercase tracking-widest text-gris">Presupuesto mensual</span>
-            <select name="presupuesto" class={sel}><option value="no-se">No lo sé</option><option value="0">Necesito que sea sin arancel</option><option value="1000000">Hasta Gs. 1.000.000</option><option value="1500000">Hasta Gs. 1.500.000</option><option value="99999999">Más de Gs. 1.500.000</option></select></label>
-          <button class="rounded-xl bg-rojo px-6 py-4 text-sm font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30 transition hover:bg-marino sm:col-span-2">Ver mis carreras</button>
+      <!-- 1 · Nombre -->
+      <section data-paso="0" class="mx-auto max-w-xl text-center">
+        <span class="test-icono-grande"><svg viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" /></svg></span>
+        <h2 tabindex="-1" class="mt-6 text-3xl font-black uppercase italic tracking-tight text-tinta outline-none md:text-4xl">¡Hola! ¿Cómo te llamás?</h2>
+        <p class="mt-2 text-gris">Para personalizar tu resultado.</p>
+        <form data-form-nombre class="mt-8 grid gap-4">
+          <label><span class="sr-only">Nombres</span><input name="nombre" autocomplete="given-name" maxlength="80" placeholder="Nombres" class="test-campo" /></label>
+          <label><span class="sr-only">Apellidos</span><input name="apellido" autocomplete="family-name" maxlength="80" placeholder="Apellidos" class="test-campo" /></label>
+          <button type="submit" disabled aria-describedby="pista-nombre" class="test-boton">Continuar <span aria-hidden="true">›</span></button>
+          <p id="pista-nombre" data-pista-nombre class="text-xs font-semibold text-gris">Escribí tu nombre y apellido para continuar.</p>
         </form>
       </section>
 
-      <!-- 3 · resultados -->
-      <section data-paso="resultados" class="hidden">
-        <div class="grid gap-6 rounded-[28px] bg-noche p-6 text-white md:grid-cols-[1fr_1.2fr] md:p-8">
-          <div>
-            <p class="text-xs font-extrabold uppercase tracking-widest text-lila-claro">Tu perfil</p>
-            <h2 class="mt-2 text-4xl font-black uppercase italic leading-none tracking-tight degradado-2" data-titulo-perfil></h2>
-            <p class="mt-4 text-white/70">El modelo RIASEC de Holland agrupa los intereses en seis tipos. Tus dos más fuertes guían las recomendaciones.</p>
+      <!-- 2 · Contacto y consentimiento -->
+      <section data-paso="1" hidden class="mx-auto max-w-xl text-center">
+        <h2 data-saludo tabindex="-1" class="text-3xl font-black uppercase italic tracking-tight text-tinta outline-none md:text-4xl">Un último paso</h2>
+        <p class="mt-2 text-gris">Guardamos tu resultado para que no se pierda.</p>
+        <form data-form-contacto class="mt-8 grid gap-4 text-left">
+          <label class="test-campo-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6" /></svg>
+            <span class="sr-only">Correo electrónico</span><input name="email" type="email" autocomplete="email" placeholder="Correo electrónico" required /></label>
+          <label class="test-campo-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01" /></svg>
+            <span class="sr-only">Teléfono o WhatsApp (opcional)</span><input name="telefono" type="tel" autocomplete="tel" maxlength="30" placeholder="+595 981 123 456 (opcional)" /></label>
+          <div class="grid gap-3 rounded-2xl bg-fondo-claro p-4 text-sm">
+            <label class="casilla"><input type="checkbox" name="es_menor" /> Tengo menos de 18 años</label>
+            <div data-tutor hidden><label class="casilla"><input type="checkbox" name="autorizacion_tutor" /> Mi madre, padre o tutor sabe que hago el test y está de acuerdo.</label></div>
+            <label class="casilla"><input type="checkbox" name="acepta_terminos" /> <span>Acepto los <a href={RUTAS_CONTENIDO.terminos} target="_blank" rel="noopener" class="font-bold text-azul underline">términos y condiciones</a> y la <a href={RUTAS_CONTENIDO.privacidad} target="_blank" rel="noopener" class="font-bold text-azul underline">política de privacidad</a>.</span></label>
+            <label class="casilla"><input type="checkbox" name="acepta_novedades" /> Quiero que me avisen de becas y fechas de inscripción (opcional).</label>
           </div>
-          <div data-perfil class="grid gap-2.5 [&_.text-sm]:text-white"></div>
+          <button type="submit" disabled class="test-boton">Comenzar test <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0zM20 3v4M22 5h-4" /></svg></button>
+        </form>
+      </section>
+
+      <!-- 3 · Preguntas (intereses y contexto) -->
+      <section data-paso="pregunta" hidden>
+        <h2 data-pregunta tabindex="-1" class="mx-auto mt-4 max-w-4xl text-center text-3xl font-black uppercase italic leading-tight tracking-tight text-tinta outline-none md:text-5xl"></h2>
+        <p data-ayuda hidden class="mx-auto mt-3 max-w-2xl text-center text-gris"></p>
+        <div data-opciones class="test-opciones dos"></div>
+      </section>
+
+      <!-- 4 · Análisis -->
+      <section data-paso="analisis" hidden class="py-16 text-center">
+        <span class="test-cargando" aria-hidden="true"></span>
+        <h2 tabindex="-1" class="mt-8 text-2xl font-black uppercase italic tracking-tight text-tinta outline-none">Armando tu resultado</h2>
+        <p data-frase class="mt-2 text-gris"></p>
+        <div data-error hidden class="vacio mx-auto mt-8 max-w-md">
+          <p class="font-extrabold text-tinta">No pudimos calcular tu resultado</p>
+          <p class="mt-1 text-sm text-gris">Revisá tu conexión y probá de nuevo.</p>
+          <button type="button" data-reintentar class="boton-tarjeta principal mx-auto mt-4 px-6">Reintentar</button>
+        </div>
+      </section>
+
+      <!-- 5 · Resultado -->
+      <section data-paso="resultado" hidden>
+        <div class="grid gap-6 rounded-[28px] bg-noche p-6 text-white md:grid-cols-[1fr_1.15fr] md:p-8">
+          <div>
+            <h2 data-titulo-resultado tabindex="-1" class="text-xl font-extrabold text-white/80 outline-none"></h2>
+            <p class="mt-3 text-xs font-extrabold uppercase tracking-widest text-lila-claro">Tu perfil vocacional</p>
+            <p data-perfil-nombre class="degradado-2 mt-1 text-4xl font-black uppercase italic leading-none tracking-tight"></p>
+            <p data-perfil-texto class="mt-4 text-white/75"></p>
+          </div>
+          <div data-perfil-barras class="grid content-center gap-2.5"></div>
         </div>
         <div class="mt-10 flex flex-wrap items-end justify-between gap-3">
-          <h3 class="text-3xl font-black uppercase italic tracking-tight">Carreras para <span class="text-violeta">vos</span></h3>
-          <button type="button" data-reiniciar class="text-xs font-extrabold uppercase tracking-widest text-violeta hover:underline">Repetir el test</button>
+          <h3 class="text-3xl font-black uppercase italic tracking-tight text-tinta">Carreras para <span class="text-violeta">vos</span></h3>
+          <button type="button" data-repetir class="text-xs font-extrabold uppercase tracking-widest text-violeta hover:underline">Repetir el test</button>
         </div>
-        <p class="mt-1 text-sm text-gris">Solo carreras habilitadas por el CONES. El patrocinio de una institución no cambia este orden.</p>
-        <div data-recomendadas class="mt-6 grid gap-5 sm:grid-cols-2"></div>
+        <p class="mt-1 text-sm text-gris">Carreras activas del registro oficial de Paraguay. Si una institución destacada ofrece una carrera que encaja con tu perfil, te mostramos su opción con la etiqueta «Destacada».</p>
+        <div data-recomendadas class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </section>
     </div>
   </div>
+
+  <section class="mx-auto max-w-5xl px-5 pt-20">
+    <h2 class="text-center text-3xl font-black tracking-tight text-tinta md:text-4xl">Cómo funciona el test vocacional</h2>
+    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+      {pasos.map((p, i) => (
+        <li class="tarjeta">
+          <span class="grid size-11 place-items-center rounded-xl bg-violeta text-lg font-black text-white">{i + 1}</span>
+          <h3 class="mt-4 text-lg font-extrabold text-tinta">{p.titulo}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-gris">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-5 pt-16">
+    <h2 class="text-center text-3xl font-black tracking-tight text-tinta md:text-4xl">Preguntas frecuentes</h2>
+    <div class="mt-8 grid gap-3">
+      {faq.map((f) => (
+        <details class="tarjeta group !p-0">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-extrabold text-tinta">{f.p}<span class="text-violeta transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+          <p class="px-5 pb-5 text-gris">{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </section>
 </Base>
 
 <script>

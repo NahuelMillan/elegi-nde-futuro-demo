@@ -71,7 +71,6 @@ export const COLUMNAS_PIE: { titulo: string; enlaces: EnlaceSitio[] }[] = [
     titulo: 'Información',
     enlaces: [
       { texto: 'Contacto', href: RUTAS_CONTENIDO.contacto },
-      { texto: 'Publicidad para instituciones', href: RUTAS_CONTENIDO.publicidad },
       { texto: 'Preguntas frecuentes', href: '/#preguntas' },
       { texto: 'Política de privacidad', href: RUTAS_CONTENIDO.privacidad },
       { texto: 'Términos y condiciones', href: RUTAS_CONTENIDO.terminos },

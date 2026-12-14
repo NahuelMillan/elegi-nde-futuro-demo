@@ -47,8 +47,8 @@ const n = (valor: number) => valor.toLocaleString('es-PY');
           <div class="col-span-2"><dt class="dato-etiqueta">Admisión</dt><dd class="font-semibold">Requisitos y fechas: <a href={RUTAS_CONTENIDO.admision} class="text-azul hover:underline">cómo ingresar</a></dd></div>
         </dl>
         <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-bold">
-          {i.sitio && <a href={i.sitio} target="_blank" rel="noopener" class="text-azul hover:underline">Sitio web oficial ↗</a>}
-          <a href={URL_ANEAES} target="_blank" rel="noopener" class="text-azul hover:underline">Saber más en la ANEAES ↗</a>
+          {i.sitio && <a href={i.sitio} target="_blank" rel="noopener" class="tocable text-azul hover:underline">Sitio web oficial ↗</a>}
+          <a href={URL_ANEAES} target="_blank" rel="noopener" class="tocable text-azul hover:underline">Saber más en la ANEAES ↗</a>
         </div>
         <div class="mt-5 grid gap-2">
           <a href={rutaInstitucion(i.slug)} class="boton-tarjeta principal">Conocer institución</a>
@@ -63,7 +63,7 @@ const n = (valor: number) => valor.toLocaleString('es-PY');
 
   <p class="mt-6 text-center text-xs text-gris">Selección: instituciones con más carreras acreditadas por la ANEAES o ARCU-SUR. No es un espacio pagado.</p>
   <div class="mt-6 text-center">
-    <a href={RUTA_INSTITUCIONES} class="inline-flex items-center gap-3 rounded-full bg-marino px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-rojo">
+    <a href={RUTA_INSTITUCIONES} class="inline-flex items-center gap-3 rounded-full bg-marino px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-rojo-accesible">
       Ver todas las instituciones <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
     </a>
   </div>

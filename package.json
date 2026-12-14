@@ -9,7 +9,7 @@
     "build": "astro build",
     "preview": "astro preview --open",
     "astro": "astro",
-    "subir": "git rm -r -f --ignore-unmatch --quiet src/components/carreras/PortadaCarreras.astro src/styles/secciones/carreras.css && git add -A && git commit -m \"Actualización de la demo\" && git push origin pre-prod",
+    "subir": "git rm -r -f --ignore-unmatch --quiet src/components/carreras/PortadaCarreras.astro src/styles/secciones/carreras.css src/pages/carrera src/components/CarreraCard.astro src/components/Semaforo.astro src/scripts/tarjeta.ts && git add -A && git commit -m \"Actualización de la demo\" && git push origin pre-prod",
     "etl": "python -m pip install --quiet --disable-pip-version-check pandas openpyxl pdfplumber & python etl/aneaes_en_proceso.py & python etl/catalogo_a_json.py",
     "publicar": "vercel --prod",
     "subir-prod": "git checkout main && git pull --ff-only origin main && git merge --no-edit pre-prod && git push origin main && git checkout pre-prod",

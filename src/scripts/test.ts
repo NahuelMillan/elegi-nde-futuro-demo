@@ -74,17 +74,21 @@ async function guardarResultado(fila: Record<string, unknown>): Promise<void> {
 
 function tarjetaCarrera(r: Recomendada, perfil: Record<Letra, number>, principal: boolean): string {
   const fuertes = [...new Set(r.letras.split(''))].filter((l) => perfil[l as Letra] > 0).slice(0, 2).map((l) => DIMENSIONES[l as Letra].nombre);
-  const motivo = fuertes.length ? `Encaja con tu lado ${fuertes.join(' y ')}.` : 'Coincide con parte de tus intereses.';
+  // Tono de amigo: te cuenta por qué la carrera va con vos.
+  const lado = fuertes.join(' y ').toLowerCase();
+  const motivo = fuertes.length
+    ? (principal ? `Es la que más va con vos: pega justo con tu lado ${lado}.` : `Va con tu lado ${lado}.`)
+    : 'Tiene bastante de lo que te gusta.';
   const lugar = [r.distrito, r.departamento].filter((v, i, a) => v && a.indexOf(v) === i).join(', ');
   const { clase: color, texto: textoSemaforo } = habilitacionDe();
   const logo = r.institucion_logo
     ? `<span class="logo-institucion chico${r.logo_fondo_oscuro ? ' oscuro' : ''}"><img src="${escapar(r.institucion_logo)}" alt="" width="96" height="96" loading="lazy" decoding="async"></span>`
     : `<span class="logo-institucion chico sin-logo">${escapar(r.institucion.split(/\s+/).filter((p) => p.length > 2).slice(0, 2).map((p) => p[0]).join('').toUpperCase())}</span>`;
   const masOpciones = r.opciones > 1
-    ? `<a href="/herramientas/buscador/?q=${encodeURIComponent(r.carrera)}" class="text-xs font-bold text-azul hover:underline">+${(r.opciones - 1).toLocaleString('es-PY')} opciones más en el país →</a>`
+    ? `<a href="/herramientas/buscador/?q=${encodeURIComponent(r.carrera)}" class="text-xs font-bold text-azul hover:underline">Mirá ${r.opciones - 1 === 1 ? 'otro lugar' : `${(r.opciones - 1).toLocaleString('es-PY')} lugares más`} donde la podés estudiar →</a>`
     : '';
   return `<article class="${principal ? 'test-recomendada principal' : 'test-recomendada'}">
-    ${principal ? '<p class="eyebrow self-start">Tu carrera recomendada</p>' : ''}
+    ${principal ? '<p class="eyebrow self-start">La que más va con vos</p>' : ''}
     <p class="${principal ? 'mt-4' : ''} text-[11px] font-extrabold uppercase tracking-widest text-azul">${escapar(r.nivel)}</p>
     <h3 class="mt-1 ${principal ? 'text-2xl' : 'text-xl'} font-black uppercase italic leading-tight tracking-tight text-tinta">${escapar(conTildes(r.carrera))}</h3>
     <p class="mt-2 text-sm font-semibold text-violeta">${escapar(motivo)}</p>
@@ -100,10 +104,10 @@ function tarjetaCarrera(r: Recomendada, perfil: Record<Letra, number>, principal
     <div class="mt-auto pt-5">
       ${masOpciones}
       <div class="mt-3 grid grid-cols-2 gap-2">
-        <a href="/instituciones/${escapar(r.institucion_slug)}/" class="boton-tarjeta principal">Ver institución</a>
-        <a href="/solicitar-informacion/?institucion=${escapar(r.institucion_slug)}" class="boton-tarjeta">Solicitar información</a>
+        <a href="/instituciones/${escapar(r.institucion_slug)}/" class="boton-tarjeta principal">Conocé el lugar</a>
+        <a href="/solicitar-informacion/?institucion=${escapar(r.institucion_slug)}" class="boton-tarjeta">Pedí info</a>
       </div>
-      ${r.sitio_web ? `<a href="${escapar(r.sitio_web)}" target="_blank" rel="noopener" class="tocable mt-3 text-xs font-bold text-azul hover:underline">Sitio web de la institución ↗</a>` : ''}
+      ${r.sitio_web ? `<a href="${escapar(r.sitio_web)}" target="_blank" rel="noopener" class="tocable mt-3 text-xs font-bold text-azul hover:underline">Pegale una mirada a su web ↗</a>` : ''}
     </div>
   </article>`;
 }
@@ -278,7 +282,7 @@ export function iniciarTest(raiz: HTMLElement): void {
       <span class="w-10 shrink-0 text-right text-xs font-bold text-white/70">${Math.round((perfil[l] / total) * 100)}%</span></div>`).join('');
     $('[data-recomendadas]').innerHTML = recomendadas.length
       ? recomendadas.map((r, i) => tarjetaCarrera(r, perfil, i === 0)).join('')
-      : '<p class="vacio sm:col-span-2">No encontramos carreras con esas condiciones. Probá el test de nuevo eligiendo «Me da lo mismo» en alguna pregunta.</p>';
+      : '<p class="vacio sm:col-span-2">Uy, con lo que elegiste no encontramos carreras. Probá de nuevo y marcá «Me da lo mismo» en alguna pregunta: así te mostramos más opciones.</p>';
     ir(RESULTADO);
   }
 

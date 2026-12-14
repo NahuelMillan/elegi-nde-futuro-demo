@@ -2,6 +2,9 @@
 // Página de inicio: solo compone secciones, en el orden del documento «Elige tu futuro» (Kit Paraguay).
 // El contenido vive en src/data/inicio.ts y src/data/contenido.ts.
 import Base from '../layouts/Base.astro';
+import DatosEstructurados from '../components/DatosEstructurados.astro';
+import { organizacionYSitio, preguntasFrecuentes } from '../data/seo';
+import { PREGUNTAS_FRECUENTES } from '../data/inicio';
 import Portada from '../components/inicio/Portada.astro';
 import BusquedaInicio from '../components/inicio/BusquedaInicio.astro';
 import CarrerasDestacadas from '../components/inicio/CarrerasDestacadas.astro';
@@ -15,6 +18,7 @@ import PreguntasFrecuentes from '../components/inicio/PreguntasFrecuentes.astro'
 import Cierre from '../components/inicio/Cierre.astro';
 ---
 <Base titulo="Orientación vocacional y carreras en Paraguay" activa="inicio">
+  <DatosEstructurados slot="head" nodos={[...organizacionYSitio(Astro.site!), preguntasFrecuentes(PREGUNTAS_FRECUENTES)]} />
   <Portada />
   <BusquedaInicio />
   <CarrerasDestacadas />

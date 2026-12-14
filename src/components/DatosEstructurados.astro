@@ -1,0 +1,6 @@
+---
+// Inserta datos estructurados (JSON-LD) en el <head>. Uso: <DatosEstructurados slot="head" nodos={[...]} />
+interface Props { nodos: Record<string, unknown>[] }
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': Astro.props.nodos }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

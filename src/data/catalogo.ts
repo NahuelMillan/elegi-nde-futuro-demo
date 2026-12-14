@@ -56,7 +56,11 @@ export const URL_ANEAES = 'https://www.aneaes.gov.py/';
 export const RUTA_INSTITUCIONES = '/instituciones/';
 export const rutaInstitucion = (slug: string): string => `${RUTA_INSTITUCIONES}${slug}/`;
 
-export const FUENTE_CATALOGO = 'Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto).';
+/** Fuente y fecha de los datos: se muestran en la web y en los datos estructurados (Google y asistentes de IA). */
+export const FUENTE_OFICIAL = 'Registro de ofertas de educación superior de Paraguay (MEC / CONES)';
+export const FECHA_DATOS = '2026-12-09';
+export const FECHA_DATOS_TEXTO = '9 de diciembre de 2026';
+export const FUENTE_CATALOGO = `Fuente: ${FUENTE_OFICIAL}, datos al ${FECHA_DATOS_TEXTO}.`;
 
 /**
  * Niveles en el orden en que se muestran, con un nombre que entiende quien sale del colegio:

@@ -1,7 +1,8 @@
 """Genera los archivos SQL con los datos del catálogo para cargarlos en Supabase.
 
 Entrada:  etl/catalogo_paraguay.xlsx, src/data/catalogo/*.json, etl/logos/sitios.json
-Salida:   etl/supabase/02_referencias.sql, 03_instituciones.sql, 04_ofertas_parte_N.sql
+Salida:   etl/supabase/02_referencias.sql, 03_instituciones.sql, 04_ofertas_parte_N.sql,
+          09_respaldar_carga.sql (guarda la carga nueva en el respaldo, ver 08_respaldo_catalogo.sql)
           y todo_en_uno.sql (esquema + datos, para psql)
 
 Uso:      python etl/supabase/generar_sql.py
@@ -23,6 +24,8 @@ EXCEL = RAIZ / "etl" / "catalogo_paraguay.xlsx"
 CATALOGO = RAIZ / "src" / "data" / "catalogo"
 CONTENIDO = RAIZ / "src" / "data" / "contenido"
 SITIO_PUBLICO = "https://elegi-nde-futuro-demo.vercel.app"
+# Fuente del Excel: se guarda en el respaldo de cada carga (tabla cargas_catalogo).
+FUENTE_CATALOGO = "Registro de ofertas de educación superior de Paraguay (MEC / CONES), vía ETL del proyecto"
 FILAS_POR_INSERT = 500
 FILAS_POR_ARCHIVO = 3000
 
@@ -192,6 +195,15 @@ def main() -> None:
         (AQUI / f"04_ofertas_parte_{n}.sql").write_text(contenido, encoding="utf-8")
         partes.append(contenido)
 
+    # Respaldo: al terminar la carga, guarda una copia fechada del catálogo nuevo en la base.
+    fecha_excel = pd.Timestamp(EXCEL.stat().st_mtime, unit="s").date().isoformat()
+    respaldo = (
+        "-- Guarda la carga recién hecha en el respaldo (correr al final, después de las partes 04).\n"
+        f"select public.respaldar_catalogo({sql(FUENTE_CATALOGO)}, {sql('etl/' + EXCEL.name)}, {sql(fecha_excel)}, "
+        f"{sql(f'{len(filas_inst)} instituciones y {len(filas_of)} ofertas del Excel')});\n"
+        "select id, creada_en, instituciones, ofertas, ofertas_activas, acreditadas from public.cargas_catalogo order by id desc limit 3;\n"
+    )
+    (AQUI / "09_respaldar_carga.sql").write_text(respaldo, encoding="utf-8")
     (AQUI / "02_referencias.sql").write_text(referencias, encoding="utf-8")
     (AQUI / "03_instituciones.sql").write_text(sql_inst, encoding="utf-8")
     contenido = contenido_sql(id_area, id_departamento)

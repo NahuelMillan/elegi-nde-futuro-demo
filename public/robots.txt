@@ -1,3 +1,4 @@
+# Se permite el acceso a todos los buscadores y asistentes de IA (Google, Bing, ChatGPT, Claude, Perplexity, Gemini…).
 User-agent: *
 Allow: /
 

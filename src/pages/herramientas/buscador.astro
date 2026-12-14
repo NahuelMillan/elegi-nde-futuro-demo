@@ -2,6 +2,8 @@
 // Buscador de carreras sobre el catálogo real del ETL. Las carreras se descargan de /herramientas/carreras.json
 // y se filtran en el navegador (scripts/buscador.ts).
 import Base from '../../layouts/Base.astro';
+import DatosEstructurados from '../../components/DatosEstructurados.astro';
+import { catalogo, migas } from '../../data/seo';
 import PortadaPagina from '../../components/PortadaPagina.astro';
 import {
   AREAS_CATALOGO, DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, MODALIDADES_CATALOGO, NIVELES, RESUMEN_CATALOGO,
@@ -22,6 +24,7 @@ const filtros = [
 ];
 ---
 <Base titulo="Buscador de carreras en Paraguay" activa="buscador" descripcion={`Buscá entre ${RESUMEN_CATALOGO.ofertasActivas.toLocaleString('es-PY')} carreras habilitadas en Paraguay por departamento, nivel, modalidad y área de estudio.`}>
+  <DatosEstructurados slot="head" nodos={[migas(Astro.site!, [{ nombre: 'Buscador de carreras', ruta: Astro.url.pathname }]), catalogo(Astro.site!, RESUMEN_CATALOGO.ofertasActivas, RESUMEN_CATALOGO.instituciones)]} />
   <link slot="head" rel="preload" href={RUTA_DATOS_BUSCADOR} as="fetch" crossorigin="anonymous" />
   <PortadaPagina
     imagen="/marca/carreras-fondo.webp"

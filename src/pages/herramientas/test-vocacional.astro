@@ -2,6 +2,8 @@
 // Test vocacional con el flujo de eligetufuturo.cl, en voseo y con carreras reales de la base de Supabase.
 // Preguntas y textos: src/data/test.ts · lógica: src/scripts/test.ts · recomendaciones: etl/supabase/07_test_vocacional.sql
 import Base from '../../layouts/Base.astro';
+import DatosEstructurados from '../../components/DatosEstructurados.astro';
+import { migas, preguntasFrecuentes } from '../../data/seo';
 import { RUTAS_CONTENIDO } from '../../data/contenido';
 import { PREGUNTAS, CONTEXTO, ICONOS } from '../../data/test';
 
@@ -20,6 +22,7 @@ const faq = [
 const ico = (n: keyof typeof ICONOS) => ICONOS[n];
 ---
 <Base titulo="Test vocacional gratis: descubrí qué estudiar en Paraguay" activa="test" descripcion="Test vocacional RIASEC gratuito: descubrí tu perfil y recibí carreras reales de universidades e institutos de Paraguay.">
+  <DatosEstructurados slot="head" nodos={[migas(Astro.site!, [{ nombre: 'Test vocacional', ruta: Astro.url.pathname }]), preguntasFrecuentes(faq.map((f) => ({ pregunta: f.p, respuesta: f.r })))]} />
   <section class="bg-linear-to-b from-[#f7f6fe] to-fondo px-5 pb-8 pt-14 text-center">
     <p class="eyebrow">Test vocacional</p>
     <h1 class="mx-auto mt-4 max-w-4xl text-4xl font-black uppercase italic leading-[1.02] tracking-tight md:text-6xl">¿No sabés qué estudiar? <span class="text-violeta">Descubrí qué carrera va con vos.</span></h1>
@@ -100,10 +103,10 @@ const ico = (n: keyof typeof ICONOS) => ICONOS[n];
           <div data-perfil-barras class="grid content-center gap-2.5"></div>
         </div>
         <div class="mt-10 flex flex-wrap items-end justify-between gap-3">
-          <h3 class="text-3xl font-black uppercase italic tracking-tight text-tinta">Carreras para <span class="text-violeta">vos</span></h3>
-          <button type="button" data-repetir class="text-xs font-extrabold uppercase tracking-widest text-violeta hover:underline">Repetir el test</button>
+          <h3 class="text-3xl font-black uppercase italic tracking-tight text-tinta">Esto es lo que va con <span class="text-violeta">vos</span></h3>
+          <button type="button" data-repetir class="text-xs font-extrabold uppercase tracking-widest text-violeta hover:underline">Hacer el test de nuevo</button>
         </div>
-        <p class="mt-1 text-sm text-gris">Carreras activas del registro oficial de Paraguay. Si una institución destacada ofrece una carrera que encaja con tu perfil, te mostramos su opción con la etiqueta «Destacada».</p>
+        <p class="mt-1 text-sm text-gris">Mirá, te armamos esta lista con carreras reales y habilitadas en Paraguay que pegan con lo que te gusta. Fijate cuál te llama más, conocé dónde se estudia y, si te interesa, pedí info sin compromiso. Si una institución destacada tiene una carrera que va con vos, te la mostramos con la etiqueta «Destacada».</p>
         <div data-recomendadas class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
       </section>
     </div>

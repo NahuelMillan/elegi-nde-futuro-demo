@@ -14,6 +14,28 @@ en este orden:
 4. `04_ofertas_parte_1.sql` … `04_ofertas_parte_11.sql` — uno por uno, en orden.
 5. `05_contenido_esquema.sql` — noticias, becas, admisión, eventos, mercado laboral, publicidad y formularios.
 6. `06_contenido_datos.sql` — el contenido de la web (sale de `src/data/contenido/*.json`).
+7. `07_test_vocacional.sql` — test vocacional y recomendaciones.
+8. `08_respaldo_catalogo.sql` — respaldo del catálogo oficial (una sola vez).
+9. `09_respaldar_carga.sql` — guarda la carga recién hecha en el respaldo (cada vez que recargás el catálogo).
+
+## Respaldo del catálogo oficial
+
+Cada carga del catálogo queda guardada en la base con su **fecha y fuente**, aunque los sitios del MEC,
+el CONES o la ANEAES estén caídos. Las cargas nuevas **no borran** las anteriores.
+
+- **Para actualizar:** reemplazá `etl/catalogo_paraguay.xlsx` por el nuevo, corré
+  `python etl/catalogo_a_json.py` y `python etl/supabase/generar_sql.py`, y cargá `02`, `03`, las partes `04`
+  y `09`. El `09` guarda la carga nueva como un respaldo más.
+- **Ver los respaldos:** `select * from public.cargas_catalogo order by id desc;`
+- **Volver a una carga anterior** (si un archivo nuevo vino mal): `select public.restaurar_catalogo(1);`
+  Antes de restaurar guarda el estado actual, así que siempre se puede deshacer.
+
+Los respaldos no se pueden leer desde la web: solo desde el panel de Supabase. Cada respaldo ocupa unos 33 MB;
+el plan gratis de Supabase da 500 MB, así que conviene borrar respaldos viejos cuando haya más de 10
+(`delete from public.cargas_catalogo where id = N;` borra ese respaldo completo).
+
+El primer respaldo (carga 1) es el catálogo del Excel del 9 de diciembre de 2026: 521 instituciones,
+30.119 ofertas (15.744 activas, 78 acreditadas).
 
 **Recargar el catálogo no borra nada.** Las ofertas se actualizan por su `clave` (huella estable de la fila):
 los costos y la duración que cargues a mano, y las solicitudes que apuntan a una oferta, se mantienen.

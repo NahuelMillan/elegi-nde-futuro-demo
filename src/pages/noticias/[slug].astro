@@ -2,6 +2,8 @@
 // Una noticia o consejo: fecha, autor, cuerpo y fuentes, con notas relacionadas.
 import Base from '../../layouts/Base.astro';
 import TarjetaNoticia from '../../components/contenido/TarjetaNoticia.astro';
+import DatosEstructurados from '../../components/DatosEstructurados.astro';
+import { articulo, migas } from '../../data/seo';
 import { NOTICIAS, RUTAS_CONTENIDO, bloquesDe, fechaLarga, nombreCategoria, type Noticia } from '../../data/contenido';
 
 export function getStaticPaths() {
@@ -14,6 +16,7 @@ const bloques = bloquesDe(n.cuerpo);
 const relacionadas = NOTICIAS.filter((otra) => otra.slug !== n.slug).slice(0, 3);
 ---
 <Base titulo={n.titulo} activa="noticias" descripcion={n.bajada}>
+  <DatosEstructurados slot="head" nodos={[articulo(Astro.site!, Astro.url.pathname, n), migas(Astro.site!, [{ nombre: 'Noticias', ruta: RUTAS_CONTENIDO.noticias }, { nombre: n.titulo, ruta: Astro.url.pathname }])]} />
   <article>
     <header class="portada-seccion px-5 py-16 sm:py-20">
       <div class="mx-auto max-w-3xl">

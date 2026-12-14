@@ -1,0 +1,45 @@
+---
+// Noticias y consejos, con filtro por categoría (?categoria=slug) en el navegador.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import TarjetaNoticia from '../../components/contenido/TarjetaNoticia.astro';
+import { CATEGORIAS, NOTICIAS, RUTAS_CONTENIDO } from '../../data/contenido';
+---
+<Base titulo="Noticias y consejos para elegir tu carrera" activa="noticias" descripcion="Consejos, tendencias, carreras y noticias para ayudarte a tomar decisiones sobre tus estudios en Paraguay.">
+  <PortadaSeccion
+    etiqueta="Noticias y consejos"
+    titulo="Descubrí más sobre tu futuro"
+    bajada="Consejos, tendencias, carreras y noticias para ayudarte a tomar decisiones sobre tus estudios."
+  />
+
+  <section class="mx-auto max-w-7xl px-5 pt-12" data-noticias>
+    <nav class="flex flex-wrap gap-2" aria-label="Categorías">
+      <a href={RUTAS_CONTENIDO.noticias} class="chip activo" data-categoria="">Todas</a>
+      {CATEGORIAS.map((c) => <a href={RUTAS_CONTENIDO.categoria(c.slug)} class="chip" data-categoria={c.slug}>{c.nombre}</a>)}
+    </nav>
+    <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {NOTICIAS.map((n) => <div data-noticia={n.categoria} class="grid"><TarjetaNoticia noticia={n} /></div>)}
+    </div>
+    <p data-sin-noticias hidden class="vacio mt-8 text-gris">Todavía no hay notas en esta categoría.</p>
+  </section>
+</Base>
+
+<script>
+  // Filtra por la categoría de la dirección (?categoria=…) sin recargar la página.
+  const raiz = document.querySelector<HTMLElement>('[data-noticias]')!;
+  const chips = [...raiz.querySelectorAll<HTMLAnchorElement>('[data-categoria]')];
+  const tarjetas = [...raiz.querySelectorAll<HTMLElement>('[data-noticia]')];
+  const vacio = raiz.querySelector<HTMLElement>('[data-sin-noticias]')!;
+  const aplicar = (categoria: string) => {
+    chips.forEach((c) => c.classList.toggle('activo', c.dataset.categoria === categoria));
+    let visibles = 0;
+    tarjetas.forEach((t) => { t.hidden = !!categoria && t.dataset.noticia !== categoria; if (!t.hidden) visibles++; });
+    vacio.hidden = visibles > 0;
+  };
+  chips.forEach((chip) => chip.addEventListener('click', (evento) => {
+    evento.preventDefault();
+    history.replaceState(null, '', chip.href);
+    aplicar(chip.dataset.categoria ?? '');
+  }));
+  aplicar(new URLSearchParams(location.search).get('categoria') ?? '');
+</script>

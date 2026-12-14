@@ -1,0 +1,12 @@
+---
+// Logo de una institución del catálogo dentro de una placa, o sus iniciales si todavía no tenemos el logo.
+import { logoDe } from '../data/catalogo';
+
+interface Props { slug: string; nombre: string; tamano?: 'chico' | 'grande' }
+const { slug, nombre, tamano = 'chico' } = Astro.props;
+const logo = logoDe(slug);
+const iniciales = nombre.replace(/["“”]/g, '').split(/\s+/).filter((p) => /^[A-ZÁÉÍÓÚÑ]/.test(p) && p.length > 2).slice(0, 3).map((p) => p[0]).join('');
+---
+<span class:list={['logo-institucion', tamano, logo?.oscuro && 'oscuro', !logo && 'sin-logo']} aria-hidden={logo ? undefined : 'true'}>
+  {logo ? <img src={logo.src} alt={`Logo de ${nombre}`} loading="lazy" decoding="async" /> : iniciales}
+</span>

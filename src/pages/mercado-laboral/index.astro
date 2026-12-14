@@ -1,0 +1,35 @@
+---
+// Mercado laboral: en qué se puede trabajar en cada área de estudio (tabla campos_laborales en Supabase).
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import { RUTAS } from '../../data/carreras';
+import { areaCorta, camposLaborales } from '../../data/contenido';
+
+const campos = camposLaborales();
+---
+<Base titulo="Mercado laboral: en qué podrías trabajar" activa="mercado" descripcion="Conocé el campo laboral de distintas profesiones y descubrí qué habilidades pueden ayudarte a desarrollarte profesionalmente.">
+  <PortadaSeccion
+    etiqueta="Mercado laboral"
+    titulo="¿En qué podrías trabajar después de estudiar?"
+    bajada="Conocé el campo laboral de distintas profesiones y descubrí qué habilidades pueden ayudarte a desarrollarte profesionalmente."
+    boton={{ texto: 'Conocer el campo laboral', href: '#areas' }}
+  />
+
+  <section id="areas" class="mx-auto max-w-7xl scroll-mt-32 px-5 pt-16">
+    <div class="grid gap-5 md:grid-cols-2">
+      {campos.map((c) => (
+        <article class="tarjeta flex flex-col">
+          <p class="text-[11px] font-extrabold uppercase tracking-widest text-azul">{c.carreras.toLocaleString('es-PY')} carreras activas</p>
+          <h2 class="mt-2 text-2xl font-extrabold leading-tight text-tinta">{areaCorta(c.area)}</h2>
+          <p class="mt-2 text-gris">{c.descripcion}</p>
+          <h3 class="dato-etiqueta mt-5">En qué podrías trabajar</h3>
+          <ul class="mt-2 flex flex-wrap gap-2">{c.ocupaciones.map((o) => <li class="rounded-full bg-fondo px-3 py-1.5 text-sm font-semibold">{o}</li>)}</ul>
+          <h3 class="dato-etiqueta mt-5">Habilidades que suman</h3>
+          <p class="mt-1 text-sm font-semibold">{c.habilidades.join(' · ')}</p>
+          <a href={`${RUTAS.buscador}?area=${encodeURIComponent(c.area)}`} class="boton-tarjeta principal mt-6 self-start px-6">Ver carreras del área</a>
+        </article>
+      ))}
+    </div>
+    <p class="aviso mt-8">Las cifras de empleo e ingresos por profesión se van a sumar cuando tengamos una fuente oficial verificable. La cantidad de carreras viene del registro de ofertas habilitadas.</p>
+  </section>
+</Base>

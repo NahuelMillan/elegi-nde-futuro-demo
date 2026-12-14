@@ -1,0 +1,24 @@
+---
+// Búsqueda rápida bajo la portada (wireframe de la home, bloque 03): carrera o institución + departamento.
+// Envía al buscador, que lee ?q= y ?departamento= de la dirección (scripts/buscador.ts).
+import { RUTAS } from '../../data/carreras';
+import { DEPARTAMENTOS_CATALOGO } from '../../data/catalogo';
+---
+<section class="relative z-10 mx-auto -mt-6 max-w-5xl px-5 sm:-mt-10" aria-label="Buscar carreras">
+  <form action={RUTAS.buscador} method="get" class="busqueda-inicio" role="search">
+    <label class="busqueda-inicio-campo">
+      <span class="sr-only">Carrera o institución</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      <input type="search" name="q" placeholder="¿Qué querés estudiar? Carrera o institución" />
+    </label>
+    <label class="busqueda-inicio-campo sm:max-w-[240px]">
+      <span class="sr-only">Departamento</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+      <select name="departamento">
+        <option value="">Todo Paraguay</option>
+        {DEPARTAMENTOS_CATALOGO.map((d) => <option>{d}</option>)}
+      </select>
+    </label>
+    <button type="submit">Buscar</button>
+  </form>
+</section>

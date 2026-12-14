@@ -1,40 +1,45 @@
 // Contenido de la página de inicio. Separado del marcado para editar textos sin tocar componentes.
 import { RUTAS, type Estado } from './carreras';
+import { RUTA_INSTITUCIONES } from './catalogo';
+import { RUTAS_CONTENIDO } from './contenido';
 
 /** Ruta pública de un ícono del kit de marca (public/marca/iconos). */
 export const rutaIcono = (nombre: string): string => `/marca/iconos/${nombre}.webp`;
 
-export interface AccesoRapido {
+export interface BotonPortada {
   etiqueta: string;
   enlace: string;
   icono: string;
+  principal?: boolean;
 }
 
-/** Botones bajo el título de la portada. */
-export const ACCESOS_RAPIDOS: AccesoRapido[] = [
-  { etiqueta: 'Test vocacional', enlace: RUTAS.test, icono: 'test-home' },
-  { etiqueta: 'Carreras', enlace: RUTAS.buscador, icono: 'carreras-home' },
-  { etiqueta: 'Semáforo', enlace: '#semaforo', icono: 'semaforo-home' },
-  { etiqueta: 'Arancel Cero', enlace: '#arancel-cero', icono: 'arancel-home' },
+/** Botones bajo el título de la portada (documento «Elige tu futuro», sección 1). */
+export const BOTONES_PORTADA: BotonPortada[] = [
+  { etiqueta: 'Descubrir mi vocación', enlace: RUTAS.test, icono: 'test-home', principal: true },
+  { etiqueta: 'Explorar carreras', enlace: RUTAS.buscador, icono: 'carreras-home' },
+  { etiqueta: 'Ver instituciones', enlace: RUTA_INSTITUCIONES, icono: 'instituciones' },
 ];
 
 export interface Herramienta {
   titulo: string;
+  /** Frase grande de la tarjeta */
+  gancho: string;
   descripcion: string;
   icono: string;
-  /** Sin enlace la tarjeta se muestra como "Próximamente". */
-  enlace?: string;
+  boton: string;
+  enlace: string;
 }
 
+/** Sección 4 · «Explorá, compará y elegí tu futuro». El semáforo se suma como diferenciador de la marca. */
 export const HERRAMIENTAS: Herramienta[] = [
-  { titulo: 'Test vocacional', descripcion: '5 minutos y sabrás por dónde empezar', icono: 'test', enlace: RUTAS.test },
-  { titulo: 'Buscador de carreras', descripcion: 'Filtrá por departamento, modalidad y semáforo', icono: 'carreras', enlace: RUTAS.buscador },
-  { titulo: 'Semáforo regulatorio', descripcion: 'Habilitada por el CONES, acreditada por la ANEAES', icono: 'semaforo', enlace: '#semaforo' },
-  { titulo: 'Arancel Cero y becas', descripcion: 'Cómo estudiar sin pagar arancel', icono: 'arancel', enlace: '#arancel-cero' },
-  { titulo: 'Calendario de ingreso', descripcion: 'Cursos probatorios y exámenes por facultad', icono: 'calendario' },
-  { titulo: 'Todas las instituciones', descripcion: 'Universidades públicas y privadas', icono: 'instituciones' },
-  { titulo: 'Mercado laboral', descripcion: 'Qué carreras tienen más salida', icono: 'mercado' },
-  { titulo: 'Guía para familias', descripcion: 'Cómo acompañar la decisión', icono: 'familias' },
+  { titulo: 'Test vocacional', gancho: '¿Todavía no sabés qué estudiar?', descripcion: 'Descubrí tus intereses y explorá carreras que podrían conectar con lo que te gusta.', icono: 'test', boton: 'Hacer el test gratis', enlace: RUTAS.test },
+  { titulo: 'Buscador de carreras', gancho: 'Encontrá la carrera que va con vos.', descripcion: 'Explorá diferentes áreas de estudio y conocé las opciones académicas disponibles en Paraguay.', icono: 'carreras', boton: 'Buscar carreras', enlace: RUTAS.buscador },
+  { titulo: 'Universidades e institutos', gancho: 'Tu próximo paso puede empezar acá.', descripcion: 'Conocé instituciones, carreras, sedes y modalidades de estudio.', icono: 'instituciones', boton: 'Explorar instituciones', enlace: RUTA_INSTITUCIONES },
+  { titulo: 'Admisión', gancho: 'Preparate para dar el siguiente paso.', descripcion: 'Informate sobre requisitos, inscripciones y fechas importantes de ingreso a las instituciones educativas.', icono: 'calendario', boton: 'Ver información de admisión', enlace: RUTAS_CONTENIDO.admision },
+  { titulo: 'Becas y financiamiento', gancho: 'Que la falta de información no frene tus planes.', descripcion: 'Conocé oportunidades de becas y opciones de apoyo económico para continuar tus estudios.', icono: 'arancel', boton: 'Explorar becas', enlace: RUTAS_CONTENIDO.becas },
+  { titulo: 'Mercado laboral', gancho: 'Conocé las oportunidades de tu futura profesión.', descripcion: 'Descubrí en qué podrías trabajar y explorá información sobre el campo laboral de distintas carreras.', icono: 'mercado', boton: 'Explorar profesiones', enlace: RUTAS_CONTENIDO.mercado },
+  { titulo: 'Eventos y charlas', gancho: 'Conocé más sobre tu futuro.', descripcion: 'Encontrá ferias educativas, charlas vocacionales y actividades de universidades e institutos.', icono: 'familias', boton: 'Ver eventos', enlace: RUTAS_CONTENIDO.eventos },
+  { titulo: 'Semáforo regulatorio', gancho: '¿Habilitada o acreditada?', descripcion: 'Mirá si cada carrera está habilitada por el CONES y acreditada por la ANEAES, con su fuente.', icono: 'semaforo', boton: 'Entender el semáforo', enlace: '#semaforo' },
 ];
 
 export interface PreguntaFrecuente {

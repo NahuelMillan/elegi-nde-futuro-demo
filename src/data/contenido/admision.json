@@ -1,0 +1,10 @@
+{
+  "pasos": [
+    { "titulo": "Elegí carrera e institución", "texto": "Usá el test y el buscador para quedarte con dos o tres opciones. Revisá el semáforo de cada una." },
+    { "titulo": "Consultá los requisitos de ingreso", "texto": "Cada institución define su forma de ingreso: inscripción directa, curso probatorio, examen o entrevista. Pedí la información a la institución." },
+    { "titulo": "Prepará tus documentos", "texto": "Suelen pedir tu cédula de identidad y el certificado de estudios de la Educación Media. Confirmá la lista exacta con la institución." },
+    { "titulo": "Anotá las fechas", "texto": "Las inscripciones tienen plazos. Anotá cuándo abren y cierran, y cuándo empiezan las clases o el curso de ingreso." },
+    { "titulo": "Revisá cómo vas a financiarlo", "texto": "Mirá la matrícula y las cuotas, y si podés acceder a Arancel Cero o a una beca." }
+  ],
+  "convocatorias": []
+}

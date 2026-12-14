@@ -1,8 +1,20 @@
 /* Estilos base del documento */
 @layer base {
-  html { scroll-behavior: smooth; }
+  /* scroll-padding: los enlaces a #secciones no quedan tapados por la cabecera fija */
+  html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   body { @apply bg-white font-medium text-tinta antialiased; }
   h1, h2, h3 { font-family: var(--font-display); }
+
+  /* Foco visible solo al navegar con teclado: anillo azul de la marca con un borde blanco para fondos oscuros */
+  :where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-azul); outline-offset: 2px; box-shadow: 0 0 0 5px #fff; border-radius: 6px;
+  }
+  ::selection { background: var(--color-violeta-claro); color: var(--color-tinta); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* Evita que algo empuje la página hacia los lados en pantallas chicas */

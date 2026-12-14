@@ -1,0 +1,28 @@
+---
+// Política de privacidad. BORRADOR: debe revisarlo un abogado antes de publicar el sitio real.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+---
+<Base titulo="Política de privacidad" descripcion="Cómo Elige Tu Futuro Paraguay trata los datos que enviás en sus formularios.">
+  <PortadaSeccion etiqueta="Legal" titulo="Política de privacidad" bajada="Qué datos pedimos, para qué los usamos y qué podés hacer con ellos." />
+  <div class="mx-auto max-w-3xl px-5 pt-10">
+    <p class="aviso">Borrador para revisión legal. Este texto todavía no es la política oficial.</p>
+    <div class="prosa mt-8">
+      <h2>Qué datos pedimos</h2>
+      <p>Para usar el test vocacional y el buscador no te pedimos datos personales. Solo los pedimos cuando completás un formulario: tu nombre, correo, y si querés, teléfono, departamento, situación de estudio y un mensaje.</p>
+      <h2>Para qué los usamos</h2>
+      <ul>
+        <li>Solicitar información: le pasamos tus datos únicamente a la institución que elegiste, para que te contacte.</li>
+        <li>Contacto: para responder tu consulta o tu pedido de publicidad.</li>
+      </ul>
+      <p>No vendemos tus datos ni los usamos para cambiar los resultados del test o del buscador.</p>
+      <h2>Menores de 18 años</h2>
+      <p>Si tenés menos de 18 años, solo podés enviar una solicitud de información con el conocimiento y el acuerdo de tu madre, padre o tutor.</p>
+      <h2>Tus derechos</h2>
+      <p>Podés pedirnos ver, corregir o borrar tus datos, o retirar tu consentimiento, escribiéndonos desde la página de <a href={RUTAS_CONTENIDO.contacto} class="font-bold text-azul underline">contacto</a>.</p>
+      <h2>Publicidad</h2>
+      <p>Los espacios pagados por instituciones se muestran con la etiqueta «Patrocinado».</p>
+    </div>
+  </div>
+</Base>

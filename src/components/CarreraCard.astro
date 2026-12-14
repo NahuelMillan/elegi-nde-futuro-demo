@@ -22,5 +22,5 @@ const arancel = c.arancelMensual === 0 ? 'Sin arancel' : `Gs. ${c.arancelMensual
     <div class="rounded-2xl p-3 ring-1 ring-black/5"><p class="text-[10px] font-bold uppercase tracking-widest text-gris">Arancel mensual</p><p class="mt-1 text-sm font-black">{arancel}</p></div>
     <div class="rounded-2xl bg-marino p-3 text-white"><p class="text-[10px] font-bold uppercase tracking-widest text-white/60">{c.ciudad}</p><p class="mt-1 text-sm font-black">{c.duracion} años · {c.modalidad}</p></div>
   </div>
-  <a href={RUTAS.carrera(c.slug)} class="mt-5 rounded-full bg-violeta-claro py-2.5 text-center text-xs font-extrabold uppercase tracking-widest text-violeta after:absolute after:inset-0">Ver detalles ↗</a>
+  <a href={RUTAS.carrera(c.slug)} class="mt-5 rounded-full bg-violeta-claro py-2.5 text-center text-xs font-extrabold uppercase tracking-widest text-violeta after:absolute after:inset-0">Ver carrera ↗</a>
 </article>

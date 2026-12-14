@@ -1,0 +1,57 @@
+/* Piezas compartidas por las páginas de contenido (admisión, becas, eventos, noticias, formularios) */
+@layer components {
+  .dato-etiqueta { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-gris); }
+  .boton-tarjeta {
+    display: grid; place-items: center; min-height: 44px; padding: 8px 10px; border-radius: 12px; text-align: center;
+    background: var(--color-fondo); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.2; text-transform: uppercase;
+    color: var(--color-azul); transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .boton-tarjeta:hover { background: var(--color-violeta-claro); color: var(--color-rojo); }
+  .boton-tarjeta.principal { background: var(--color-azul); color: #fff; }
+  .boton-tarjeta.principal:hover { background: var(--color-marino); color: #fff; }
+
+  .tarjeta { border-radius: 28px; background: #fff; padding: 24px; box-shadow: 0 20px 50px rgba(42, 0, 86, 0.07); outline: 1px solid rgba(0, 0, 0, 0.05); }
+  .chip {
+    display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 14px; background: #fff; font-size: 12px; font-weight: 800;
+    color: var(--color-tinta); outline: 1px solid rgba(0, 0, 0, 0.08); transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .chip:hover, .chip.activo { background: var(--color-azul); color: #fff; outline-color: transparent; }
+  .eyebrow { display: inline-block; border-radius: 8px; background: var(--color-rojo); padding: 4px 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+  .aviso { border-radius: 18px; background: #fff7e6; padding: 16px 20px; font-size: 14px; color: #6b4a00; outline: 1px solid #f5d38a; }
+  .vacio { border-radius: 28px; border: 2px dashed rgba(0, 76, 198, 0.25); background: var(--color-fondo-claro); padding: 32px; text-align: center; }
+
+  /* Formularios */
+  .campo-form { display: block; }
+  .campo-form > span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gris); }
+  .campo-form input, .campo-form select, .campo-form textarea {
+    width: 100%; border-radius: 12px; border: 1px solid #e5e7eb; background: var(--color-fondo-claro); padding: 12px 14px; font-size: 15px; font-weight: 600;
+  }
+  .campo-form input:focus, .campo-form select:focus, .campo-form textarea:focus { outline: none; border-color: var(--color-azul); box-shadow: 0 0 0 4px rgba(0, 76, 198, 0.18); }
+  .casilla { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4; }
+  .casilla input { margin-top: 2px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--color-azul); }
+  .boton-enviar {
+    border-radius: 14px; background: linear-gradient(90deg, #ff1935 0%, #ff0062 100%); padding: 16px 28px; font-size: 14px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: #fff; transition: filter 0.2s ease;
+  }
+  .boton-enviar:hover { filter: brightness(1.08); }
+  .boton-enviar:disabled { opacity: 0.6; cursor: wait; }
+
+  /* Texto largo de una noticia o página legal */
+  .prosa { font-size: 17px; line-height: 1.7; color: #2b2540; }
+  .prosa p + p, .prosa ul + p, .prosa p + ul { margin-top: 1em; }
+  .prosa h2 { margin-top: 1.8em; margin-bottom: 0.5em; font-family: var(--font-display); font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--color-tinta); }
+  .prosa ul { padding-left: 1.2em; list-style: disc; }
+  .prosa li + li { margin-top: 0.35em; }
+  .prosa li::marker { color: var(--color-rojo); }
+}
+
+/* Portada de las páginas de contenido: fondo marino con formas de la marca */
+.portada-seccion { position: relative; overflow: hidden; isolation: isolate; background: var(--color-marino); color: #fff; }
+.portada-seccion::before, .portada-seccion::after { content: ""; position: absolute; z-index: -1; border-radius: 999px; filter: blur(60px); }
+.portada-seccion::before { width: 420px; height: 420px; right: -120px; top: -140px; background: rgba(255, 25, 53, 0.45); }
+.portada-seccion::after { width: 380px; height: 380px; left: -160px; bottom: -200px; background: rgba(59, 115, 253, 0.55); }
+
+/* Errores de formulario: texto bajo el campo y borde rojo */
+.error-campo { margin-top: 6px; font-size: 13px; font-weight: 700; color: #b4002a; }
+.campo-form [aria-invalid="true"] { border-color: #e0002e; background: #fff5f6; }
+.casilla:has(input[aria-invalid="true"]) { color: #b4002a; }

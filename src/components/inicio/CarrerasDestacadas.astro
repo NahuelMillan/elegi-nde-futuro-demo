@@ -1,33 +1,52 @@
 ---
-// Carreras destacadas en carrusel. Solo verde o amarillo (RN-04); el patrocinio no cambia el orden (RN-03).
-import CarreraCard from '../CarreraCard.astro';
+// Sección 2 · «Carreras que podrían interesarte»: carreras reales del catálogo, en carrusel.
+// Solo carreras universitarias habilitadas y acreditadas (semáforo verde). Para que no se repita siempre la misma
+// universidad, se toma una carrera por institución por vuelta y se evita repetir el área en una misma institución.
+import TarjetaCarreraReal from './TarjetaCarreraReal.astro';
 import BotonCarrusel from './BotonCarrusel.astro';
-import { RUTAS, paraCliente } from '../../data/carreras';
-import { ESTADOS_DESTACABLES } from '../../data/inicio';
+import { RUTAS } from '../../data/carreras';
+import { INSTITUCIONES, ofertasDe, type Institucion, type Oferta } from '../../data/catalogo';
 
-const destacadas = paraCliente()
-  .filter((carrera) => ESTADOS_DESTACABLES.includes(carrera.estado))
-  .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+const CANTIDAD = 12;
+const colas = INSTITUCIONES
+  .map((institucion) => {
+    const vistas = new Set<string>();
+    const areas = new Set<string>();
+    const verdes = ofertasDe(institucion).filter((o) => o.semaforo === 'verde' && o.nivel === 'Grado');
+    // Primero una carrera por área, después el resto; sin repetir el mismo nombre de carrera.
+    const ordenadas = [...verdes.filter((o) => !areas.has(o.area) && areas.add(o.area)), ...verdes];
+    return { institucion, ofertas: ordenadas.filter((o) => !vistas.has(o.carrera) && vistas.add(o.carrera)) };
+  })
+  .filter((c) => c.ofertas.length > 0)
+  .sort((a, b) => b.ofertas.length - a.ofertas.length);
+
+const destacadas: { institucion: Institucion; oferta: Oferta }[] = [];
+for (let vuelta = 0; destacadas.length < CANTIDAD && colas.some((c) => c.ofertas[vuelta]); vuelta++) {
+  for (const cola of colas) {
+    if (cola.ofertas[vuelta] && destacadas.length < CANTIDAD) destacadas.push({ institucion: cola.institucion, oferta: cola.ofertas[vuelta] });
+  }
+}
 ---
-<section id="destacadas" class="relative scroll-mt-24 overflow-hidden bg-noche px-6 pb-48 pt-24 text-center">
+<section id="destacadas" class="relative mt-16 scroll-mt-24 overflow-hidden bg-noche px-6 pb-48 pt-24 text-center">
   <div class="pointer-events-none absolute -left-32 top-0 size-96 rounded-full bg-lila/30 blur-3xl"></div>
-  <h2 class="relative text-5xl font-black uppercase leading-none tracking-tight text-white md:text-7xl">Carreras <span class="degradado-1">destacadas</span></h2>
-  <p class="relative mx-auto mt-5 max-w-2xl text-lg text-white/70">Carreras habilitadas, con su semáforo regulatorio al día, en los departamentos de Paraguay.</p>
+  <h2 class="relative text-4xl font-black uppercase italic leading-none tracking-tight text-white md:text-6xl">Carreras que <span class="degradado-1">podrían interesarte</span></h2>
+  <p class="relative mx-auto mt-5 max-w-2xl text-lg text-white/70">Conocé diferentes opciones de estudio en Paraguay. Explorá qué ofrece cada carrera, dónde podés estudiarla y cuáles son sus oportunidades profesionales.</p>
 </section>
 
-<section class="relative z-10 mx-auto -mt-36 max-w-7xl px-5" data-carrusel aria-roledescription="carrusel" aria-label="Carreras destacadas">
+<section class="relative z-10 mx-auto -mt-36 max-w-7xl px-5" data-carrusel aria-roledescription="carrusel" aria-label="Carreras que podrían interesarte">
   <div class="pista" data-pista>
-    {destacadas.map((carrera) => <div class="diapo"><CarreraCard c={carrera} /></div>)}
+    {destacadas.map(({ institucion, oferta }) => <div class="diapo"><TarjetaCarreraReal institucion={institucion} oferta={oferta} /></div>)}
   </div>
   <div class="mt-2 flex items-center justify-center gap-5">
     <BotonCarrusel direccion="anterior" />
     <div data-puntos class="flex items-center gap-2"></div>
     <BotonCarrusel direccion="siguiente" />
   </div>
+  <p class="mt-4 text-center text-xs text-gris">Carreras universitarias acreditadas por la ANEAES o ARCU-SUR, del registro de ofertas habilitadas. Duración y costos: los vamos sumando a medida que las instituciones los confirman.</p>
 </section>
 
-<div class="mt-10 text-center">
+<div class="mt-8 text-center">
   <a href={RUTAS.buscador} class="inline-flex items-center gap-3 rounded-full bg-rojo px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-marino">
-    Ver todas las carreras <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
+    Explorar más carreras <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
   </a>
 </div>

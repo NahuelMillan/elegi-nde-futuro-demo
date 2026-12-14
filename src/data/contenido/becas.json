@@ -1,0 +1,22 @@
+{
+  "becas": [
+    {
+      "slug": "arancel-cero",
+      "nombre": "Arancel Cero",
+      "organismo": "Universidades públicas de Paraguay",
+      "tipo": "Exoneración de arancel",
+      "niveles": ["Carrera universitaria"],
+      "descripcion": "Si egresaste de un colegio público o subvencionado, podrías estudiar sin pagar arancel en una universidad pública.",
+      "requisitos": [
+        "Haber egresado de un colegio público o subvencionado.",
+        "Cursar una carrera en una universidad pública que participe del programa."
+      ],
+      "cobertura": "Arancel de la carrera.",
+      "inscripcion_desde": null,
+      "inscripcion_hasta": null,
+      "enlace_oficial": null,
+      "fuente": "Ley 6628/2020",
+      "verificado_en": null
+    }
+  ]
+}

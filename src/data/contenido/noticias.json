@@ -1,0 +1,112 @@
+{
+  "categorias": [
+    { "slug": "orientacion-vocacional", "nombre": "Orientación vocacional" },
+    { "slug": "carreras-y-profesiones", "nombre": "Carreras y profesiones" },
+    { "slug": "universidades-e-institutos", "nombre": "Universidades e institutos" },
+    { "slug": "becas-y-admision", "nombre": "Becas y admisión" },
+    { "slug": "consejos-para-estudiantes", "nombre": "Consejos para estudiantes" },
+    { "slug": "tendencias-laborales", "nombre": "Tendencias laborales" }
+  ],
+  "noticias": [
+    {
+      "slug": "antes-de-elegir-tu-carrera-proba-estos-3-filtros",
+      "titulo": "Antes de elegir tu carrera, probá estos 3 filtros",
+      "bajada": "Qué te gusta, dónde y cómo podés estudiar, y si la carrera tiene su habilitación al día: tres preguntas que ordenan la decisión.",
+      "categoria": "consejos-para-estudiantes",
+      "autor": "Equipo Elige Tu Futuro",
+      "publicado_en": "2026-12-12",
+      "cuerpo": [
+        "Elegir una carrera no se resuelve en una tarde, pero sí se puede ordenar. Estos tres filtros te ayudan a pasar de una lista larga a unas pocas opciones que valga la pena comparar.",
+        "## 1. Lo que te gusta",
+        "Empezá por tus intereses, no por la carrera de moda. El test vocacional te hace preguntas sobre actividades que disfrutás y te muestra carreras relacionadas con tu perfil.",
+        "## 2. Dónde y cómo podés estudiar",
+        "Una carrera ideal en un lugar al que no podés llegar no sirve. Filtrá por departamento y por modalidad: presencial, semipresencial, a distancia o virtual.",
+        "## 3. Que esté habilitada y, si se puede, acreditada",
+        "Revisá el semáforo de cada carrera. Verde significa habilitada y acreditada; naranja, habilitada pero sin acreditación informada. Esa diferencia importa para tu título.",
+        "- Hacé el test vocacional.",
+        "- Usá el buscador con tu departamento y tu modalidad.",
+        "- Compará el semáforo de las opciones que te queden."
+      ],
+      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"]
+    },
+    {
+      "slug": "habilitada-no-es-lo-mismo-que-acreditada",
+      "titulo": "Habilitada no es lo mismo que acreditada",
+      "bajada": "El CONES habilita las carreras y la ANEAES las acredita. Te explicamos la diferencia y cómo leerla en el semáforo.",
+      "categoria": "universidades-e-institutos",
+      "autor": "Equipo Elige Tu Futuro",
+      "publicado_en": "2026-12-12",
+      "cuerpo": [
+        "En Paraguay, que una carrera exista en el registro oficial no significa lo mismo que estar acreditada. Son dos pasos distintos, a cargo de dos organismos.",
+        "## Habilitación: el CONES",
+        "El Consejo Nacional de Educación Superior (CONES) habilita a las instituciones y sus carreras para funcionar. Todas las carreras del buscador figuran como habilitadas en el registro.",
+        "## Acreditación: la ANEAES",
+        "La Agencia Nacional de Evaluación y Acreditación de la Educación Superior (ANEAES) evalúa la calidad de una carrera. Si la aprueba, la carrera queda acreditada por un período.",
+        "## Cómo lo mostramos",
+        "- Verde: habilitada y acreditada (ANEAES o ARCU-SUR).",
+        "- Amarillo: en proceso de evaluación en la ANEAES.",
+        "- Naranja: habilitada, sin acreditación informada.",
+        "- Gris: sin dato oficial.",
+        "Hoy, de las 10.564 carreras activas del catálogo, 74 figuran como acreditadas. Antes de inscribirte, consultá a la institución por el estado actual de tu carrera."
+      ],
+      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"]
+    },
+    {
+      "slug": "carrera-universitaria-tecnicatura-o-profesorado",
+      "titulo": "Carrera universitaria, tecnicatura o profesorado: ¿cuál va con vos?",
+      "bajada": "Tres caminos distintos después del colegio. Qué tiene cada uno y cuántas opciones hay en el país.",
+      "categoria": "carreras-y-profesiones",
+      "autor": "Equipo Elige Tu Futuro",
+      "publicado_en": "2026-12-12",
+      "cuerpo": [
+        "Cuando buscás qué estudiar vas a ver tres grandes tipos de carreras. No hay uno mejor que otro: depende de lo que querés hacer y del tiempo que podés dedicar.",
+        "## Carrera universitaria",
+        "Licenciaturas, ingenierías y carreras como Medicina o Derecho. Son las más largas y se dictan en universidades e institutos superiores. En el catálogo hay 3.041 activas.",
+        "## Tecnicatura superior",
+        "Formación más corta y práctica, pensada para salir antes a trabajar en un oficio técnico. La mayoría se dicta en institutos técnicos superiores. Hay 2.048 activas.",
+        "## Profesorado",
+        "Formación para enseñar en la educación inicial, escolar básica o media. Se dicta sobre todo en institutos de formación docente. Hay 793 activos.",
+        "Confirmá siempre la duración y el título exacto con la institución: cambian de una carrera a otra."
+      ],
+      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto)"]
+    },
+    {
+      "slug": "que-es-arancel-cero",
+      "titulo": "¿Qué es Arancel Cero?",
+      "bajada": "La Ley 6628/2020 permite estudiar sin pagar arancel en universidades públicas. Qué tenés que revisar antes de postular.",
+      "categoria": "becas-y-admision",
+      "autor": "Equipo Elige Tu Futuro",
+      "publicado_en": "2026-12-12",
+      "cuerpo": [
+        "Arancel Cero es el programa creado por la Ley 6628/2020. Si egresaste de un colegio público o subvencionado, podrías estudiar sin pagar arancel en una universidad pública.",
+        "## Qué revisar",
+        "- Si tu colegio es público o subvencionado.",
+        "- Si la carrera y la universidad que elegiste participan del programa.",
+        "- Las fechas y los requisitos de la convocatoria de este año.",
+        "Las condiciones pueden cambiar de un año a otro. Antes de decidir, confirmalas con la universidad pública donde querés estudiar."
+      ],
+      "fuentes": ["Ley 6628/2020"]
+    },
+    {
+      "slug": "las-areas-con-mas-carreras-en-paraguay",
+      "titulo": "Las áreas de estudio con más carreras en Paraguay",
+      "bajada": "Administración y derecho, y salud encabezan la oferta. Un panorama por área a partir del registro oficial.",
+      "categoria": "tendencias-laborales",
+      "autor": "Equipo Elige Tu Futuro",
+      "publicado_en": "2026-12-12",
+      "cuerpo": [
+        "Mirar cuántas carreras hay en cada área te da una idea de dónde está la oferta, aunque no te dice por sí solo dónde hay más trabajo.",
+        "## Las áreas con más carreras activas",
+        "- Administración de empresas y derecho: 2.030.",
+        "- Salud y bienestar: 1.739.",
+        "- Educación: 991.",
+        "- Tecnologías de la información y la comunicación: 282.",
+        "- Ciencias sociales, periodismo e información: 262.",
+        "- Ingeniería, industria y construcción: 238.",
+        "## Más oferta no siempre es más salida",
+        "Un área con muchas carreras también tiene muchos egresados. Cruzá esta información con lo que te gusta y con el campo laboral de cada profesión antes de decidir."
+      ],
+      "fuentes": ["Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto). Cifras de carreras activas con área informada."]
+    }
+  ]
+}

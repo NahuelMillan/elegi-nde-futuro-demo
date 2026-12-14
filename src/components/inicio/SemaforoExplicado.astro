@@ -2,6 +2,18 @@
 // Explicación del semáforo regulatorio: cada estado se despliega al tocarlo (scripts/inicio/acordeon.ts).
 import { ESTADOS } from '../../data/carreras';
 import { ORDEN_SEMAFORO } from '../../data/inicio';
+import { RUTAS } from '../../data/carreras';
+import { RUTA_INSTITUCIONES, semaforoCatalogo } from '../../data/catalogo';
+
+// Cifras reales del catálogo (ETL). El registro oficial no informa carreras "en proceso" ni sin dato.
+const real = semaforoCatalogo();
+const numero = (n: number) => n.toLocaleString('es-PY');
+const cifras: Record<string, string> = {
+  verde: `${numero(real.verde.carreras)} carreras`,
+  amarillo: real.amarillo.carreras ? `${numero(real.amarillo.carreras)} carreras` : 'Sin datos',
+  naranja: `${numero(real.naranja.carreras)} carreras`,
+  gris: '0 carreras',
+};
 ---
 <section id="semaforo" class="mx-auto max-w-7xl scroll-mt-24 px-5 pt-24">
   <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
@@ -19,11 +31,42 @@ import { ORDEN_SEMAFORO } from '../../data/inicio';
             <button type="button" class="flex w-full items-center gap-3 p-4 text-left sm:gap-4 sm:p-5" aria-expanded="false" aria-controls={idDescripcion}>
               <span class:list={['sem-punto size-7 shrink-0 rounded-full sm:size-8', info.clase]}></span>
               <span class="sem-titulo min-w-0 flex-1 text-sm font-extrabold uppercase italic leading-tight sm:text-base">{info.nombre} · {info.corto}</span>
+              <span class="sem-cifra hidden shrink-0 sm:inline">{cifras[estado]}</span>
               <svg viewBox="0 0 24 24" class="sem-flecha size-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
             </button>
             <div id={idDescripcion} class="sem-desc">
               <div class="overflow-hidden">
-                <p class="sem-texto px-4 pb-4 pl-14 text-sm text-gris sm:px-5 sm:pb-5 sm:pl-[4.25rem] sm:text-base">{info.mensaje}</p>
+                <div class="sem-texto px-4 pb-4 pl-14 text-sm text-gris sm:px-5 sm:pb-5 sm:pl-[4.25rem] sm:text-base">
+                  <p>{info.mensaje}</p>
+                  {estado === 'verde' && (
+                    <>
+                      <p class="sem-resumen">{numero(real.verde.carreras)} carreras acreditadas en {real.verde.instituciones} instituciones:</p>
+                      <ul class="sem-lista">
+                        {real.verde.lista.map((i) => (
+                          <li><a href={i.ruta}>{i.nombre}</a> <span>{i.carreras.join(' · ')}</span></li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {estado === 'naranja' && (
+                    <p class="sem-resumen">{numero(real.naranja.carreras)} carreras habilitadas sin acreditación, en {numero(real.naranja.instituciones)} instituciones. <a href={RUTAS.buscador}>Buscalas en el buscador de carreras →</a></p>
+                  )}
+                  {estado === 'amarillo' && (real.amarillo.carreras ? (
+                    <>
+                      <p class="sem-resumen">{numero(real.amarillo.carreras)} carreras inscritas en la ANEAES para evaluación (Convocatoria 2026), en {real.amarillo.instituciones} instituciones:</p>
+                      <ul class="sem-lista">
+                        {real.amarillo.lista.map((i) => (
+                          <li><a href={i.ruta}>{i.nombre}</a> <span>{i.carreras.join(' · ')}</span></li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : (
+                    <p class="sem-resumen">Todavía no se cargó el listado de la ANEAES de carreras en evaluación. <a href={RUTA_INSTITUCIONES}>Consultá a cada institución →</a></p>
+                  ))}
+                  {estado === 'gris' && (
+                    <p class="sem-resumen">Todas las carreras activas del catálogo tienen registro oficial del CONES.</p>
+                  )}
+                </div>
               </div>
             </div>
           </li>

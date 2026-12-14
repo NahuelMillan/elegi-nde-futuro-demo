@@ -1,0 +1,70 @@
+---
+// Conversión comercial: el estudiante pide, voluntariamente, que una institución lo contacte.
+// Se guarda en solicitudes_informacion (Supabase). Con ?institucion=<slug> llega con la institución elegida.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import { INSTITUCIONES } from '../../data/catalogo';
+import { DEPARTAMENTOS_BD, RUTAS_CONTENIDO, SITUACIONES } from '../../data/contenido';
+
+const instituciones = [...INSTITUCIONES].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+---
+<Base titulo="Solicitar información a una institución" activa="instituciones" descripcion="Pedile información a una universidad o instituto de Paraguay sobre sus carreras, requisitos y costos.">
+  <PortadaSeccion
+    etiqueta="Solicitá información"
+    titulo="Pedile información a la institución"
+    bajada="Dejanos tus datos y la institución que elegiste te contacta con información sobre carreras, requisitos de ingreso y costos. Es gratis y voluntario."
+  />
+
+  <section class="mx-auto max-w-3xl px-5 pt-12">
+    <form class="tarjeta grid gap-5" data-tabla="solicitudes_informacion" data-gracias="¡Listo! Le pasamos tu solicitud a la institución. Te van a escribir a tu correo." novalidate>
+      <label class="campo-form"><span>Institución</span>
+        <select name="institucion_codigo" data-numero required data-institucion>
+          <option value="">Elegí una universidad o instituto</option>
+          {instituciones.map((i) => <option value={i.id} data-slug={i.slug}>{i.nombre}</option>)}
+        </select>
+      </label>
+      <label class="campo-form"><span>Carrera que te interesa (opcional)</span><input name="carrera" data-extra maxlength="200" placeholder="Ej.: Enfermería" /></label>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="campo-form"><span>Nombre y apellido</span><input name="nombre" required minlength="2" maxlength="120" autocomplete="name" /></label>
+        <label class="campo-form"><span>Correo</span><input name="email" type="email" required autocomplete="email" /></label>
+        <label class="campo-form"><span>Teléfono o WhatsApp (opcional)</span><input name="telefono" type="tel" maxlength="30" autocomplete="tel" /></label>
+        <label class="campo-form"><span>Departamento</span>
+          <select name="departamento_id" data-numero><option value="">Elegí</option>{DEPARTAMENTOS_BD.map((d) => <option value={d.id}>{d.nombre}</option>)}</select>
+        </label>
+      </div>
+      <label class="campo-form"><span>Tu situación</span>
+        <select name="situacion"><option value="">Elegí</option>{SITUACIONES.map((s) => <option value={s.valor}>{s.texto}</option>)}</select>
+      </label>
+      <label class="campo-form"><span>Mensaje (opcional)</span><textarea name="mensaje" rows="4" maxlength="800" placeholder="¿Qué te gustaría saber?"></textarea></label>
+
+      <div class="grid gap-3 rounded-2xl bg-fondo-claro p-4">
+        <label class="casilla"><input type="checkbox" name="es_menor" /> Tengo menos de 18 años</label>
+        <div data-si="es_menor" hidden>
+          <label class="casilla"><input type="checkbox" name="autorizacion_tutor" data-requerido /> Mi madre, padre o tutor sabe que envío este formulario y está de acuerdo.</label>
+        </div>
+        <label class="casilla"><input type="checkbox" name="acepta_contacto" required /> Quiero que esta institución me contacte por correo o teléfono.</label>
+        <label class="casilla"><input type="checkbox" name="acepta_privacidad" required /> Leí la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline" target="_blank">política de privacidad</a>.</label>
+      </div>
+      <input type="hidden" name="origen" value="" data-origen />
+      <p data-estado hidden role="status"></p>
+      <button type="submit" class="boton-enviar justify-self-start">Solicitar información</button>
+      <p class="text-xs text-gris">Solo le compartimos tus datos a la institución que elegiste. Pedir información no te compromete a inscribirte.</p>
+    </form>
+  </section>
+</Base>
+
+<script>
+  import { conectarCondicionales, iniciarFormulario } from '../../scripts/formularios';
+  const formulario = document.querySelector<HTMLFormElement>('form[data-tabla]')!;
+  const select = formulario.querySelector<HTMLSelectElement>('[data-institucion]')!;
+  const slug = new URLSearchParams(location.search).get('institucion');
+  const opcion = slug ? [...select.options].find((o) => o.dataset.slug === slug) : undefined;
+  if (opcion) select.value = opcion.value;
+  formulario.querySelector<HTMLInputElement>('[data-origen]')!.value = document.referrer ? new URL(document.referrer).pathname : location.pathname;
+  conectarCondicionales(formulario);
+  iniciarFormulario(formulario, (fila, f) => {
+    const carrera = f.querySelector<HTMLInputElement>('[name="carrera"]')!.value.trim();
+    if (carrera) fila.mensaje = `Carrera: ${carrera}${fila.mensaje ? `\n${fila.mensaje}` : ''}`;
+    return fila;
+  });
+</script>

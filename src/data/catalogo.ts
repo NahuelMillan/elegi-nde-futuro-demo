@@ -2,6 +2,8 @@
 // etl/catalogo_paraguay.xlsx. Es independiente de las fichas de demostración de data/carreras.ts.
 import listaInstituciones from './catalogo/instituciones.json';
 import ofertasPorInstitucion from './catalogo/ofertas.json';
+import logosPorInstitucion from './catalogo/logos.json';
+import sitiosWeb from '../../etl/logos/sitios.json';
 
 export interface Institucion {
   id: number;
@@ -29,26 +31,44 @@ export interface Oferta {
   area: string;
   /** '' si no está acreditada; si no, la agencia: ANEAES, ARCU-SUR o ambas */
   acreditada: string;
+  /** verde = acreditada; amarillo = en proceso de evaluación en la ANEAES; naranja = sin acreditación */
+  semaforo: ColorSemaforo;
 }
+
+export type ColorSemaforo = 'verde' | 'amarillo' | 'naranja';
 
 export const INSTITUCIONES = listaInstituciones as Institucion[];
 
 export const ofertasDe = (institucion: Institucion): Oferta[] =>
   (ofertasPorInstitucion as Record<string, Oferta[]>)[String(institucion.id)] ?? [];
 
+/** Logo de la institución (public/marca/logos). `oscuro`: el logo es blanco y va sobre fondo marino. */
+export interface Logo { src: string; oscuro?: boolean }
+export const logoDe = (slug: string): Logo | null => (logosPorInstitucion as Record<string, Logo>)[slug] ?? null;
+
+/** Sitio web oficial de la institución (etl/logos/sitios.json), o null si todavía no lo tenemos. */
+const SITIOS = new Map((sitiosWeb as { institucion: string; sitio?: string }[]).map((s) => [s.institucion, s.sitio]));
+export const sitioDe = (institucion: Institucion): string | null => SITIOS.get(institucion.nombre) ?? null;
+
+/** ANEAES: organismo que acredita las carreras. Para confirmar el estado vigente de una acreditación. */
+export const URL_ANEAES = 'https://www.aneaes.gov.py/';
+
 export const RUTA_INSTITUCIONES = '/instituciones/';
 export const rutaInstitucion = (slug: string): string => `${RUTA_INSTITUCIONES}${slug}/`;
 
 export const FUENTE_CATALOGO = 'Catálogo de instituciones y ofertas habilitadas de educación superior de Paraguay (ETL del proyecto).';
 
-/** Orden en que se muestran los niveles en la ficha de cada institución, con su nombre para el público. */
+/**
+ * Niveles en el orden en que se muestran, con un nombre que entiende quien sale del colegio:
+ * "Grado" del registro oficial es la carrera universitaria (licenciatura, ingeniería, medicina…).
+ */
 export const NIVELES: { clave: string; nombre: string }[] = [
-  { clave: 'Grado', nombre: 'Grado universitario' },
-  { clave: 'Tecnico superior', nombre: 'Técnico superior' },
-  { clave: 'Formacion docente', nombre: 'Formación docente' },
+  { clave: 'Grado', nombre: 'Carrera universitaria' },
+  { clave: 'Tecnico superior', nombre: 'Tecnicatura superior' },
+  { clave: 'Formacion docente', nombre: 'Profesorado' },
   { clave: 'Posgrado', nombre: 'Posgrado' },
-  { clave: 'Capacitacion / formacion continua', nombre: 'Capacitación y formación continua' },
-  { clave: 'Pre-grado (otros)', nombre: 'Otros pre-grado' },
+  { clave: 'Capacitacion / formacion continua', nombre: 'Curso de capacitación' },
+  { clave: 'Pre-grado (otros)', nombre: 'Otros estudios' },
   { clave: 'No definido', nombre: 'Sin categoría' },
 ];
 
@@ -93,10 +113,10 @@ export interface DatosBuscador {
   departamentos: string[];
   areas: string[];
   acreditaciones: string[];
-  /** [nombre, ruta de la ficha, gestión] */
-  instituciones: [string, string, string][];
-  /** [carrera, título, institución, nivel, modalidad, departamento, distrito, área, acreditación] */
-  filas: [string, string, number, number, number, number, string, number, number][];
+  /** [nombre, ruta de la ficha, gestión, logo ('' si no hay), 1 si el logo va sobre fondo oscuro] */
+  instituciones: [string, string, string, string, 0 | 1][];
+  /** [carrera, título, institución, nivel, modalidad, departamento, distrito, área, acreditación, semáforo] */
+  filas: [string, string, number, number, number, number, string, number, number, ColorSemaforo][];
 }
 
 export function datosParaBuscador(): DatosBuscador {
@@ -124,6 +144,7 @@ export function datosParaBuscador(): DatosBuscador {
       oferta.distrito,
       indice('areas', oferta.area),
       indice('acreditaciones', oferta.acreditada),
+      oferta.semaforo ?? (oferta.acreditada ? 'verde' : 'naranja'),
     ]);
   return {
     niveles: lista.niveles,
@@ -131,7 +152,32 @@ export function datosParaBuscador(): DatosBuscador {
     departamentos: lista.departamentos,
     areas: lista.areas,
     acreditaciones: lista.acreditaciones,
-    instituciones: INSTITUCIONES.map((i) => [i.nombre, rutaInstitucion(i.slug), i.gestion]),
+    instituciones: INSTITUCIONES.map((i) => {
+      const logo = logoDe(i.slug);
+      return [i.nombre, rutaInstitucion(i.slug), i.gestion, logo?.src ?? '', logo?.oscuro ? 1 : 0];
+    }),
     filas,
   };
+}
+
+/** Semáforo con datos reales del catálogo, para la sección del inicio. Solo hay datos para verde y naranja. */
+export function semaforoCatalogo() {
+  const todas = todasLasOfertas();
+  const color = (o: Oferta): ColorSemaforo => o.semaforo ?? (o.acreditada ? 'verde' : 'naranja');
+  const resumen = (c: ColorSemaforo) => {
+    const lista = todas.filter(({ oferta }) => color(oferta) === c);
+    const porInstitucion = new Map<Institucion, Set<string>>();
+    for (const { institucion, oferta } of lista) {
+      if (!porInstitucion.has(institucion)) porInstitucion.set(institucion, new Set());
+      porInstitucion.get(institucion)!.add(oferta.carrera);
+    }
+    return {
+      carreras: lista.length,
+      instituciones: porInstitucion.size,
+      lista: [...porInstitucion]
+        .map(([i, carreras]) => ({ nombre: i.nombre, ruta: rutaInstitucion(i.slug), carreras: [...carreras].sort((a, b) => a.localeCompare(b, 'es')) }))
+        .sort((a, b) => b.carreras.length - a.carreras.length || a.nombre.localeCompare(b.nombre, 'es')),
+    };
+  };
+  return { verde: resumen('verde'), amarillo: resumen('amarillo'), naranja: resumen('naranja') };
 }

@@ -27,3 +27,55 @@
   .cabecera-logo { height: clamp(80px, 6.4vw, 123px); }
   .boton-explorar { width: 162px; padding-inline: 0; }
 }
+
+/* Menú de celular: botón hamburguesa con un panel desplegable (sin JavaScript, con <details>) */
+.menu-movil { position: relative; }
+.menu-movil > summary {
+  display: grid; width: 48px; height: 48px; place-items: center; list-style: none; cursor: pointer;
+  border-radius: 12px; background: #fff; color: var(--color-tinta); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.menu-movil > summary::-webkit-details-marker { display: none; }
+.menu-movil[open] > summary { color: var(--color-rojo); }
+.menu-movil-panel {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; display: flex; width: min(86vw, 340px);
+  max-height: calc(100vh - 140px); overflow-y: auto; flex-direction: column; gap: 14px; padding: 16px;
+  border-radius: 18px; background: #fff; box-shadow: 0 24px 50px rgba(22, 23, 102, 0.22);
+}
+.menu-movil-panel a { display: block; border-radius: 8px; padding: 8px 10px; font-size: 14px; font-weight: 600; color: var(--color-tinta); }
+.menu-movil-panel a:hover { background: var(--color-fondo); color: var(--color-rojo); }
+.menu-movil-panel .menu-movil-atajo { padding: 12px 10px; text-align: center; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; background: var(--color-fondo); color: var(--color-azul); }
+.menu-movil-grupo { padding: 0 10px 4px; font-family: var(--font-inter); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6a7282; }
+@media (max-width: 420px) { .boton-explorar { display: none; } }
+
+/* Saltar al contenido: invisible hasta que se navega con teclado */
+.saltar {
+  position: fixed; left: 16px; top: -80px; z-index: 100; padding: 12px 18px; border-radius: 12px; background: var(--color-marino);
+  font-weight: 800; color: #fff; transition: top 0.15s ease;
+}
+.saltar:focus { top: 16px; }
+
+/* Cabecera compacta al bajar: deja más pantalla para el contenido */
+.cabecera-fija .cabecera, .cabecera-fija .cabecera-logo { transition: height 0.25s ease; }
+.cabecera-fija.compacta { box-shadow: 0 8px 24px rgba(22, 23, 102, 0.08); }
+.cabecera-fija.compacta .cabecera { height: 72px; }
+.cabecera-fija.compacta .cabecera-logo { height: 48px; }
+@media (min-width: 1024px) {
+  .cabecera-fija.compacta .cabecera { height: 88px; }
+  .cabecera-fija.compacta .cabecera-logo { height: 64px; }
+}
+
+/* Enlace de la página actual dentro del menú */
+.menu-desplegable a[aria-current="page"], .menu-movil-panel a[aria-current="page"] { background: var(--color-fondo); color: var(--color-azul); }
+
+/* Botón volver arriba */
+.volver-arriba {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; width: 48px; height: 48px; place-items: center;
+  border-radius: 999px; background: var(--color-marino); color: #fff; box-shadow: 0 12px 28px rgba(22, 23, 102, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.volver-arriba:hover { background: var(--color-rojo); transform: translateY(-2px); }
+.volver-arriba[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera-fija .cabecera, .cabecera-fija .cabecera-logo, .saltar, .volver-arriba { transition: none; }
+}

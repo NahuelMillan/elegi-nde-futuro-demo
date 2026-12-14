@@ -37,7 +37,7 @@ export function tarjeta(c: CarreraCliente, x: Extra = {}) {
     </div>
     ${x.razon ? `<p class="mt-4 text-sm leading-relaxed text-gris">${esc(x.razon)}</p>` : ''}
     ${chips ? `<div class="mt-3 flex flex-wrap gap-1.5">${chips}</div>` : ''}
-    <a href="${rutaFicha(c.slug)}" class="mt-5 rounded-full bg-violeta-claro py-2.5 text-center text-xs font-extrabold uppercase tracking-widest text-violeta after:absolute after:inset-0">Ver detalles ↗</a>
+    <a href="${rutaFicha(c.slug)}" class="mt-5 rounded-full bg-violeta-claro py-2.5 text-center text-xs font-extrabold uppercase tracking-widest text-violeta after:absolute after:inset-0">Ver carrera ↗</a>
     ${x.comparar ? `<label class="relative z-10 mt-3 flex cursor-pointer items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-gris"><input type="checkbox" data-comparar="${c.slug}" ${x.elegida ? 'checked' : ''} class="size-4 accent-violeta"> Comparar</label>` : ''}
   </article>`;
 }

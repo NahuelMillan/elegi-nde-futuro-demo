@@ -1,9 +1,13 @@
 ---
 // Ficha de una institución del catálogo real: sus carreras activas agrupadas por nivel.
 import Base from '../../layouts/Base.astro';
+import LogoInstitucion from '../../components/LogoInstitucion.astro';
 import {
-  FUENTE_CATALOGO, INSTITUCIONES, NIVELES, RUTA_INSTITUCIONES, nombreDepartamento, normalizar, ofertasDe, type Institucion,
+  FUENTE_CATALOGO, INSTITUCIONES, NIVELES, RUTA_INSTITUCIONES, URL_ANEAES, nombreDepartamento, normalizar, ofertasDe, sitioDe, type Institucion,
 } from '../../data/catalogo';
+import { RUTAS } from '../../data/carreras';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+import { conTildes } from '../../data/textos';
 
 export function getStaticPaths() {
   return INSTITUCIONES.map((institucion) => ({ params: { slug: institucion.slug }, props: { institucion } }));
@@ -13,6 +17,7 @@ interface Props { institucion: Institucion }
 const { institucion: i } = Astro.props;
 
 const ofertas = ofertasDe(i);
+const sitio = sitioDe(i);
 const grupos = NIVELES.map((nivel) => ({ ...nivel, ofertas: ofertas.filter((o) => o.nivel === nivel.clave) })).filter((g) => g.ofertas.length > 0);
 const departamentos = i.departamentos.map(nombreDepartamento).join(', ');
 const cifras = [
@@ -26,10 +31,28 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
 <Base titulo={`${i.nombre}: carreras en ${departamentos}`} activa="instituciones" descripcion={`${i.nombre} (${i.tipo}, ${departamentos}): ${ofertas.length} carreras activas y habilitadas.`}>
   <section class="relative overflow-hidden bg-linear-to-br from-marino via-marino to-azul px-5 pb-28 pt-12 text-white">
     <div class="mx-auto max-w-7xl">
-      <a href={RUTA_INSTITUCIONES} class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold ring-1 ring-white/15 hover:bg-white/20">← Todas las instituciones</a>
-      <p class="mt-6 text-xs font-extrabold uppercase tracking-widest text-rosa">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
-      <h1 class="mt-2 max-w-4xl font-display text-[2rem] font-black uppercase italic leading-[1.02] tracking-tight wrap-anywhere sm:text-5xl">{i.nombre}</h1>
-      <p class="mt-3 text-white/75">{departamentos}</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={RUTA_INSTITUCIONES} data-volver class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold ring-1 ring-white/15 hover:bg-white/20">← Todas las instituciones</a>
+        <nav aria-label="Migas de pan" class="text-xs font-semibold text-white/60">
+          <a href="/" class="hover:text-white">Inicio</a> <span aria-hidden="true">›</span>
+          <a href={RUTA_INSTITUCIONES} class="hover:text-white">Instituciones</a> <span aria-hidden="true">›</span>
+          <span aria-current="page" class="text-white/90">{i.nombre}</span>
+        </nav>
+      </div>
+      <div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
+        <LogoInstitucion slug={i.slug} nombre={i.nombre} tamano="grande" />
+        <div class="min-w-0">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-rosa">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
+          <h1 class="mt-2 max-w-4xl font-display text-[2rem] font-black uppercase italic leading-[1.02] tracking-tight wrap-anywhere sm:text-5xl">{i.nombre}</h1>
+          <p class="mt-3 text-white/75">{departamentos}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href={RUTAS_CONTENIDO.solicitar(i.slug)} class="rounded-xl bg-rojo px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white shadow-lg shadow-rojo/30 transition hover:bg-white hover:text-rojo">Solicitar información</a>
+            <a href={`${RUTAS.buscador}?q=${encodeURIComponent(i.nombre)}`} class="rounded-xl bg-white/10 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white ring-1 ring-white/25 transition hover:bg-white/20">Ver carreras en el buscador</a>
+            {sitio && <a href={sitio} target="_blank" rel="noopener" class="rounded-xl bg-white/10 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white ring-1 ring-white/25 transition hover:bg-white/20">Sitio web oficial ↗</a>}
+            <a href={RUTAS_CONTENIDO.admision} class="rounded-xl bg-white/10 px-5 py-3 text-xs font-extrabold uppercase tracking-widest text-white ring-1 ring-white/25 transition hover:bg-white/20">Cómo ingresar</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -58,11 +81,15 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
               {g.ofertas.map((o) => (
                 <li class="oferta" data-oferta data-texto={normalizar(`${o.carrera} ${o.titulo} ${o.distrito} ${o.area}`)}>
                   <div class="min-w-0">
-                    <p class="font-extrabold leading-snug text-tinta">{o.carrera}</p>
-                    <p class="mt-1 text-sm text-gris">{[o.titulo, o.area].filter(Boolean).join(' · ')}</p>
+                    <p class="font-extrabold leading-snug text-tinta">{conTildes(o.carrera)}</p>
+                    {o.titulo && <p class="mt-1 text-sm text-gris">{o.titulo}</p>}
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5 md:justify-end">
-                    {o.acreditada && <span class="etiqueta-acreditada">Acreditada {o.acreditada}</span>}
+                    {o.semaforo === 'verde' || (!o.semaforo && o.acreditada)
+                      ? <span class="semaforo verde" title={`Habilitada por el CONES y acreditada por ${o.acreditada}: tiene sello de calidad.`}>Habilitada y acreditada</span>
+                      : o.semaforo === 'amarillo'
+                        ? <span class="semaforo amarillo" title="Habilitada; la institución la inscribió en la ANEAES para evaluación (Convocatoria 2026).">En proceso de acreditación</span>
+                        : <span class="semaforo naranja" title="Habilitada por el CONES, sin acreditación informada. Consultá a la institución.">Sin sello de calidad</span>}
                     {o.modalidad && <span class="etiqueta-nivel">{o.modalidad}</span>}
                     <span class="etiqueta-nivel">{[o.distrito, nombreDepartamento(o.departamento)].filter(Boolean).join(', ')}</span>
                   </div>
@@ -73,12 +100,21 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
         ))}
       </>
     )}
-    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras listadas figuran como habilitadas.</p>
+    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Semáforo: verde, habilitada por el CONES y acreditada (ANEAES o ARCU-SUR); amarillo, inscrita en la ANEAES para evaluación (Convocatoria 2026); naranja, habilitada sin acreditación informada. Para confirmar el estado vigente de una acreditación, <a href={URL_ANEAES} target="_blank" rel="noopener" class="font-bold text-azul hover:underline">consultá en la ANEAES ↗</a>.</p>
   </div>
 </Base>
 
 <script>
   import { iniciarOfertasInstitucion } from '../../scripts/catalogo';
+  // Si llegó desde el buscador, el botón vuelve a esos mismos resultados (con sus filtros).
+  const volver = document.querySelector<HTMLAnchorElement>('[data-volver]');
+  if (volver && document.referrer) {
+    const origen = new URL(document.referrer);
+    if (origen.origin === location.origin && origen.pathname.startsWith('/herramientas/buscador')) {
+      volver.href = origen.pathname + origen.search;
+      volver.textContent = '← Volver a los resultados';
+    }
+  }
   const raiz = document.querySelector<HTMLElement>('[data-ofertas]');
   if (raiz) iniciarOfertasInstitucion(raiz);
 </script>

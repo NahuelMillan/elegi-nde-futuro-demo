@@ -5,8 +5,14 @@ import Base from '../../layouts/Base.astro';
 import PortadaPagina from '../../components/PortadaPagina.astro';
 import {
   AREAS_CATALOGO, DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, MODALIDADES_CATALOGO, NIVELES, RESUMEN_CATALOGO,
-  RUTA_DATOS_BUSCADOR, RUTA_INSTITUCIONES,
+  RUTA_DATOS_BUSCADOR, RUTA_INSTITUCIONES, semaforoCatalogo,
 } from '../../data/catalogo';
+import { ESTADOS, type Estado } from '../../data/carreras';
+
+// Los 4 colores del semáforo con las cifras que calcula el ETL; gris no tiene fuente todavía.
+const real = semaforoCatalogo();
+const cantidad: Record<Estado, number> = { verde: real.verde.carreras, amarillo: real.amarillo.carreras, naranja: real.naranja.carreras, gris: 0 };
+const estados = Object.keys(ESTADOS) as Estado[];
 
 const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
 const etiqueta = 'text-xs font-extrabold uppercase tracking-widest text-gris';
@@ -28,21 +34,54 @@ const filtros = [
   />
 
   <div id="buscador" class="mx-auto grid max-w-7xl scroll-mt-28 gap-8 px-5 py-10 lg:grid-cols-[280px_1fr]" data-datos={RUTA_DATOS_BUSCADOR}>
-    <aside class="space-y-5 self-start rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(30,0,62,0.06)] ring-1 ring-black/5 lg:sticky lg:top-40">
+    <details data-panel-filtros open class="panel-filtros self-start rounded-3xl bg-white shadow-[0_20px_50px_rgba(30,0,62,0.06)] ring-1 ring-black/5 lg:sticky lg:top-28">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-4 lg:hidden">
+        <span class="flex items-center gap-2 text-sm font-extrabold uppercase tracking-widest text-tinta">
+          <svg viewBox="0 0 24 24" class="size-5 text-azul" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+          Filtros <span data-cuenta-filtros class="rounded-full bg-azul px-2 py-0.5 text-[11px] text-white" hidden></span>
+        </span>
+        <svg viewBox="0 0 16 16" class="flecha size-4 transition" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+      </summary>
+      <div class="space-y-5 px-6 pb-6 lg:pt-6">
       <label class="block space-y-2"><span class={etiqueta}>Buscar</span><input data-filtro="q" data-f="q" type="search" placeholder="Carrera, institución o ciudad" class={campo} /></label>
       {filtros.map((f) => (
         <label class="block space-y-2"><span class={etiqueta}>{f.titulo}</span>
           <select data-filtro={f.nombre} class={campo}><option value="">{f.todos}</option>{f.opciones.map((o) => <option>{o}</option>)}</select>
         </label>
       ))}
-      <label class="flex cursor-pointer items-center gap-2.5 rounded-xl bg-violeta-claro p-3 text-sm font-bold text-azul"><input data-filtro="acreditadas" type="checkbox" class="size-4 accent-azul" />Solo carreras acreditadas</label>
+      <fieldset class="space-y-2">
+        <legend class:list={[etiqueta, 'mb-2']}>Semáforo</legend>
+        {estados.map((e) => (
+          <label class:list={['flex items-start gap-2.5 text-sm font-semibold', cantidad[e] ? 'cursor-pointer' : 'opacity-50']} title={ESTADOS[e].mensaje}>
+            <input data-filtro="estado" type="checkbox" value={e} checked={cantidad[e] > 0} disabled={!cantidad[e]} class="mt-0.5 size-4 accent-azul" />
+            <span class:list={['semaforo-punto', e]}></span>
+            <span>{ESTADOS[e].corto} <span class="text-xs font-bold text-gris">({cantidad[e].toLocaleString('es-PY')})</span></span>
+          </label>
+        ))}
+        <p class="text-xs text-gris">Amarillo: ofertas inscritas en la ANEAES para evaluación (Convocatoria 2026). Gris: sin fuente oficial todavía.</p>
+      </fieldset>
       <p class="text-xs text-gris">{FUENTE_CATALOGO} Solo carreras activas. <a href={RUTA_INSTITUCIONES} class="font-bold text-azul hover:underline">Ver por institución</a></p>
-    </aside>
+      </div>
+    </details>
 
     <div>
-      <p data-contador class="text-xs font-extrabold uppercase tracking-widest text-gris">Cargando carreras…</p>
-      <div data-resultados class="mt-4 grid gap-4 sm:grid-cols-2"></div>
-      <p data-vacio hidden class="mt-6 rounded-2xl bg-white p-6 text-center text-gris">No hay carreras con esos filtros. Probá quitar alguno.</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <p data-contador role="status" aria-live="polite" class="mr-2 text-xs font-extrabold uppercase tracking-widest text-gris">Cargando carreras…</p>
+        <div data-chips class="contents"></div>
+        <button type="button" data-limpiar hidden class="text-xs font-extrabold uppercase tracking-widest text-rojo hover:underline">Limpiar filtros</button>
+      </div>
+      <div data-resultados class="mt-4 grid gap-4 sm:grid-cols-2" aria-busy="true">
+        {Array.from({ length: 6 }, () => <div class="tarjeta-esqueleto" aria-hidden="true"><span></span><span></span><span></span></div>)}
+      </div>
+      <div data-vacio hidden class="vacio mt-6">
+        <p class="text-lg font-extrabold text-tinta">No encontramos carreras con esos filtros</p>
+        <p class="mx-auto mt-2 max-w-md text-gris">Probá con otra palabra, quitá algún filtro o mirá por institución.</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-2">
+          <button type="button" data-limpiar class="boton-tarjeta principal px-6">Limpiar filtros</button>
+          <a href={RUTA_INSTITUCIONES} class="boton-tarjeta px-6">Ver instituciones</a>
+          <a href="/herramientas/test-vocacional/" class="boton-tarjeta px-6">Hacer el test</a>
+        </div>
+      </div>
       <button type="button" data-mas hidden class="mx-auto mt-8 block rounded-xl bg-azul px-6 py-3 text-xs font-extrabold uppercase tracking-widest text-white hover:bg-marino">Ver más</button>
     </div>
   </div>

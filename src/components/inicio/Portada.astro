@@ -1,6 +1,6 @@
 ---
-// Portada a pantalla completa: título, accesos rápidos y foto recortada del kit de marca.
-import { ACCESOS_RAPIDOS, rutaIcono } from '../../data/inicio';
+// Portada a pantalla completa: título, bajada, texto complementario, tres botones y foto recortada del kit de marca.
+import { BOTONES_PORTADA, rutaIcono } from '../../data/inicio';
 ---
 <section class="overflow-hidden bg-fondo">
   <div class="portada-alto mx-auto grid max-w-7xl grid-rows-[auto_1fr] items-center gap-6 px-5 pt-6 lg:grid-cols-2 lg:grid-rows-1 lg:gap-10 lg:pt-10">
@@ -13,11 +13,12 @@ import { ACCESOS_RAPIDOS, rutaIcono } from '../../data/inicio';
       <p class="mt-5 max-w-md border-l-4 border-azul pl-4 text-base font-semibold text-tinta/80 sm:mt-7 sm:text-lg">
         Descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay que se adapten a lo que buscás.
       </p>
-      <nav aria-label="Accesos rápidos" class="mt-5 grid max-w-xl grid-cols-4 gap-2 sm:mt-8 sm:gap-3">
-        {ACCESOS_RAPIDOS.map((acceso) => (
-          <a href={acceso.enlace} class="flex flex-col items-center gap-1.5 rounded-2xl bg-white p-3 text-center text-[11px] font-bold leading-tight text-tinta shadow-[0_10px_30px_rgba(42,0,86,0.08)] ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:text-rojo sm:items-start sm:p-4 sm:text-left sm:text-sm">
-            <img src={rutaIcono(acceso.icono)} alt="" width="24" height="24" class="h-6 w-auto" />
-            {acceso.etiqueta}
+      <p class="mt-4 max-w-md pl-5 text-sm font-semibold text-gris sm:text-base">Toda la información que necesitás para empezar a construir tu futuro académico, en un solo lugar.</p>
+      <nav aria-label="Accesos rápidos" class="mt-5 flex max-w-xl flex-wrap gap-2 sm:mt-8 sm:gap-3">
+        {BOTONES_PORTADA.map((boton) => (
+          <a href={boton.enlace} class:list={['boton-portada', boton.principal && 'principal']}>
+            <img src={rutaIcono(boton.icono)} alt="" width="20" height="20" class="h-5 w-auto" />
+            {boton.etiqueta}
           </a>
         ))}
       </nav>

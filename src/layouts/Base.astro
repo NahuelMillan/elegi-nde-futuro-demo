@@ -11,14 +11,14 @@ import '@fontsource/inter/700.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { RUTAS } from '../data/carreras';
-import { COLUMNAS_PIE, CONTACTO, LEMA_PIE, MENU } from '../data/sitio';
+import { COLUMNAS_PIE, CONTACTO, LEMA_PIE, MENU, NOMBRE_PIE, type PaginaActiva } from '../data/sitio';
 
 const ICONOS_CONTACTO = {
   personas: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
   web: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10',
 };
 
-interface Props { titulo: string; descripcion?: string; activa?: 'inicio' | 'test' | 'buscador' | 'instituciones' }
+interface Props { titulo: string; descripcion?: string; activa?: PaginaActiva }
 const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay. Test vocacional, buscador y semáforo regulatorio.', activa } = Astro.props;
 ---
 <!doctype html>
@@ -34,34 +34,58 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   </head>
   <body class="min-h-screen bg-fondo">
-    <p class="bg-rojo px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-widest text-white">Demo · las fichas de carreras son ficticias · el catálogo de instituciones viene del ETL</p>
-    <header class="sticky top-0 z-50 bg-fondo-claro/95 backdrop-blur">
+    <a href="#contenido" class="saltar">Saltar al contenido</a>
+    <p class="bg-rojo px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-widest text-white">Demo · carreras e instituciones del registro oficial · el test vocacional usa carreras de ejemplo</p>
+    <header class="cabecera-fija sticky top-0 z-50 bg-fondo-claro/95 backdrop-blur" data-cabecera>
       <div class="cabecera mx-auto flex max-w-[1920px] items-center justify-between gap-6">
         <a href={RUTAS.inicio} aria-label="Elegí tu futuro Paraguay, inicio"><Logo clase="cabecera-logo w-auto" /></a>
         <nav class="hidden items-center lg:flex" aria-label="Principal">
           {MENU.map((grupo) => (
             <div class="menu-grupo group relative">
-              <button type="button" class:list={['menu-boton', grupo.activa.includes(activa ?? '') && 'activa']} aria-haspopup="true">
+              <button type="button" class:list={['menu-boton', activa && grupo.activa.includes(activa) && 'activa']} aria-haspopup="true">
                 {grupo.titulo}
                 <svg viewBox="0 0 16 16" class="size-4 shrink-0 transition group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
               </button>
               <div class="menu-desplegable">
-                {grupo.enlaces.map((enlace) => <a href={enlace.href}>{enlace.texto}</a>)}
+                {grupo.enlaces.map((enlace) => <a href={enlace.href} aria-current={enlace.href === Astro.url.pathname ? 'page' : undefined}>{enlace.texto}</a>)}
               </div>
             </div>
           ))}
         </nav>
-        <a href={RUTAS.buscador} class="boton-explorar">
-          <img src="/marca/iconos/carreras-home.webp" alt="" width="16" height="16" class="size-4 brightness-0 invert" />Explorar
-        </a>
+        <div class="flex items-center gap-2">
+          <a href={RUTAS.buscador} class="boton-explorar">
+            <img src="/marca/iconos/carreras-home.webp" alt="" width="16" height="16" class="size-4 brightness-0 invert" />Explorar
+          </a>
+          <details class="menu-movil lg:hidden" data-menu-movil>
+            <summary aria-label="Abrir menú">
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            </summary>
+            <nav class="menu-movil-panel" aria-label="Principal">
+              <div class="grid grid-cols-2 gap-2">
+                <a href={RUTAS.test} class="menu-movil-atajo">Hacé el test</a>
+                <a href={RUTAS.buscador} class="menu-movil-atajo">Explorá carreras</a>
+              </div>
+              {MENU.map((grupo) => (
+                <div>
+                  <p class="menu-movil-grupo">{grupo.titulo}</p>
+                  {grupo.enlaces.map((enlace) => <a href={enlace.href} aria-current={enlace.href === Astro.url.pathname ? 'page' : undefined}>{enlace.texto}</a>)}
+                </div>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
-    <main><slot /></main>
+    <main id="contenido" tabindex="-1" class="outline-none"><slot /></main>
+    <a href="#contenido" class="volver-arriba" data-volver-arriba aria-label="Volver arriba" hidden>
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+    </a>
     <footer class="mt-24 bg-pie font-inter text-white">
       <div class="franja-py" aria-hidden="true"></div>
       <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div class="space-y-4">
           <Logo claro clase="h-16 w-auto" />
+          <p class="text-sm font-bold">{NOMBRE_PIE}</p>
           <p class="max-w-xs text-[13px] leading-relaxed text-gris-pie">{LEMA_PIE}</p>
           <p class="pt-2 text-[11px] font-bold uppercase tracking-widest text-white/50">Un proyecto de</p>
           <span class="inline-block rounded-xl bg-white p-2.5"><img src="/ipg.png" alt="IPG · Instituto Profesional de la Universidad Autónoma de Chile" class="h-9 w-auto" /></span>
@@ -82,7 +106,7 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
             {CONTACTO.map((item) => (
               <li class="flex items-center gap-3">
                 <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-fucsia" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONOS_CONTACTO[item.icono]} /></svg>
-                {item.texto}
+                {item.href ? <a href={item.href} class="transition hover:text-white">{item.texto}</a> : item.texto}
               </li>
             ))}
           </ul>
@@ -90,5 +114,9 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
       </div>
       <div class="border-t border-white/10 px-5 py-6 text-center"><p class="text-xs text-white/40">2026 Elige Tu Futuro Paraguay · Demo de la versión paraguaya de EligeTuFuturo.cl</p><p class="mt-2 text-sm font-semibold text-white/80">Demo by Nahuel Millán - Nayely Soto</p></div>
     </footer>
+    <script>
+      import { iniciarNavegacion } from '../scripts/navegacion';
+      iniciarNavegacion();
+    </script>
   </body>
 </html>

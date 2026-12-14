@@ -1,0 +1,18 @@
+---
+// Sección 5 · «Descubrí más sobre tu futuro»: categorías y las últimas noticias y consejos.
+import TarjetaNoticia from '../contenido/TarjetaNoticia.astro';
+import { CATEGORIAS, NOTICIAS, RUTAS_CONTENIDO } from '../../data/contenido';
+---
+<section id="noticias" class="mx-auto max-w-7xl scroll-mt-24 px-5 pt-24 text-center">
+  <h2 class="text-4xl font-black uppercase italic leading-none tracking-tight text-tinta md:text-6xl">Descubrí más <span class="text-rojo">sobre tu futuro</span></h2>
+  <p class="mx-auto mt-5 max-w-2xl text-lg text-gris">Consejos, tendencias, carreras y noticias para ayudarte a tomar decisiones sobre tus estudios.</p>
+  <nav class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Categorías de noticias">
+    {CATEGORIAS.map((c) => <a href={RUTAS_CONTENIDO.categoria(c.slug)} class="chip">{c.nombre}</a>)}
+  </nav>
+  <div class="mt-10 grid gap-5 md:grid-cols-3">
+    {NOTICIAS.slice(0, 3).map((noticia) => <TarjetaNoticia noticia={noticia} />)}
+  </div>
+  <a href={RUTAS_CONTENIDO.noticias} class="mt-10 inline-flex items-center gap-3 rounded-full bg-rojo px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-marino">
+    Ver todas las noticias <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
+  </a>
+</section>

@@ -2,6 +2,7 @@
 // Catálogo real de universidades e institutos (ETL). Los filtros corren en el navegador (scripts/catalogo.ts).
 import Base from '../../layouts/Base.astro';
 import PortadaPagina from '../../components/PortadaPagina.astro';
+import LogoInstitucion from '../../components/LogoInstitucion.astro';
 import {
   DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, INSTITUCIONES, RESUMEN_CATALOGO, TIPOS_INSTITUCION,
   nombreDepartamento, normalizar, rutaInstitucion,
@@ -16,13 +17,13 @@ const cifras = [
   { valor: RESUMEN_CATALOGO.conAcreditadas, texto: 'Con carreras acreditadas' },
 ];
 const niveles = (i: (typeof INSTITUCIONES)[number]) =>
-  [['Grado', i.grado], ['Técnico', i.tecnico], ['Docente', i.docente], ['Posgrado', i.posgrado]].filter(([, n]) => Number(n) > 0);
+  [['Universitarias', i.grado], ['Tecnicaturas', i.tecnico], ['Profesorados', i.docente], ['Posgrados', i.posgrado]].filter(([, n]) => Number(n) > 0);
 ---
 <Base titulo="Universidades e institutos en Paraguay" activa="instituciones" descripcion="Catálogo de universidades e institutos de Paraguay con sus carreras habilitadas, por departamento, tipo de institución y acreditación.">
   <PortadaPagina
     imagen="/marca/instituciones-fondo.webp"
-    lineas={['Encontrá', 'dónde estudiar']}
-    bajada="Conocé universidades e institutos de Paraguay que mejor se adapten a tus intereses y objetivos."
+    lineas={['Tu próxima etapa', 'comienza donde', 'vos elijas']}
+    bajada="Conocé universidades e institutos de Paraguay. Compará la oferta académica, las sedes, los requisitos de ingreso y la información disponible de cada institución."
     placeholder="Buscar institución"
     destino="catalogo"
     velo={false}
@@ -57,8 +58,11 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
               data-departamentos={i.departamentos.map(nombreDepartamento).join('|')}
               data-acreditadas={i.acreditadas > 0 ? 'si' : 'no'}
             >
-              <p class="text-[11px] font-extrabold uppercase tracking-widest text-azul">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
-              <h2 class="mt-2 text-lg font-extrabold leading-snug text-tinta">{i.nombre}</h2>
+              <div class="flex items-start justify-between gap-3">
+                <p class="pt-1 text-[11px] font-extrabold uppercase tracking-widest text-azul">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
+                <LogoInstitucion slug={i.slug} nombre={i.nombre} />
+              </div>
+              <h2 class="mt-3 text-lg font-extrabold leading-snug text-tinta">{i.nombre}</h2>
               <p class="mt-1 text-sm text-gris">{i.departamentos.map(nombreDepartamento).join(', ')} · {i.sedes} {i.sedes === 1 ? 'sede' : 'sedes'}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {niveles(i).map(([nombre, n]) => <span class="etiqueta-nivel">{nombre} <b>{n}</b></span>)}

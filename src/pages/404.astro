@@ -1,0 +1,32 @@
+---
+// Página no encontrada: en vez de un callejón sin salida, ofrece buscar y los atajos principales.
+import Base from '../layouts/Base.astro';
+import { RUTAS } from '../data/carreras';
+import { RUTA_INSTITUCIONES } from '../data/catalogo';
+import { RUTAS_CONTENIDO } from '../data/contenido';
+
+const atajos = [
+  { texto: 'Hacé el test vocacional', href: RUTAS.test },
+  { texto: 'Buscá carreras', href: RUTAS.buscador },
+  { texto: 'Universidades e institutos', href: RUTA_INSTITUCIONES },
+  { texto: 'Becas y financiamiento', href: RUTAS_CONTENIDO.becas },
+];
+---
+<Base titulo="Página no encontrada" descripcion="La página que buscás no existe o cambió de lugar.">
+  <section class="portada-seccion px-5 py-24 text-center">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="mx-auto mt-5 max-w-3xl font-display text-4xl font-black uppercase italic leading-[1.02] tracking-tight sm:text-6xl">Esta página no existe</h1>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-white/80">Puede que el enlace esté mal escrito o que la página haya cambiado de lugar. Buscá lo que necesitás acá:</p>
+    <form action={RUTAS.buscador} method="get" role="search" class="busqueda-inicio mx-auto mt-8 max-w-2xl">
+      <label class="busqueda-inicio-campo">
+        <span class="sr-only">Carrera o institución</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+        <input type="search" name="q" placeholder="¿Qué querés estudiar?" />
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+  </section>
+  <nav class="mx-auto grid max-w-4xl gap-3 px-5 pt-12 sm:grid-cols-2" aria-label="Atajos">
+    {atajos.map((a) => <a href={a.href} class="tarjeta flex items-center justify-between font-extrabold text-tinta transition hover:-translate-y-0.5 hover:text-rojo">{a.texto} <span aria-hidden="true">→</span></a>)}
+  </nav>
+</Base>

@@ -1,0 +1,22 @@
+---
+// Términos y condiciones. BORRADOR: debe revisarlo un abogado antes de publicar el sitio real.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+---
+<Base titulo="Términos y condiciones" descripcion="Condiciones de uso de Elige Tu Futuro Paraguay.">
+  <PortadaSeccion etiqueta="Legal" titulo="Términos y condiciones" bajada="Las reglas para usar Elige Tu Futuro Paraguay." />
+  <div class="mx-auto max-w-3xl px-5 pt-10">
+    <p class="aviso">Borrador para revisión legal. Este texto todavía no son los términos oficiales.</p>
+    <div class="prosa mt-8">
+      <h2>Qué es la plataforma</h2>
+      <p>Elige Tu Futuro Paraguay es una plataforma gratuita de orientación vocacional y de información sobre carreras e instituciones de educación superior. Las instituciones pueden pagar por espacios de publicidad, siempre identificados.</p>
+      <h2>La información que mostramos</h2>
+      <p>Usamos fuentes oficiales y mostramos su fecha cuando la tenemos. Aun así, los datos pueden cambiar: antes de inscribirte, confirmá requisitos, costos, fechas y el estado de habilitación y acreditación con la institución y con el organismo correspondiente.</p>
+      <h2>El test vocacional</h2>
+      <p>El test es una orientación, no un diagnóstico. Te sugiere carreras para explorar; la decisión es tuya.</p>
+      <h2>Uso de los formularios</h2>
+      <p>Al enviar un formulario aceptás que usemos tus datos según la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline">política de privacidad</a>. No envíes datos de otra persona sin su permiso.</p>
+    </div>
+  </div>
+</Base>

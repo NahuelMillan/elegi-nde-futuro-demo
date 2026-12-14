@@ -1,0 +1,53 @@
+---
+// Becas y financiamiento (tabla becas en Supabase). Cada programa se publica con su fuente.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import { BECAS, RUTAS_CONTENIDO, fechaLarga } from '../../data/contenido';
+---
+<Base titulo="Becas y financiamiento para estudiar en Paraguay" activa="becas" descripcion="Explorá programas de becas y alternativas de financiamiento para continuar tus estudios en Paraguay.">
+  <PortadaSeccion
+    etiqueta="Becas"
+    titulo="Tu futuro también merece oportunidades."
+    bajada="Explorá programas de becas y alternativas de financiamiento que podrían ayudarte a continuar tus estudios. Conocé sus requisitos y cómo solicitar los beneficios disponibles."
+    boton={{ texto: 'Explorar becas', href: '#becas' }}
+  />
+
+  <section id="becas" class="mx-auto max-w-5xl scroll-mt-32 px-5 pt-16">
+    <div class="grid gap-5">
+      {BECAS.map((b) => (
+        <article class="tarjeta">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-violeta-claro px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-azul">{b.tipo}</span>
+            {b.niveles.map((n) => <span class="rounded-full bg-fondo px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-gris">{n}</span>)}
+          </div>
+          <h2 class="mt-4 font-display text-3xl font-black uppercase italic tracking-tight text-tinta">{b.nombre}</h2>
+          <p class="mt-1 text-sm font-bold text-gris">{b.organismo}</p>
+          <p class="mt-4 text-lg">{b.descripcion}</p>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 class="dato-etiqueta">Requisitos</h3>
+              <ul class="mt-2 list-disc space-y-1 pl-5">{b.requisitos.map((r) => <li>{r}</li>)}</ul>
+            </div>
+            <div class="space-y-4">
+              {b.cobertura && <div><h3 class="dato-etiqueta">Qué cubre</h3><p class="mt-1">{b.cobertura}</p></div>}
+              <div>
+                <h3 class="dato-etiqueta">Inscripción</h3>
+                <p class="mt-1">{b.inscripcion_desde ? `${fechaLarga(b.inscripcion_desde)}${b.inscripcion_hasta ? ` al ${fechaLarga(b.inscripcion_hasta)}` : ''}` : 'Fechas por confirmar con la fuente oficial.'}</p>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 border-t border-black/5 pt-4 text-xs text-gris">
+            Fuente: {b.enlace_oficial ? <a href={b.enlace_oficial} class="underline" rel="noopener">{b.fuente}</a> : b.fuente}
+            {b.verificado_en ? ` · verificado el ${fechaLarga(b.verificado_en)}` : ' · condiciones por confirmar: consultalas con la institución antes de postular.'}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <div class="vacio mt-8">
+      <p class="text-lg font-extrabold text-tinta">Pronto, más programas</p>
+      <p class="mx-auto mt-2 max-w-xl text-gris">Sumamos cada beca, crédito educativo o descuento solo cuando podemos mostrar sus condiciones y su fuente oficial. ¿Sos una institución y ofrecés becas? Contanos.</p>
+      <a href={RUTAS_CONTENIDO.contacto} class="boton-tarjeta principal mx-auto mt-6 inline-grid px-6">Contactanos</a>
+    </div>
+  </section>
+</Base>

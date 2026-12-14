@@ -18,4 +18,13 @@
 .sem-item.abierto .sem-texto { color: var(--color-fondo); }
 .sem-item.abierto .sem-flecha { color: #fff; transform: rotate(180deg); }
 .sem-item.abierto .sem-punto { transform: scale(1.2); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 0 0 8px rgba(255, 127, 143, 0.55); }
+/* Cifras y listas reales del catálogo dentro de cada estado */
+.sem-cifra { border-radius: 999px; background: var(--color-fondo); padding: 4px 12px; font-size: 12px; font-weight: 800; color: var(--color-azul); transition: background-color .3s ease, color .3s ease; }
+.sem-item.abierto .sem-cifra { background: rgba(255, 255, 255, 0.15); color: #fff; }
+.sem-resumen { margin-top: 10px; font-weight: 700; }
+.sem-resumen a, .sem-lista a { text-decoration: underline; text-underline-offset: 3px; }
+.sem-item.abierto .sem-resumen a, .sem-item.abierto .sem-lista a { color: #fff; }
+.sem-lista { margin-top: 8px; max-height: 260px; overflow-y: auto; display: grid; gap: 8px; padding-right: 6px; font-size: 13px; }
+.sem-lista a { font-weight: 800; }
+.sem-lista span { display: block; opacity: 0.85; }
 @media (prefers-reduced-motion: reduce) { .sem-item, .sem-punto, .sem-desc { transition: none; } .sem-item:hover, .sem-item:focus-within { transform: none; } }

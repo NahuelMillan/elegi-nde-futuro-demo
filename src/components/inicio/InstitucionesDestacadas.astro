@@ -1,0 +1,70 @@
+---
+// Sección 3 · «Encontrá dónde estudiar». Criterio público y sin pago: las instituciones con más carreras
+// acreditadas (y con logo). Si en el futuro hay espacios pagados, van aparte y con la etiqueta "Patrocinado".
+import LogoInstitucion from '../LogoInstitucion.astro';
+import { RUTAS } from '../../data/carreras';
+import { INSTITUCIONES, RUTA_INSTITUCIONES, URL_ANEAES, logoDe, nombreDepartamento, ofertasDe, rutaInstitucion, sitioDe } from '../../data/catalogo';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+
+const destacadas = INSTITUCIONES
+  .filter((i) => i.acreditadas > 0 && logoDe(i.slug))
+  .sort((a, b) => b.acreditadas - a.acreditadas || b.activas - a.activas)
+  .slice(0, 6)
+  .map((i) => {
+    // Primero los departamentos donde la institución tiene más carreras.
+    const porDepartamento = new Map<string, number>();
+    for (const o of ofertasDe(i)) { const d = nombreDepartamento(o.departamento); porDepartamento.set(d, (porDepartamento.get(d) ?? 0) + 1); }
+    const departamentos = [...porDepartamento].sort((x, y) => y[1] - x[1]).map(([d]) => d);
+    const modalidades = [...new Set(ofertasDe(i).map((o) => o.modalidad).filter(Boolean))];
+    return {
+      ...i,
+      ubicacion: departamentos.length > 2 ? `${departamentos.slice(0, 2).join(', ')} y ${departamentos.length - 2} más` : departamentos.join(' y '),
+      modalidades: modalidades.slice(0, 3).join(' · '),
+      sitio: sitioDe(i),
+      verCarreras: `${RUTAS.buscador}?q=${encodeURIComponent(i.nombre)}`,
+    };
+  });
+const n = (valor: number) => valor.toLocaleString('es-PY');
+---
+<section id="instituciones" class="mx-auto max-w-7xl scroll-mt-24 px-5 pt-24">
+  <div class="text-center">
+    <h2 class="text-4xl font-black uppercase italic leading-none tracking-tight text-tinta md:text-6xl">Encontrá <span class="text-rojo">dónde estudiar</span></h2>
+    <p class="mx-auto mt-5 max-w-3xl text-lg text-gris">Conocé universidades e institutos de Paraguay, descubrí su oferta académica y encontrá la institución que mejor se adapte a tus intereses y objetivos.</p>
+  </div>
+
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {destacadas.map((i) => (
+      <article class="flex flex-col rounded-[28px] bg-white p-6 shadow-[0_20px_50px_rgba(42,0,86,0.08)] ring-1 ring-black/5">
+        <div class="flex items-center gap-4">
+          <LogoInstitucion slug={i.slug} nombre={i.nombre} />
+          <h3 class="text-lg font-extrabold leading-tight text-tinta">{i.nombre}</h3>
+        </div>
+        <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+          <div class="col-span-2"><dt class="dato-etiqueta">Ubicación</dt><dd class="font-semibold">{i.ubicacion}</dd></div>
+          <div><dt class="dato-etiqueta">Carreras disponibles</dt><dd class="font-semibold">{n(i.activas)}</dd></div>
+          <div><dt class="dato-etiqueta">Acreditadas</dt><dd class="font-semibold">{n(i.acreditadas)}</dd></div>
+          <div class="col-span-2"><dt class="dato-etiqueta">Modalidades</dt><dd class="font-semibold">{i.modalidades}</dd></div>
+          <div class="col-span-2"><dt class="dato-etiqueta">Admisión</dt><dd class="font-semibold">Requisitos y fechas: <a href={RUTAS_CONTENIDO.admision} class="text-azul hover:underline">cómo ingresar</a></dd></div>
+        </dl>
+        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-bold">
+          {i.sitio && <a href={i.sitio} target="_blank" rel="noopener" class="text-azul hover:underline">Sitio web oficial ↗</a>}
+          <a href={URL_ANEAES} target="_blank" rel="noopener" class="text-azul hover:underline">Saber más en la ANEAES ↗</a>
+        </div>
+        <div class="mt-5 grid gap-2">
+          <a href={rutaInstitucion(i.slug)} class="boton-tarjeta principal">Conocer institución</a>
+          <div class="grid grid-cols-2 gap-2">
+            <a href={i.verCarreras} class="boton-tarjeta">Ver carreras</a>
+            <a href={RUTAS_CONTENIDO.solicitar(i.slug)} class="boton-tarjeta">Solicitar información</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="mt-6 text-center text-xs text-gris">Selección: instituciones con más carreras acreditadas por la ANEAES o ARCU-SUR. No es un espacio pagado.</p>
+  <div class="mt-6 text-center">
+    <a href={RUTA_INSTITUCIONES} class="inline-flex items-center gap-3 rounded-full bg-marino px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-rojo">
+      Ver todas las instituciones <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>
+    </a>
+  </div>
+</section>

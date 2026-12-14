@@ -14,3 +14,41 @@
 
 .oferta { display: grid; gap: 4px 16px; border-radius: 18px; background: #fff; padding: 16px 18px; outline: 1px solid rgba(0, 0, 0, 0.05); }
 @media (min-width: 768px) { .oferta { grid-template-columns: 1fr auto; align-items: center; } }
+
+/* Placa del logo de cada institución; los logos blancos (oscuro) van sobre marino */
+.logo-institucion { display: inline-flex; flex: none; align-items: center; justify-content: center; overflow: hidden; border-radius: 14px; background: #fff; outline: 1px solid rgba(22, 23, 102, 0.08); }
+.logo-institucion.chico { width: 104px; height: 52px; padding: 6px 8px; }
+.logo-institucion.grande { width: 180px; height: 92px; padding: 10px 14px; }
+.logo-institucion img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo-institucion.oscuro { background: var(--color-marino); }
+.logo-institucion.sin-logo { background: var(--color-fondo); color: var(--color-azul); font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 18px; letter-spacing: 0.02em; }
+.logo-institucion.grande.sin-logo { font-size: 32px; }
+
+/* Semáforo con datos reales: verde = acreditada, naranja = habilitada sin acreditación */
+.semaforo { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border-radius: 999px; background: #fff; padding: 4px 10px; font-size: 11px; font-weight: 800; color: var(--color-tinta); outline: 1px solid rgba(0, 0, 0, 0.1); }
+.semaforo::before, .semaforo-punto { content: ""; flex: none; width: 10px; height: 10px; border-radius: 999px; }
+.semaforo-punto { display: inline-block; margin-top: 2px; }
+.semaforo.verde::before, .semaforo-punto.verde { background: var(--color-sema-verde); }
+.semaforo.naranja::before, .semaforo-punto.naranja { background: var(--color-sema-naranja); }
+.semaforo.amarillo::before, .semaforo-punto.amarillo { background: var(--color-sema-amarillo); }
+.semaforo-punto.gris { background: var(--color-sema-gris); }
+
+/* Buscador: panel de filtros plegable en celular, siempre abierto en escritorio */
+.panel-filtros > summary::-webkit-details-marker { display: none; }
+.panel-filtros[open] > summary .flecha { transform: rotate(180deg); }
+
+/* Chips de filtros activos: un toque los quita */
+.chip-filtro {
+  display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 8px 5px 12px; background: var(--color-violeta-claro);
+  font-size: 12px; font-weight: 700; color: var(--color-azul); transition: background-color 0.15s ease;
+}
+.chip-filtro:hover { background: #d3dbf8; }
+.chip-filtro svg { width: 14px; height: 14px; }
+
+/* Esqueleto mientras se descarga el catálogo */
+.tarjeta-esqueleto { display: flex; min-height: 190px; flex-direction: column; gap: 12px; border-radius: 24px; background: #fff; padding: 24px; outline: 1px solid rgba(0, 0, 0, 0.05); }
+.tarjeta-esqueleto span { display: block; height: 14px; border-radius: 8px; background: linear-gradient(90deg, #eef0f8 25%, #f7f8fc 50%, #eef0f8 75%); background-size: 200% 100%; animation: brillo 1.2s linear infinite; }
+.tarjeta-esqueleto span:nth-child(1) { width: 30%; }
+.tarjeta-esqueleto span:nth-child(2) { width: 80%; height: 20px; }
+.tarjeta-esqueleto span:nth-child(3) { width: 55%; margin-top: auto; }
+@keyframes brillo { to { background-position: -200% 0; } }

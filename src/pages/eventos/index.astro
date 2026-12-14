@@ -1,0 +1,45 @@
+---
+// Eventos y charlas: ferias educativas, charlas vocacionales y actividades de instituciones (tabla eventos en Supabase).
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import { EVENTOS, RUTAS_CONTENIDO, TIPOS_EVENTO, fechaLarga } from '../../data/contenido';
+
+const ahora = new Date().toISOString();
+const proximos = EVENTOS.filter((e) => (e.termina_en ?? e.inicia_en) >= ahora);
+---
+<Base titulo="Eventos y charlas de orientación vocacional" activa="eventos" descripcion="Participá en charlas, ferias educativas y actividades de orientación para conocer carreras e instituciones de educación superior en Paraguay.">
+  <PortadaSeccion
+    etiqueta="Eventos y charlas"
+    titulo="Conocé tu futuro de cerca."
+    bajada="Participá en charlas, ferias educativas y actividades de orientación para conocer carreras e instituciones de educación superior."
+    boton={{ texto: 'Descubrir eventos', href: '#eventos' }}
+  />
+
+  <section id="eventos" class="mx-auto max-w-5xl scroll-mt-32 px-5 pt-16">
+    {proximos.length > 0 ? (
+      <ul class="grid gap-4">
+        {proximos.map((e) => (
+          <li class="tarjeta flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div class="grid w-24 shrink-0 place-items-center rounded-2xl bg-marino p-3 text-center text-white">
+              <span class="font-display text-3xl font-black">{e.inicia_en.slice(8, 10)}</span>
+              <span class="text-[11px] font-bold uppercase">{fechaLarga(e.inicia_en).split(' de ')[1]}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-extrabold uppercase tracking-widest text-azul">{TIPOS_EVENTO[e.tipo]} · {e.modalidad ?? 'Presencial'}</p>
+              <h2 class="mt-1 text-xl font-extrabold text-tinta">{e.titulo}</h2>
+              <p class="mt-1 text-sm text-gris">{[e.organizador, e.lugar, e.departamento].filter(Boolean).join(' · ')}</p>
+            </div>
+            {e.enlace_inscripcion && <a href={e.enlace_inscripcion} rel="noopener" class="boton-tarjeta principal shrink-0 px-6">Inscribirme</a>}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <div class="vacio">
+        <p class="text-lg font-extrabold text-tinta">Todavía no hay eventos publicados</p>
+        <p class="mx-auto mt-2 max-w-xl text-gris">Acá vas a encontrar ferias educativas, charlas vocacionales y jornadas de puertas abiertas de universidades e institutos de todo el país.</p>
+        <p class="mx-auto mt-4 max-w-xl text-sm text-gris">¿Organizás una charla o una feria? Escribinos y la sumamos.</p>
+        <a href={RUTAS_CONTENIDO.contacto} class="boton-tarjeta principal mx-auto mt-6 inline-grid px-6">Publicar un evento</a>
+      </div>
+    )}
+  </section>
+</Base>

@@ -1,0 +1,40 @@
+---
+// Tarjeta de una carrera real del catálogo para «Carreras que podrían interesarte».
+// Campos del documento «Elige tu futuro»: carrera, institución, ciudad y sede, duración, matrícula y cuotas
+// (cuando estén disponibles), modalidad e información laboral.
+import LogoInstitucion from '../LogoInstitucion.astro';
+import { URL_ANEAES, nombreDepartamento, rutaInstitucion, sitioDe, type Institucion, type Oferta } from '../../data/catalogo';
+import { RUTAS_CONTENIDO, areaCorta } from '../../data/contenido';
+import { conTildes } from '../../data/textos';
+
+interface Props { institucion: Institucion; oferta: Oferta }
+const { institucion: i, oferta: o } = Astro.props;
+const sitio = sitioDe(i);
+const lugar = [o.distrito, nombreDepartamento(o.departamento)].filter((v, n, lista) => v && lista.indexOf(v) === n).join(', ');
+---
+<article class="relative flex h-full flex-col rounded-4xl bg-white p-6 text-left shadow-[0_20px_50px_rgba(30,0,62,0.08)] ring-1 ring-black/5">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="rounded-full bg-violeta-claro px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-violeta">Carrera universitaria</span>
+    <span class="semaforo verde" title={`Habilitada por el CONES y acreditada por ${o.acreditada}`}>Habilitada y acreditada</span>
+  </div>
+  <h3 class="mt-4 text-2xl font-black uppercase italic leading-none tracking-tight text-violeta">{conTildes(o.carrera)}</h3>
+  <div class="mt-4 flex items-center gap-3 rounded-2xl bg-fondo p-3">
+    <LogoInstitucion slug={i.slug} nombre={i.nombre} />
+    <div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-widest text-gris">{i.tipo}</p><p class="text-sm font-extrabold uppercase leading-tight text-tinta">{i.nombre}</p></div>
+  </div>
+  <dl class="mt-3 grid grid-cols-2 gap-2">
+    <div class="rounded-2xl bg-marino p-3 text-white"><dt class="text-[10px] font-bold uppercase tracking-widest text-white/60">Ciudad y sede</dt><dd class="mt-1 text-sm font-black">{lugar}</dd></div>
+    <div class="rounded-2xl p-3 ring-1 ring-black/5"><dt class="text-[10px] font-bold uppercase tracking-widest text-gris">Modalidad</dt><dd class="mt-1 text-sm font-black">{o.modalidad || 'Consultá'}</dd></div>
+    <div class="rounded-2xl p-3 ring-1 ring-black/5"><dt class="text-[10px] font-bold uppercase tracking-widest text-gris">Duración</dt><dd class="mt-1 text-sm font-semibold text-gris">Consultá a la institución</dd></div>
+    <div class="rounded-2xl p-3 ring-1 ring-black/5"><dt class="text-[10px] font-bold uppercase tracking-widest text-gris">Matrícula y cuotas</dt><dd class="mt-1 text-sm font-semibold text-gris">Sin dato todavía</dd></div>
+  </dl>
+  {o.area && <a href={RUTAS_CONTENIDO.mercado} class="mt-3 text-xs font-bold text-azul hover:underline">Campo laboral: {areaCorta(o.area)} →</a>}
+  <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-bold">
+    {sitio && <a href={sitio} target="_blank" rel="noopener" class="relative z-10 text-azul hover:underline">Sitio web de la institución ↗</a>}
+    <a href={URL_ANEAES} target="_blank" rel="noopener" class="relative z-10 text-azul hover:underline">Saber más en la ANEAES ↗</a>
+  </div>
+  <div class="mt-auto grid grid-cols-2 gap-2 pt-5">
+    <a href={rutaInstitucion(i.slug)} class="boton-tarjeta principal">Ver carrera</a>
+    <a href={RUTAS_CONTENIDO.solicitar(i.slug)} class="boton-tarjeta">Solicitar información</a>
+  </div>
+</article>

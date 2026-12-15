@@ -1,16 +1,22 @@
 ---
 // Becas y financiamiento (tabla becas en Supabase). Cada programa se publica con su fuente.
 import Base from '../../layouts/Base.astro';
-import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
 import { BECAS, RUTAS_CONTENIDO, fechaLarga } from '../../data/contenido';
 ---
 <Base titulo="Becas y financiamiento para estudiar en Paraguay" activa="becas" descripcion="Explorá programas de becas y alternativas de financiamiento para continuar tus estudios en Paraguay.">
-  <PortadaSeccion
-    etiqueta="Becas"
-    titulo="Tu futuro también merece oportunidades."
-    bajada="Explorá programas de becas y alternativas de financiamiento que podrían ayudarte a continuar tus estudios. Conocé sus requisitos y cómo solicitar los beneficios disponibles."
-    boton={{ texto: 'Explorar becas', href: '#becas' }}
-  />
+  <!-- Portada: banner del kit (Piezas). El texto del banner va también como título real para buscadores y lectores de pantalla. -->
+  <section class="portada-banner">
+    <h1 class="sr-only">Becas y financiamiento: tu futuro también merece oportunidades</h1>
+    <img
+      src="/marca/becas-portada-1920.webp"
+      srcset="/marca/becas-portada-960.webp 960w, /marca/becas-portada-1920.webp 1920w, /marca/becas-portada-3840.webp 3840w"
+      sizes="100vw"
+      width="3840" height="1236"
+      fetchpriority="high" decoding="async"
+      alt="Tu futuro también merece oportunidades. Explorá programas de becas y alternativas de financiamiento que podrían ayudarte a continuar con tus estudios."
+      class="block h-auto w-full"
+    />
+  </section>
 
   <section id="becas" class="mx-auto max-w-5xl scroll-mt-32 px-5 pt-16">
     <div class="grid gap-5">

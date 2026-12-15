@@ -1,16 +1,23 @@
 ---
 // Noticias y consejos, con filtro por categoría (?categoria=slug) en el navegador.
 import Base from '../../layouts/Base.astro';
-import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
 import TarjetaNoticia from '../../components/contenido/TarjetaNoticia.astro';
 import { CATEGORIAS, NOTICIAS, RUTAS_CONTENIDO } from '../../data/contenido';
 ---
 <Base titulo="Noticias y consejos para elegir tu carrera" activa="noticias" descripcion="Consejos, tendencias, carreras y noticias para ayudarte a tomar decisiones sobre tus estudios en Paraguay.">
-  <PortadaSeccion
-    etiqueta="Noticias y consejos"
-    titulo="Descubrí más sobre tu futuro"
-    bajada="Consejos, tendencias, carreras y noticias para ayudarte a tomar decisiones sobre tus estudios."
-  />
+  <!-- Portada: banner del kit (Piezas). El texto del banner va también como título real para buscadores y lectores de pantalla. -->
+  <section class="portada-banner">
+    <h1 class="sr-only">Noticias y novedades: descubrí más sobre tu futuro</h1>
+    <img
+      src="/marca/noticias-portada-1920.webp"
+      srcset="/marca/noticias-portada-960.webp 960w, /marca/noticias-portada-1920.webp 1920w, /marca/noticias-portada-3840.webp 3840w"
+      sizes="100vw"
+      width="3840" height="1236"
+      fetchpriority="high" decoding="async"
+      alt="Descubrí más sobre tu futuro. Tendencias, carreras y noticias para ayudarte a tomar decisiones sobre tus estudios."
+      class="block h-auto w-full"
+    />
+  </section>
 
   <section class="mx-auto max-w-7xl px-5 pt-12" data-noticias>
     <nav class="flex flex-wrap gap-2" aria-label="Categorías">

@@ -2,22 +2,21 @@
 // Portada a pantalla completa: título, bajada, texto complementario, tres botones y foto recortada del kit de marca.
 import { BOTONES_PORTADA, rutaIcono } from '../../data/inicio';
 ---
-<section class="overflow-hidden bg-fondo">
+<section class="portada-fondo overflow-hidden">
   <!-- Ancho completo, alineada con el logo y el botón Explorar de la cabecera (como en Figma) -->
   <div class="portada-alto portada-contenedor grid grid-rows-[auto_1fr] items-center gap-6 pt-6 lg:grid-rows-1 lg:gap-10 lg:pt-10">
     <!-- pb: deja lugar para la búsqueda rápida, que se monta sobre el borde inferior de la portada -->
     <div class="portada-texto pb-10 lg:pb-24">
       <h1 class="flex flex-col items-start gap-2 font-black uppercase italic leading-[0.9] tracking-tight sm:gap-3">
-        <span class="text-[2.6rem] text-tinta sm:text-7xl">Tu futuro</span>
-        <span class="rounded-2xl bg-rojo px-4 py-1.5 text-[2.1rem] text-white shadow-lg shadow-rojo/25 sm:px-5 sm:py-2 sm:text-6xl">Empieza con</span>
-        <span class="text-[2.6rem] text-tinta sm:text-7xl">una decisión</span>
+        <span class="portada-linea text-tinta">Tu futuro</span>
+        <span class="portada-pildora bg-rojo text-white shadow-lg shadow-rojo/25">Empieza con</span>
+        <span class="portada-linea text-tinta">una decisión</span>
       </h1>
-      <p class="mt-5 max-w-md border-l-4 border-azul pl-4 text-base font-semibold text-tinta/80 sm:mt-7 sm:text-lg">
+      <p class="portada-bajada font-semibold text-tinta/85">
         Descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay que se adapten a lo que buscás.
       </p>
-      <p class="mt-4 max-w-md pl-5 text-sm font-semibold text-gris sm:text-base">Toda la información que necesitás para empezar a construir tu futuro académico, en un solo lugar.</p>
       <!-- Accesos rápidos según Figma: tarjetas blancas de 200×84 con ícono de 45 px y texto Poppins 700 16 px -->
-      <nav aria-label="Accesos rápidos" class="accesos-portada mt-6 sm:mt-8">
+      <nav aria-label="Accesos rápidos" class="accesos-portada">
         {BOTONES_PORTADA.map((boton) => (
           <a href={boton.enlace} class="acceso-portada">
             <img src={rutaIcono(boton.icono)} alt="" width="45" height="45" />

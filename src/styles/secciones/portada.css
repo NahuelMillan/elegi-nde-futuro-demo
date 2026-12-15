@@ -4,7 +4,7 @@
   .portada-alto { min-height: calc(100svh - var(--cabecera, 100px)); }
   /* Fotos recortadas: la imagen va en absolute, adelante (z-index), dentro de un contenedor del mismo color del fondo; se ve completa */
   .portada-foto, .promo-foto { position: relative; isolation: isolate; align-self: end; justify-self: center; max-width: 100%; }
-  .portada-foto { aspect-ratio: 1200 / 977; width: min(100%, calc(50svh * 1200 / 977)); background: var(--color-fondo); }
+  .portada-foto { aspect-ratio: 1200 / 977; width: min(100%, calc(50svh * 1200 / 977)); background: transparent; }
   .promo-foto { aspect-ratio: 1000 / 896; width: min(100%, 560px, calc(55svh * 1000 / 896)); background: transparent; order: 2; }
   /* Fondo como el banner de marca: degradé blanco → lila del banner con contornos suaves */
   .promo-fondo { background: linear-gradient(180deg, #fdfcff 0%, #f3effd 45%, #dcdcfb 100%); }
@@ -32,6 +32,30 @@
 .boton-portada.principal img { filter: brightness(0) invert(1); }
 .boton-portada.principal:hover { background: var(--color-marino); color: #fff; }
 @media (min-width: 640px) { .boton-portada { padding: 14px 20px; font-size: 14px; } }
+
+/* Portada según Figma (HOME, 1920 × 907): fondo degradé lila, título de ~110 px, bajada con barra azul y foto grande abajo a la derecha */
+.portada-fondo { background: linear-gradient(180deg, #fbfaff 0%, #f1edfd 50%, #ddd5f6 100%); }
+.portada-linea { font-size: 2.6rem; }
+.portada-pildora { border-radius: 16px; padding: 6px 16px; font-size: 2.1rem; }
+.portada-bajada { position: relative; max-width: 611px; margin-top: 20px; padding-left: 20px; font-size: 16px; line-height: 1.35; }
+.portada-bajada::before { content: ''; position: absolute; left: 0; top: 2px; bottom: 2px; width: 6px; border-radius: 6px; background: var(--color-azul); }
+.accesos-portada { margin-top: 24px; }
+@media (min-width: 640px) {
+  .portada-linea { font-size: 4.5rem; }
+  .portada-pildora { padding: 8px 20px; font-size: 3.75rem; }
+  .portada-bajada { margin-top: 28px; font-size: 18px; }
+  .accesos-portada { margin-top: 32px; }
+}
+@media (min-width: 1024px) {
+  .portada-linea { font-size: clamp(4.5rem, 5.73vw, 110px); }
+  .portada-pildora { border-radius: clamp(16px, 1.15vw, 22px); padding: clamp(8px, 0.8vw, 15px) clamp(20px, 3.4vw, 65px); font-size: clamp(3.75rem, 4.27vw, 82px); }
+  .portada-bajada { margin-top: clamp(28px, 4.2vw, 80px); padding-left: clamp(20px, 1.35vw, 26px); font-size: clamp(18px, 1.05vw, 20px); }
+  .portada-bajada::before { width: clamp(6px, 0.45vw, 9px); }
+  .accesos-portada { margin-top: clamp(32px, 4.9vw, 95px); }
+  /* La foto es más grande que su columna y entra por detrás del texto, pegada al borde inferior */
+  .portada-texto { position: relative; z-index: 3; }
+  .portada-foto { width: min(calc(min(730px, 80svh) * 1200 / 977), calc(100% + 10vw)); max-width: none; justify-self: end; }
+}
 
 /* Portada a lo ancho: mismos márgenes que la cabecera (logo a la izquierda, Explorar a la derecha) */
 .portada-contenedor { padding-inline: 20px; }

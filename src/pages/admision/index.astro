@@ -1,7 +1,6 @@
 ---
 // Admisión: pasos para ingresar, requisitos y fechas de inscripción (tabla convocatorias_admision en Supabase).
 import Base from '../../layouts/Base.astro';
-import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
 import { CONVOCATORIAS, PASOS_ADMISION, RUTAS_CONTENIDO, TIPOS_CONVOCATORIA, fechaLarga } from '../../data/contenido';
 import { INSTITUCIONES, RUTA_INSTITUCIONES, rutaInstitucion } from '../../data/catalogo';
 
@@ -10,12 +9,26 @@ const vigentes = CONVOCATORIAS.filter((c) => (c.hasta ?? c.desde) >= hoy).sort((
 const institucion = (slug: string) => INSTITUCIONES.find((i) => i.slug === slug);
 ---
 <Base titulo="Admisión: fechas de inscripción y requisitos de ingreso" activa="admision" descripcion="Informate sobre las fechas de inscripción, los requisitos de admisión y los pasos para comenzar tus estudios superiores en Paraguay.">
-  <PortadaSeccion
-    etiqueta="Admisión"
-    titulo="¿Querés empezar una carrera? Conocé cómo ingresar."
-    bajada="Informate sobre las fechas de inscripción, los requisitos de admisión y los pasos que debés seguir para comenzar tus estudios superiores."
-    boton={{ texto: 'Consultar admisiones', href: '#requisitos' }}
-  />
+  <!-- Portada: banner del kit (Piezas). El texto del banner va también como título real para buscadores y lectores de pantalla. -->
+  <section class="portada-banner">
+    <h1 class="sr-only">Admisión: ¿Querés empezar una carrera? Conocé cómo ingresar</h1>
+    <img
+      src="/marca/admision-portada-1920.webp"
+      srcset="/marca/admision-portada-960.webp 960w, /marca/admision-portada-1920.webp 1920w, /marca/admision-portada-3840.webp 3840w"
+      sizes="100vw"
+      width="3840" height="1224"
+      fetchpriority="high" decoding="async"
+      alt="¿Querés empezar una carrera? Conocé cómo ingresar. Informate sobre las fechas de inscripción, los requisitos de admisión para comenzar tus estudios superiores."
+      class="block h-auto w-full"
+    />
+  </section>
+
+  <nav aria-label="En esta página" class="mx-auto max-w-5xl px-5 pt-14">
+    <ul class="grid gap-1 font-inter text-2xl font-bold leading-tight text-black sm:text-[34px] sm:leading-[41px]">
+      <li><a href="#fechas" class="hover:text-rojo-accesible">Fechas de inscripción</a></li>
+      <li><a href="#requisitos" class="hover:text-rojo-accesible">Requisitos de ingreso</a></li>
+    </ul>
+  </nav>
 
   <section id="requisitos" class="mx-auto max-w-5xl scroll-mt-32 px-5 pt-16">
     <h2 class="font-display text-3xl font-black uppercase italic tracking-tight text-tinta sm:text-4xl">Requisitos de <span class="text-rojo">ingreso</span></h2>

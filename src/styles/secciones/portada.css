@@ -33,6 +33,17 @@
 .boton-portada.principal:hover { background: var(--color-marino); color: #fff; }
 @media (min-width: 640px) { .boton-portada { padding: 14px 20px; font-size: 14px; } }
 
+/* Portada a lo ancho: mismos márgenes que la cabecera (logo a la izquierda, Explorar a la derecha) */
+.portada-contenedor { padding-inline: 20px; }
+@media (min-width: 1024px) {
+  .portada-contenedor {
+    padding-inline: clamp(20px, 10.26vw, 197px) clamp(20px, 5.6vw, 107px);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+/* La columna de texto mide su ancho: si entran las 4 tarjetas (848 px), van en una fila como en el diseño */
+.portada-texto { container-type: inline-size; }
+
 /* Accesos rápidos de la portada (Figma «botón»): 4 tarjetas de 200×84, separadas 16 px */
 .accesos-portada { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 848px; }
 .acceso-portada {
@@ -45,11 +56,12 @@
 .acceso-portada span { max-width: 124px; }
 .acceso-portada:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 76, 198, 0.25); color: var(--color-azul); }
 @media (min-width: 640px) {
-  /* 2 × 2 dentro de la columna de la portada (la fila de 4 = 848 px no entra al lado de la foto) */
+  /* 2 × 2 cuando la columna es angosta; en pantallas anchas, fila de 4 (ver @container abajo) */
   .accesos-portada { display: flex; flex-wrap: wrap; gap: 16px; max-width: 416px; }
   .acceso-portada { width: 200px; height: 84px; min-height: 0; padding: 0; font-size: 16px; line-height: 24px; }
   .acceso-portada img { width: 45px; height: 45px; }
 }
+@container (min-width: 848px) { .accesos-portada { max-width: 848px; } }
 
 /* Búsqueda rápida bajo la portada */
 .busqueda-inicio {

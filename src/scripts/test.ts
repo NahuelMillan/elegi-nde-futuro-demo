@@ -2,6 +2,7 @@
 // Las carreras salen de Supabase (rpc recomendar_carreras) y el resultado se guarda en resultados_test.
 import { CONTEXTO, DIMENSIONES, FRASES_ANALISIS, ICONOS, PREGUNTAS, type Letra } from '../data/test';
 import { SUPABASE_CLAVE_PUBLICA, SUPABASE_URL } from '../data/supabase';
+import { registrarEnPlanilla } from './planilla';
 import { conTildes } from '../data/textos';
 import { habilitacionDe } from '../data/acreditacion';
 
@@ -64,6 +65,7 @@ async function rpc<T>(funcion: string, cuerpo: unknown): Promise<T> {
 }
 
 async function guardarResultado(fila: Record<string, unknown>): Promise<void> {
+  registrarEnPlanilla('resultados_test', fila);   // copia a Google Sheets, en segundo plano
   await fetch(`${SUPABASE_URL}/rest/v1/resultados_test`, {
     method: 'POST',
     headers: { apikey: SUPABASE_CLAVE_PUBLICA, Authorization: `Bearer ${SUPABASE_CLAVE_PUBLICA}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },

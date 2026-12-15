@@ -33,6 +33,24 @@
 .boton-portada.principal:hover { background: var(--color-marino); color: #fff; }
 @media (min-width: 640px) { .boton-portada { padding: 14px 20px; font-size: 14px; } }
 
+/* Accesos rápidos de la portada (Figma «botón»): 4 tarjetas de 200×84, separadas 16 px */
+.accesos-portada { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 848px; }
+.acceso-portada {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 8px 12px;
+  border-radius: 12px; background: #fff; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 20px; color: #3a4964;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.acceso-portada img { width: 36px; height: 36px; flex-shrink: 0; }
+.acceso-portada span { max-width: 124px; }
+.acceso-portada:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 76, 198, 0.25); color: var(--color-azul); }
+@media (min-width: 640px) {
+  /* 2 × 2 dentro de la columna de la portada (la fila de 4 = 848 px no entra al lado de la foto) */
+  .accesos-portada { display: flex; flex-wrap: wrap; gap: 16px; max-width: 416px; }
+  .acceso-portada { width: 200px; height: 84px; min-height: 0; padding: 0; font-size: 16px; line-height: 24px; }
+  .acceso-portada img { width: 45px; height: 45px; }
+}
+
 /* Búsqueda rápida bajo la portada */
 .busqueda-inicio {
   display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 22px; background: #fff;

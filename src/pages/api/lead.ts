@@ -1,0 +1,128 @@
+// Recibe un lead de la página (solicitud, test o contacto).
+// Si el .env tiene N8N_LEADS_URL y N8N_LEADS_TOKEN, lo reenvía al webhook de n8n (que lo guarda en la planilla).
+// Si no, lo escribe directo en Google Sheets con la cuenta de servicio (GOOGLE_SA_*).
+// Corre en el servidor (no se genera estática): en localhost con `npm run dev` y en Vercel como función.
+import type { APIRoute } from 'astro';
+import { agregarFila, type FilaPlanilla } from '../../lib/planilla';
+import { enviarAN8n, n8nConfigurado } from '../../lib/n8n';
+
+/** Clave de origen que entiende el nodo «Normalizar Lead» de n8n. */
+const ORIGEN_N8N = {
+  solicitudes_informacion: 'solicitud_institucion',
+  resultados_test: 'test_vocacional',
+  mensajes_contacto: 'contacto_web',
+} as const;
+
+export const prerender = false;
+
+const TABLAS = ['solicitudes_informacion', 'mensajes_contacto', 'resultados_test'] as const;
+type Tabla = (typeof TABLAS)[number];
+
+const ORIGENES: Record<Tabla, string> = {
+  solicitudes_informacion: 'Pidió información a una universidad o instituto',
+  resultados_test: 'Test vocacional',
+  mensajes_contacto: 'Formulario de contacto',
+};
+
+const RIASEC: Record<string, string> = {
+  R: 'Realista', I: 'Investigativo', A: 'Artístico', S: 'Social', E: 'Emprendedor', C: 'Convencional',
+};
+
+/** Texto limpio y con largo máximo; cualquier otro tipo queda vacío. */
+const texto = (v: unknown, max = 500): string =>
+  typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max)
+  : typeof v === 'number' ? String(v) : '';
+
+const respuesta = (status: number, mensaje: string) =>
+  new Response(JSON.stringify({ ok: status === 200, mensaje }), {
+    status, headers: { 'Content-Type': 'application/json' },
+  });
+
+/** "Investigativo + Social (IS)" a partir de los puntajes del test. */
+function perfilDe(perfil: unknown): string {
+  if (!perfil || typeof perfil !== 'object') return '';
+  const top = Object.entries(perfil as Record<string, number>)
+    .filter(([l, n]) => RIASEC[l] && Number(n) > 0)
+    .sort((a, b) => Number(b[1]) - Number(a[1]) || a[0].localeCompare(b[0]))
+    .slice(0, 2)
+    .map(([l]) => l);
+  return top.length ? `${top.map((l) => RIASEC[l]).join(' + ')} (${top.join('')})` : '';
+}
+
+const fechaParaguay = () =>
+  new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Asuncion', dateStyle: 'short', timeStyle: 'short' })
+    .format(new Date());
+
+export const POST: APIRoute = async ({ request }) => {
+  let cuerpo: { tabla?: string; fila?: Record<string, unknown>; extra?: Record<string, unknown> };
+  try {
+    cuerpo = await request.json();
+  } catch {
+    return respuesta(400, 'JSON inválido');
+  }
+
+  const tabla = cuerpo.tabla as Tabla;
+  if (!TABLAS.includes(tabla)) return respuesta(400, 'Formulario no reconocido');
+  const f = cuerpo.fila ?? {};
+  const extra = cuerpo.extra ?? {};
+
+  const email = texto(f.email, 200).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respuesta(400, 'Correo inválido');
+
+  const fila: FilaPlanilla = {
+    fecha: fechaParaguay(),
+    origen: ORIGENES[tabla],
+    nombre: texto(f.nombre, 120),
+    email,
+    telefono: texto(f.telefono, 30),
+    url_origen: /^https?:\/\//.test(texto(extra.url, 300)) ? texto(extra.url, 300) : '',
+    id_evento: crypto.randomUUID(),
+  };
+
+  if (tabla === 'solicitudes_informacion') {
+    const mensaje = typeof f.mensaje === 'string' ? f.mensaje : '';
+    fila.carrera = texto(extra.carrera, 200) || texto(mensaje.match(/^Carrera: (.+)$/m)?.[1], 200);
+    fila.mensaje = texto(mensaje.replace(/^Carrera: .*\n?/, ''), 800);
+    fila.institucion = texto(extra.institucion, 200);
+    fila.tema_consulta = texto(f.situacion, 100);
+  } else if (tabla === 'mensajes_contacto') {
+    fila.mensaje = texto(f.mensaje, 2000);
+    fila.tema_consulta = texto(f.tipo, 100);
+    fila.institucion = texto(f.organizacion, 200);
+  } else {
+    fila.nombre = texto(`${texto(f.nombre, 80)} ${texto(f.apellido, 80)}`, 160);
+    fila.perfil_riasec = perfilDe(f.perfil);
+    const recomendadas = Array.isArray(f.recomendadas) ? (f.recomendadas as Record<string, unknown>[]) : [];
+    fila.carreras_interes = texto(recomendadas.map((r) => texto(r.carrera, 120)).filter(Boolean).join(', '), 800);
+    fila.carrera = texto(recomendadas[0]?.carrera, 200);
+    fila.institucion = texto(recomendadas[0]?.institucion, 200);
+  }
+
+  try {
+    if (n8nConfigurado()) {
+      await enviarAN8n({
+        idEvento: fila.id_evento ?? '',
+        origen: ORIGEN_N8N[tabla],
+        fecha: new Date().toISOString(),
+        nombre: fila.nombre ?? '',
+        email: fila.email ?? '',
+        telefono: fila.telefono ?? '',
+        mensaje: fila.mensaje ?? '',
+        temaConsulta: fila.tema_consulta ?? '',
+        perfilRiasec: fila.perfil_riasec ?? '',
+        carrerasInteres: fila.carreras_interes ?? '',
+        carrera: fila.carrera ?? '',
+        institucion: fila.institucion ?? '',
+        urlOrigen: fila.url_origen ?? '',
+      });
+    } else {
+      await agregarFila(fila);
+    }
+    return respuesta(200, 'Registrado');
+  } catch (error) {
+    console.error('[api/lead]', error);
+    // En localhost (npm run dev) se muestra el motivo exacto; en producción, solo un mensaje genérico.
+    const detalle = import.meta.env.DEV && error instanceof Error ? ` · ${error.message}` : '';
+    return respuesta(502, `No se pudo guardar en la planilla${detalle}`);
+  }
+};

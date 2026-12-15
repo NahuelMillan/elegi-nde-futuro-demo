@@ -1,6 +1,8 @@
-// Envía los formularios a Supabase (tablas solicitudes_informacion y mensajes_contacto).
+// Envía los formularios a Supabase (tablas solicitudes_informacion y mensajes_contacto)
+// y una copia a Google Sheets a través de /api/lead/ (ver src/pages/api/lead.ts).
 // La conexión está en src/data/supabase.ts. La clave pública solo puede ENVIAR filas, no leerlas.
 import { SUPABASE_CLAVE_PUBLICA as CLAVE_ANON, SUPABASE_URL as URL_SUPABASE } from '../data/supabase';
+import { registrarEnPlanilla } from './planilla';
 
 type Fila = Record<string, string | number | boolean | null>;
 
@@ -26,6 +28,16 @@ async function enviar(tabla: string, fila: Fila): Promise<'enviado' | 'demo'> {
   });
   if (!respuesta.ok) throw new Error(await respuesta.text());
   return 'enviado';
+}
+
+/** Datos legibles para la planilla que no van a Supabase: nombre de la institución y carrera escrita. */
+function extrasDe(formulario: HTMLFormElement): Record<string, string> {
+  const extras: Record<string, string> = {};
+  const institucion = formulario.querySelector<HTMLSelectElement>('[data-institucion]');
+  if (institucion?.value) extras.institucion = institucion.selectedOptions[0]?.text.trim() ?? '';
+  const carrera = formulario.querySelector<HTMLInputElement>('[name="carrera"]')?.value.trim();
+  if (carrera) extras.carrera = carrera;
+  return extras;
 }
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -111,6 +123,7 @@ export function iniciarFormulario(formulario: HTMLFormElement, preparar?: (fila:
       let fila = filaDe(formulario);
       if (preparar) fila = preparar(fila, formulario);
       const resultado = await enviar(formulario.dataset.tabla!, fila);
+      registrarEnPlanilla(formulario.dataset.tabla!, fila, extrasDe(formulario));
       if (resultado === 'demo') mostrar('Demo: el formulario está completo, pero todavía no está conectado a la base de datos, así que no se envió.', 'demo');
       else { mostrar(formulario.dataset.gracias ?? '¡Listo! Recibimos tu mensaje.', 'ok'); formulario.reset(); }
     } catch {

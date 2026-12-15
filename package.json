@@ -17,6 +17,7 @@
     "logos": "node etl/logos/descargar_logos.mjs"
   },
   "dependencies": {
+    "@astrojs/vercel": "^8.0.0",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/montserrat": "^5.1.0",
     "@fontsource/poppins": "^5.1.0",

@@ -15,11 +15,12 @@ import { BOTONES_PORTADA, rutaIcono } from '../../data/inicio';
         Descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay que se adapten a lo que buscás.
       </p>
       <p class="mt-4 max-w-md pl-5 text-sm font-semibold text-gris sm:text-base">Toda la información que necesitás para empezar a construir tu futuro académico, en un solo lugar.</p>
-      <nav aria-label="Accesos rápidos" class="mt-5 flex max-w-2xl flex-wrap gap-2 sm:mt-8 sm:gap-3">
+      <!-- Accesos rápidos según Figma: tarjetas blancas de 200×84 con ícono de 45 px y texto Poppins 700 16 px -->
+      <nav aria-label="Accesos rápidos" class="accesos-portada mt-6 sm:mt-8">
         {BOTONES_PORTADA.map((boton) => (
-          <a href={boton.enlace} class:list={['boton-portada', boton.principal && 'principal']}>
-            <img src={rutaIcono(boton.icono)} alt="" width="20" height="20" class="h-5 w-auto" />
-            {boton.etiqueta}
+          <a href={boton.enlace} class="acceso-portada">
+            <img src={rutaIcono(boton.icono)} alt="" width="45" height="45" />
+            <span>{boton.etiqueta}</span>
           </a>
         ))}
       </nav>

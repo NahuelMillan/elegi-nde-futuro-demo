@@ -1,5 +1,5 @@
 // Contenido de la página de inicio. Separado del marcado para editar textos sin tocar componentes.
-import { RUTAS, type Estado } from './carreras';
+import { RUTAS } from './carreras';
 import { RUTA_INSTITUCIONES } from './catalogo';
 import { RUTAS_CONTENIDO } from './contenido';
 
@@ -10,14 +10,14 @@ export interface BotonPortada {
   etiqueta: string;
   enlace: string;
   icono: string;
-  principal?: boolean;
 }
 
 /** Botones bajo el título de la portada (documento «Elige tu futuro», sección 1). */
 export const BOTONES_PORTADA: BotonPortada[] = [
-  { etiqueta: 'Descubrir mi vocación', enlace: RUTAS.test, icono: 'test-home', principal: true },
-  { etiqueta: 'Explorar carreras', enlace: RUTAS.buscador, icono: 'carreras-home' },
-  { etiqueta: 'Ver instituciones', enlace: RUTA_INSTITUCIONES, icono: 'instituciones' },
+  { etiqueta: 'Descubrir mi vocación', enlace: RUTAS.test, icono: 'portada-test' },
+  { etiqueta: 'Explorar carreras', enlace: RUTAS.buscador, icono: 'portada-carreras' },
+  { etiqueta: 'Arancel y becas', enlace: RUTAS_CONTENIDO.becas, icono: 'portada-becas' },
+  { etiqueta: 'Ver instituciones', enlace: RUTA_INSTITUCIONES, icono: 'portada-instituciones' },
 ];
 
 export interface Herramienta {
@@ -54,8 +54,3 @@ export const PREGUNTAS_FRECUENTES: PreguntaFrecuente[] = [
   { pregunta: '¿La plataforma tiene costo?', respuesta: 'No. Es gratis para el estudiante. Las instituciones pueden pagar por visibilidad, pero eso no cambia el test ni el semáforo.' },
 ];
 
-/** Orden en que se explican los estados del semáforo. */
-export const ORDEN_SEMAFORO: Estado[] = ['verde', 'amarillo', 'naranja', 'gris'];
-
-/** Estados que se pueden destacar en la portada (RN-04: solo verde o amarillo). */
-export const ESTADOS_DESTACABLES: Estado[] = ['verde', 'amarillo'];

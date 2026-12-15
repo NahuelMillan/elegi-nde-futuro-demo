@@ -20,7 +20,7 @@ export const organizacionYSitio = (sitio: URL): Nodo[] => [
     '@type': 'Organization',
     '@id': idOrganizacion(sitio),
     name: NOMBRE_SITIO,
-    alternateName: ['Elegí tu futuro Paraguay', 'Elegí Nde Futuro', 'EligeTuFuturo Paraguay'],
+    alternateName: ['Elige tu futuro Paraguay', 'EligeTuFuturo Paraguay', 'Elegí tu futuro Paraguay', 'Elegí Nde Futuro'],
     url: url('/', sitio),
     logo: url(LOGO, sitio),
     image: url(IMAGEN, sitio),

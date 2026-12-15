@@ -40,7 +40,7 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
     <meta property="og:image" content={new URL('/marca/og-imagen.jpg', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Elegí tu futuro Paraguay: dos estudiantes con libros" />
+    <meta property="og:image:alt" content="Elige tu futuro Paraguay: dos estudiantes con libros" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <slot name="head" />
@@ -50,7 +50,7 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
     <p class="bg-rojo-accesible px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-widest text-white">Demo · carreras e instituciones del registro oficial de Paraguay</p>
     <header class="cabecera-fija sticky top-0 z-50 bg-fondo-claro/95 backdrop-blur" data-cabecera>
       <div class="cabecera mx-auto flex max-w-[1920px] items-center justify-between gap-6">
-        <a href={RUTAS.inicio} aria-label="Elegí tu futuro Paraguay, inicio"><Logo clase="cabecera-logo w-auto" /></a>
+        <a href={RUTAS.inicio} aria-label="Elige tu futuro Paraguay, inicio"><Logo clase="cabecera-logo w-auto" /></a>
         <nav class="hidden items-center lg:flex" aria-label="Principal">
           {MENU.map((grupo) => (
             <div class="menu-grupo group relative">

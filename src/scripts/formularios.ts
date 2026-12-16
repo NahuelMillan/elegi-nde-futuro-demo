@@ -19,8 +19,8 @@ function filaDe(formulario: HTMLFormElement): Fila {
   return fila;
 }
 
-async function enviar(tabla: string, fila: Fila): Promise<'enviado' | 'demo'> {
-  if (!URL_SUPABASE || !CLAVE_ANON) return 'demo';
+async function enviar(tabla: string, fila: Fila): Promise<'enviado' | 'sin-conexion'> {
+  if (!URL_SUPABASE || !CLAVE_ANON) return 'sin-conexion';
   const respuesta = await fetch(`${URL_SUPABASE}/rest/v1/${tabla}`, {
     method: 'POST',
     headers: { apikey: CLAVE_ANON, Authorization: `Bearer ${CLAVE_ANON}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
@@ -93,10 +93,10 @@ function validar(formulario: HTMLFormElement): Control | null {
 export function iniciarFormulario(formulario: HTMLFormElement, preparar?: (fila: Fila, formulario: HTMLFormElement) => Fila): void {
   const estado = formulario.querySelector<HTMLElement>('[data-estado]')!;
   const boton = formulario.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const mostrar = (texto: string, tipo: 'ok' | 'error' | 'demo') => {
+  const mostrar = (texto: string, tipo: 'ok' | 'error') => {
     estado.hidden = false;
     estado.textContent = texto;
-    estado.className = tipo === 'error' ? 'aviso !bg-red-50 !text-red-800 !outline-red-200' : tipo === 'demo' ? 'aviso' : 'aviso !bg-emerald-50 !text-emerald-800 !outline-emerald-200';
+    estado.className = tipo === 'error' ? 'aviso !bg-red-50 !text-red-800 !outline-red-200' : 'aviso !bg-emerald-50 !text-emerald-800 !outline-emerald-200';
   };
 
   // Un campo con error se corrige en vivo: el mensaje desaparece apenas el dato es válido.
@@ -124,7 +124,7 @@ export function iniciarFormulario(formulario: HTMLFormElement, preparar?: (fila:
       if (preparar) fila = preparar(fila, formulario);
       const resultado = await enviar(formulario.dataset.tabla!, fila);
       registrarEnPlanilla(formulario.dataset.tabla!, fila, extrasDe(formulario));
-      if (resultado === 'demo') mostrar('Demo: el formulario está completo, pero todavía no está conectado a la base de datos, así que no se envió.', 'demo');
+      if (resultado === 'sin-conexion') mostrar('No pudimos enviar tu mensaje en este momento. Probá de nuevo en unos minutos.', 'error');
       else { mostrar(formulario.dataset.gracias ?? '¡Listo! Recibimos tu mensaje.', 'ok'); formulario.reset(); }
     } catch {
       mostrar('No pudimos enviarlo. Revisá los datos y probá de nuevo en unos minutos.', 'error');

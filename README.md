@@ -1,6 +1,6 @@
-# Elige Tu Futuro Paraguay · demo
+# Elige Tu Futuro Paraguay · v1.0
 
-Demo de Elige Tu Futuro Paraguay, la versión paraguaya de EligeTuFuturo.cl, hecha con **Astro** y **TailwindCSS v4**.
+Elige Tu Futuro Paraguay, la versión paraguaya de EligeTuFuturo.cl, hecha con **Astro**, **TailwindCSS v4** y **Supabase**.
 
 ## Marca
 
@@ -9,7 +9,7 @@ Usa el kit de marca ETF_PY (carpeta `public/marca/`): logo a color y en blanco, 
 - Paleta: fondos `#EDEDFF`, principal `#FF1935` y `#004CC6`, secundario `#161766`, textos `#2A0056`.
 - Tipografías: Poppins Black Italic (títulos), Poppins Bold (subtítulos) y Montserrat (desarrollo), servidas con `@fontsource`.
 
-> Los datos son ficticios: las instituciones y los estados regulatorios son de ejemplo.
+> Carreras e instituciones: registro de ofertas de educación superior de Paraguay (MEC / CONES), cargado con el ETL de `etl/` y respaldado en Supabase (ver `etl/supabase/LEEME.md`).
 
 ## Cómo correrla
 
@@ -46,21 +46,20 @@ Las rutas y la estructura siguen a EligeTuFuturo.cl.
 
 ```
 src/
-  data/carreras.ts        Datos de ejemplo, estados del semáforo y helpers
-  layouts/Base.astro      Cabecera, aviso de demo y pie con el logo de IPG
-  components/             Logo, Semaforo y CarreraCard
-  pages/                  index, herramientas/test-vocacional, herramientas/buscador y carrera/[slug]
-  scripts/                Lógica del navegador: test, buscador y tarjeta compartida
-  styles/global.css       Tailwind v4 con la paleta en @theme
-public/ipg.png            Logo de IPG
+  data/                   Catálogo oficial (catalogo.ts + catalogo/*.json), contenidos, test, SEO y textos
+  layouts/Base.astro      Cabecera, menú, pie y datos para buscadores
+  components/             Inicio, contenido, logos y datos estructurados
+  pages/                  Inicio, herramientas (test y buscador), instituciones, admisión, becas,
+                          mercado laboral, eventos, noticias, contacto, formularios y legales
+  scripts/                Lógica del navegador: test, buscador, formularios, navegación y carrusel
+  styles/                 Tailwind v4 con la paleta de marca y estilos por sección
+etl/                      Carga del catálogo y scripts SQL de Supabase
 ```
 
-## Próximos pasos para pasar de demo a producto
+## Publicar
 
-1. Reemplazar `src/data/carreras.ts` por la carga (ETL) desde el Registro Nacional de Carreras del MEC, el CONES y la ANEAES.
-2. Conectar el formulario a la base propia y al CRM (n8n), con el consentimiento versionado.
-3. Recalibrar el test con el catálogo paraguayo y validar las preguntas.
-4. Validar los textos en jopará con un hablante nativo (RN-08).
+En VS Code, panel **NPM Scripts** → **todo-a-produccion**: sube a `pre-prod`, pasa a `main` y publica en Vercel.
+Si cambia el dominio, se cambia solo `site` en `astro.config.mjs` (el mapa del sitio, `robots.txt` y `llms.txt` se generan con él).
 
 ## Abrir y correr en VS Code (Windows)
 

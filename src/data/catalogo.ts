@@ -1,5 +1,5 @@
 // Catálogo real de instituciones y carreras de Paraguay, generado por etl/catalogo_a_json.py a partir de
-// etl/catalogo_paraguay.xlsx. Es independiente de las fichas de demostración de data/carreras.ts.
+// etl/catalogo_paraguay.xlsx.
 import listaInstituciones from './catalogo/instituciones.json';
 import ofertasPorInstitucion from './catalogo/ofertas.json';
 import logosPorInstitucion from './catalogo/logos.json';

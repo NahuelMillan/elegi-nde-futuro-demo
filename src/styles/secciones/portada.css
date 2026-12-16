@@ -1,6 +1,6 @@
 /* Portada y fotos recortadas (portada y promo) */
 @layer components {
-  /* Portada: ocupa el alto de la pantalla menos la cabecera fija y el aviso de demo */
+  /* Portada: ocupa el alto de la pantalla menos la cabecera fija */
   .portada-alto { min-height: calc(100svh - var(--cabecera, 100px)); }
   /* Fotos recortadas: la imagen va en absolute, adelante (z-index), dentro de un contenedor del mismo color del fondo; se ve completa */
   .portada-foto, .promo-foto { position: relative; isolation: isolate; align-self: end; justify-self: center; max-width: 100%; }

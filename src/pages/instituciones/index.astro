@@ -5,7 +5,7 @@ import PortadaPagina from '../../components/PortadaPagina.astro';
 import LogoInstitucion from '../../components/LogoInstitucion.astro';
 import {
   DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, INSTITUCIONES, RESUMEN_CATALOGO, TIPOS_INSTITUCION,
-  nombreDepartamento, normalizar, rutaInstitucion,
+  cifrasDe, nombreDepartamento, normalizar, rutaInstitucion,
 } from '../../data/catalogo';
 
 const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
@@ -47,7 +47,7 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
       <div>
         <p data-contador class="text-xs font-extrabold uppercase tracking-widest text-gris"></p>
         <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          {INSTITUCIONES.map((i) => (
+          {INSTITUCIONES.map((i) => ({ i, c: cifrasDe(i) })).map(({ i, c }) => (
             <a
               href={rutaInstitucion(i.slug)}
               class="tarjeta-institucion"
@@ -56,7 +56,7 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
               data-tipo={i.tipo}
               data-gestion={i.gestion}
               data-departamentos={i.departamentos.map(nombreDepartamento).join('|')}
-              data-acreditadas={i.acreditadas > 0 ? 'si' : 'no'}
+              data-acreditadas={c.acreditadas > 0 ? 'si' : 'no'}
             >
               <div class="flex items-start justify-between gap-3">
                 <p class="pt-1 text-[11px] font-extrabold uppercase tracking-widest text-azul">{i.tipo}{i.gestion && ` · ${i.gestion}`}</p>
@@ -66,9 +66,9 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
               <p class="mt-1 text-sm text-gris">{i.departamentos.map(nombreDepartamento).join(', ')} · {i.sedes} {i.sedes === 1 ? 'sede' : 'sedes'}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {niveles(i).map(([nombre, n]) => <span class="etiqueta-nivel">{nombre} <b>{n}</b></span>)}
-                {i.acreditadas > 0 && <span class="etiqueta-acreditada">{i.acreditadas} acreditada{i.acreditadas > 1 && 's'}</span>}
+                {c.acreditadas > 0 && <span class="etiqueta-acreditada">{c.acreditadas} acreditada{c.acreditadas > 1 && 's'}</span>}
               </div>
-              <p class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo-accesible">{i.activas > 0 ? `Ver ${i.activas} carreras activas →` : 'Sin carreras activas'}</p>
+              <p class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo-accesible">{c.carreras > 0 ? `Ver ${c.carreras.toLocaleString('es-PY')} ${c.carreras === 1 ? 'carrera activa' : 'carreras activas'} →` : 'Sin carreras activas'}</p>
             </a>
           ))}
         </div>

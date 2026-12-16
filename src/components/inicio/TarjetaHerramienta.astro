@@ -8,10 +8,10 @@ interface Props {
 }
 const { herramienta, orden } = Astro.props;
 ---
-<div class="herr aparece relative flex flex-col rounded-[28px] bg-white p-6 text-left shadow-[0_20px_50px_rgba(42,0,86,0.08)] ring-1 ring-black/5" style={`--i:${orden}`}>
-  <img src={rutaIcono(herramienta.icono)} alt="" width="56" height="56" loading="lazy" class="herr-ic size-14 rounded-2xl" />
-  <p class="mt-5 text-[11px] font-extrabold uppercase tracking-widest text-azul">{herramienta.titulo}</p>
-  <h3 class="mt-1 text-lg font-extrabold leading-tight">{herramienta.gancho}</h3>
-  <p class="mt-2 flex-1 text-sm text-gris">{herramienta.descripcion}</p>
-  <a href={herramienta.enlace} class="mt-5 text-xs font-extrabold uppercase tracking-widest text-rojo-accesible after:absolute after:inset-0">{herramienta.boton} ↗</a>
+<div class="herr aparece relative flex flex-col rounded-[22px] bg-white p-4 text-left sm:rounded-[28px] sm:p-6 shadow-[0_20px_50px_rgba(42,0,86,0.08)] ring-1 ring-black/5" style={`--i:${orden}`}>
+  <img src={rutaIcono(herramienta.icono)} alt="" width="56" height="56" loading="lazy" class="herr-ic size-11 rounded-2xl sm:size-14" />
+  <p class="mt-3 text-[11px] font-extrabold sm:mt-5 uppercase tracking-widest text-azul">{herramienta.titulo}</p>
+  <h3 class="mt-1 text-base font-extrabold leading-tight sm:text-lg">{herramienta.gancho}</h3>
+  <p class="mt-2 hidden flex-1 text-sm text-gris sm:block">{herramienta.descripcion}</p>
+  <a href={herramienta.enlace} class="mt-auto pt-4 text-xs sm:pt-5 font-extrabold uppercase tracking-widest text-rojo-accesible after:absolute after:inset-0">{herramienta.boton} ↗</a>
 </div>

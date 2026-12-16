@@ -42,6 +42,16 @@ export const INSTITUCIONES = listaInstituciones as Institucion[];
 export const ofertasDe = (institucion: Institucion): Oferta[] =>
   (ofertasPorInstitucion as Record<string, Oferta[]>)[String(institucion.id)] ?? [];
 
+/**
+ * Cifras que se muestran de una institución. Salen de las ofertas sin duplicados (ofertas.json), no de los
+ * totales crudos del registro (`activas`, `acreditadas`), que cuentan dos veces la misma carrera cuando el
+ * registro la repite. Así el inicio, el listado y la ficha muestran siempre el mismo número.
+ */
+export const cifrasDe = (institucion: Institucion) => {
+  const ofertas = ofertasDe(institucion);
+  return { carreras: ofertas.length, acreditadas: ofertas.filter((o) => o.semaforo === 'verde').length };
+};
+
 /** Logo de la institución (public/marca/logos). `oscuro`: el logo es blanco y va sobre fondo marino. */
 export interface Logo { src: string; oscuro?: boolean }
 export const logoDe = (slug: string): Logo | null => (logosPorInstitucion as Record<string, Logo>)[slug] ?? null;

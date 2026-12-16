@@ -23,8 +23,8 @@ import { BECAS, RUTAS_CONTENIDO, fechaLarga } from '../../data/contenido';
       {BECAS.map((b) => (
         <article class="tarjeta">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="rounded-full bg-violeta-claro px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-azul">{b.tipo}</span>
-            {b.niveles.map((n) => <span class="rounded-full bg-fondo px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-gris">{n}</span>)}
+            <span class="rounded-full bg-violeta-claro px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-azul">{b.tipo}</span>
+            {b.niveles.map((n) => <span class="rounded-full bg-fondo px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-gris">{n}</span>)}
           </div>
           <h2 class="mt-4 font-display text-3xl font-black uppercase italic tracking-tight text-tinta">{b.nombre}</h2>
           <p class="mt-1 text-sm font-bold text-gris">{b.organismo}</p>

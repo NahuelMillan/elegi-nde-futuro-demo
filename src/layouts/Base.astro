@@ -13,6 +13,8 @@ import Logo from '../components/Logo.astro';
 import { RUTAS } from '../data/carreras';
 import { COLUMNAS_PIE, CONTACTO, LEMA_PIE, MENU, NOMBRE_PIE, type PaginaActiva } from '../data/sitio';
 import { FUENTE_CATALOGO } from '../data/catalogo';
+import DatosEstructurados from '../components/DatosEstructurados.astro';
+import { migas } from '../data/seo';
 
 const ICONOS_CONTACTO = {
   personas: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
@@ -21,6 +23,9 @@ const ICONOS_CONTACTO = {
 
 interface Props { titulo: string; descripcion?: string; activa?: PaginaActiva }
 const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay. Test vocacional, buscador y semáforo regulatorio.', activa } = Astro.props;
+// Páginas de primer nivel (/becas/, /contacto/…): migas Inicio › Página para Google. Las más profundas las arman ellas mismas.
+const segmentos = Astro.url.pathname.split('/').filter(Boolean);
+const migasAutomaticas = segmentos.length === 1 && Astro.site ? migas(Astro.site, [{ nombre: titulo.split(':')[0], ruta: Astro.url.pathname }]) : null;
 ---
 <!doctype html>
 <html lang="es-PY">
@@ -43,6 +48,7 @@ const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasi
     <meta property="og:image:alt" content="Elige tu futuro Paraguay: dos estudiantes con libros" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {migasAutomaticas && <DatosEstructurados nodos={[migasAutomaticas]} />}
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-fondo">

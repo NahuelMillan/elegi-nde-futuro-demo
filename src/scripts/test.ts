@@ -99,7 +99,7 @@ function tarjetaCarrera(r: Recomendada, perfil: Record<Letra, number>, principal
       <div class="min-w-0"><p class="text-sm font-extrabold leading-tight text-tinta">${escapar(r.institucion)}</p><p class="text-xs text-gris">${escapar(lugar)}</p></div>
     </div>
     <div class="mt-3 flex flex-wrap gap-1.5">
-      ${r.destacada ? '<span class="rounded-full bg-[#fff2c7] px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[#8a5a00]">Destacada</span>' : ''}
+      ${r.destacada ? '<span class="rounded-full bg-[#fff2c7] px-3 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#8a5a00]">Destacada</span>' : ''}
       <span class="semaforo ${color}">${textoSemaforo}</span>
       ${r.modalidad && r.modalidad !== 'Sin dato' ? `<span class="etiqueta-nivel">${escapar(r.modalidad)}</span>` : ''}
     </div>

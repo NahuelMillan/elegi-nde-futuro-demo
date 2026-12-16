@@ -9,6 +9,6 @@ import { HERRAMIENTAS } from '../../data/inicio';
   <p class="relative mx-auto mt-5 max-w-3xl text-lg text-white/70">Sabemos que elegir una carrera no siempre es fácil. Por eso, reunimos herramientas que te ayudan a descubrir tus intereses y conocer las oportunidades para seguir estudiando.</p>
 </section>
 
-<section class="relative z-10 mx-auto -mt-28 grid max-w-7xl gap-4 px-5 sm:grid-cols-2 lg:grid-cols-4">
+<section class="relative z-10 mx-auto -mt-28 grid max-w-7xl grid-cols-2 gap-3 px-5 sm:gap-4 lg:grid-cols-4">
   {HERRAMIENTAS.map((herramienta, orden) => <TarjetaHerramienta herramienta={herramienta} orden={orden} />)}
 </section>

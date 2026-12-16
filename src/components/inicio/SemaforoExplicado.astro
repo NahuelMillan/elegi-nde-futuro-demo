@@ -1,7 +1,7 @@
 ---
 // Semáforo de habilitación: Habilitada / No habilitada. Cada estado se despliega al tocarlo (scripts/inicio/acordeon.ts).
 import { RUTAS } from '../../data/carreras';
-import { URL_ANEAES, semaforoCatalogo } from '../../data/catalogo';
+import { semaforoCatalogo } from '../../data/catalogo';
 import { HABILITACION } from '../../data/acreditacion';
 
 // Cifras reales del catálogo (ETL): todas las ofertas activas están habilitadas.
@@ -34,7 +34,7 @@ const estados = [
               <div class="sem-texto px-4 pb-4 pl-14 text-sm text-gris sm:px-5 sm:pb-5 sm:pl-[4.25rem] sm:text-base">
                 <p>{estado.ayuda}</p>
                 {estado.id === 'habilitada' ? (
-                  <p class="sem-resumen">{numero(habilitadas)} carreras habilitadas en todo el país. <a href={RUTAS.buscador}>Buscalas en el buscador de carreras →</a> · Para saber si además tienen acreditación, <a href={URL_ANEAES} target="_blank" rel="noopener">consultá en la ANEAES ↗</a></p>
+                  <p class="sem-resumen">{numero(habilitadas)} carreras habilitadas en todo el país. <a href={RUTAS.buscador}>Buscalas en el buscador de carreras →</a></p>
                 ) : (
                   <p class="sem-resumen">Si no encontrás la carrera en el <a href={RUTAS.buscador}>buscador</a>, no está en el registro oficial. Desconfiá de ofertas que no puedan mostrarte su habilitación.</p>
                 )}

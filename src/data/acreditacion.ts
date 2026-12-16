@@ -20,6 +20,5 @@ export const HABILITACION = {
 /** Etiqueta del semáforo para una oferta. Las ofertas activas del catálogo están habilitadas. */
 export const habilitacionDe = (activa = true) => (activa ? HABILITACION.habilitada : HABILITACION.noHabilitada);
 
-/** Texto de ayuda: si además tiene acreditación (ANEAES / ARCU-SUR), lo suma como dato extra. */
-export const ayudaHabilitada = (acreditadaPor?: string | null): string =>
-  acreditadaPor ? `${HABILITACION.habilitada.ayuda} Además, acreditada por ${acreditadaPor}.` : HABILITACION.habilitada.ayuda;
+/** Texto de ayuda del semáforo. Solo habla de habilitación (el parámetro queda por compatibilidad y no se usa). */
+export const ayudaHabilitada = (_acreditadaPor?: string | null): string => HABILITACION.habilitada.ayuda;

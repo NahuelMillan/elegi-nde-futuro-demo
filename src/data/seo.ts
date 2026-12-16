@@ -115,7 +115,7 @@ export const articulo = (sitio: URL, ruta: string, n: Noticia): Nodo => ({
 export const catalogo = (sitio: URL, ofertasActivas: number, instituciones: number): Nodo => ({
   '@type': 'Dataset',
   name: 'Carreras de educación superior habilitadas en Paraguay',
-  description: `${ofertasActivas} carreras activas de ${instituciones} universidades e institutos de Paraguay, con nivel, modalidad, departamento, ciudad y acreditación.`,
+  description: `${ofertasActivas} carreras activas de ${instituciones} universidades e institutos de Paraguay, con nivel, modalidad, departamento y ciudad. Todas habilitadas por el CONES.`,
   url: url(RUTAS.buscador, sitio),
   inLanguage: 'es-PY',
   isBasedOn: FUENTE_OFICIAL,

@@ -14,7 +14,7 @@ const cifras = [
   { valor: RESUMEN_CATALOGO.instituciones, texto: 'Instituciones' },
   { valor: RESUMEN_CATALOGO.universidades, texto: 'Universidades' },
   { valor: RESUMEN_CATALOGO.ofertasActivas, texto: 'Carreras activas' },
-  { valor: RESUMEN_CATALOGO.conAcreditadas, texto: 'Con carreras acreditadas' },
+  { valor: RESUMEN_CATALOGO.ofertasActivas, texto: 'Carreras habilitadas' },
 ];
 const niveles = (i: (typeof INSTITUCIONES)[number]) =>
   [['Universitarias', i.grado], ['Tecnicaturas', i.tecnico], ['Profesorados', i.docente], ['Posgrados', i.posgrado]].filter(([, n]) => Number(n) > 0);
@@ -40,7 +40,6 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
         <label class="block space-y-2"><span class={etiqueta}>Tipo</span><select data-filtro="tipo" class={campo}><option value="">Todos</option>{TIPOS_INSTITUCION.map((t) => <option>{t}</option>)}</select></label>
         <label class="block space-y-2"><span class={etiqueta}>Gestión</span><select data-filtro="gestion" class={campo}><option value="">Todas</option>{GESTIONES.map((g) => <option>{g}</option>)}</select></label>
         <label class="block space-y-2"><span class={etiqueta}>Departamento</span><select data-filtro="departamento" class={campo}><option value="">Todos</option>{DEPARTAMENTOS_CATALOGO.map((d) => <option>{d}</option>)}</select></label>
-        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl bg-violeta-claro p-3 text-sm font-bold text-azul"><input data-filtro="acreditadas" type="checkbox" class="size-4 accent-azul" />Solo con carreras acreditadas</label>
         <p class="text-xs text-gris">{FUENTE_CATALOGO}</p>
       </aside>
 
@@ -66,7 +65,6 @@ const niveles = (i: (typeof INSTITUCIONES)[number]) =>
               <p class="mt-1 text-sm text-gris">{i.departamentos.map(nombreDepartamento).join(', ')} · {i.sedes} {i.sedes === 1 ? 'sede' : 'sedes'}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 {niveles(i).map(([nombre, n]) => <span class="etiqueta-nivel">{nombre} <b>{n}</b></span>)}
-                {c.acreditadas > 0 && <span class="etiqueta-acreditada">{c.acreditadas} acreditada{c.acreditadas > 1 && 's'}</span>}
               </div>
               <p class="mt-auto pt-5 text-xs font-extrabold uppercase tracking-widest text-rojo-accesible">{c.carreras > 0 ? `Ver ${c.carreras.toLocaleString('es-PY')} ${c.carreras === 1 ? 'carrera activa' : 'carreras activas'} →` : 'Sin carreras activas'}</p>
             </a>

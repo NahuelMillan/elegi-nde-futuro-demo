@@ -33,21 +33,20 @@ if (homonimas.length > 1) {
   lugar = ciudades || departamentos;
   if (mismoLugar.length > 1) lugar += ` · sede ${mismoLugar.indexOf(i) + 1}`;
 }
-// Acreditadas contadas sobre las mismas ofertas que se listan (sin duplicados del registro)
-const acreditadas = ofertas.filter((o) => o.semaforo === 'verde').length;
+const modalidades = new Set(ofertas.map((o) => o.modalidad).filter(Boolean)).size;
 const cifras = [
   { valor: ofertas.length, texto: 'Carreras activas' },
   { valor: i.sedes, texto: i.sedes === 1 ? 'Sede' : 'Sedes' },
   { valor: i.departamentos.length, texto: i.departamentos.length === 1 ? 'Departamento' : 'Departamentos' },
-  { valor: acreditadas, texto: 'Acreditadas' },
+  { valor: modalidades, texto: modalidades === 1 ? 'Modalidad' : 'Modalidades' },
 ];
 // Resumen en una frase: es lo primero que leen Google y los asistentes de IA.
 const gestionTexto = ({ Privado: 'privada', Oficial: 'oficial' } as Record<string, string>)[i.gestion] ?? i.gestion.toLowerCase();
-const resumen = `${i.nombre} es ${/^universidad/i.test(i.tipo) ? 'una' : 'un'} ${i.tipo.toLowerCase()}${i.gestion ? ` de gestión ${gestionTexto}` : ''} de Paraguay con ${ofertas.length} ${ofertas.length === 1 ? 'carrera activa habilitada' : 'carreras activas habilitadas'} por el CONES en ${departamentos}${acreditadas ? `; ${acreditadas} ${acreditadas === 1 ? 'tiene' : 'tienen'} además acreditación de la ANEAES o ARCU-SUR` : ''}. Datos del registro oficial al ${FECHA_DATOS_TEXTO}.`;
+const resumen = `${i.nombre} es ${/^universidad/i.test(i.tipo) ? 'una' : 'un'} ${i.tipo.toLowerCase()}${i.gestion ? ` de gestión ${gestionTexto}` : ''} de Paraguay con ${ofertas.length} ${ofertas.length === 1 ? 'carrera activa habilitada' : 'carreras activas habilitadas'} por el CONES en ${departamentos}. Datos del registro oficial al ${FECHA_DATOS_TEXTO}.`;
 // Para Google: título y descripción cortos (Google corta ~60 y ~155 caracteres). El resumen completo se ve en la página.
 const lugarCorto = homonimas.length > 1 ? lugar : i.departamentos.length === 1 ? departamentos : 'Paraguay';
 const tituloPagina = `${i.nombre}: ${ofertas.length} ${ofertas.length === 1 ? 'carrera' : 'carreras'} en ${lugarCorto}`;
-const descripcionCorta = `${i.tipo}${i.gestion ? ` de gestión ${gestionTexto}` : ''} con ${ofertas.length} ${ofertas.length === 1 ? 'carrera habilitada' : 'carreras habilitadas'} en ${lugarCorto}${acreditadas ? ` (${acreditadas} ${acreditadas === 1 ? 'acreditada' : 'acreditadas'})` : ''}. Requisitos, modalidades y cómo pedir información.`;
+const descripcionCorta = `${i.tipo}${i.gestion ? ` de gestión ${gestionTexto}` : ''} con ${ofertas.length} ${ofertas.length === 1 ? 'carrera habilitada' : 'carreras habilitadas'} en ${lugarCorto}. Requisitos, modalidades y cómo pedir información.`;
 const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
 ---
 <Base titulo={tituloPagina} activa="instituciones" descripcion={descripcionCorta}>
@@ -123,7 +122,7 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
         ))}
       </>
     )}
-    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras de esta lista están habilitadas por el CONES (verde). Si una carrera no figura en el registro, no está habilitada. Para saber si además tiene acreditación, <a href={URL_ANEAES} target="_blank" rel="noopener" class="font-bold text-azul hover:underline">consultá en la ANEAES ↗</a>.</p>
+    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras de esta lista están habilitadas por el CONES (verde). Si una carrera no figura en el registro, no está habilitada.</p>
   </div>
 </Base>
 

@@ -1,14 +1,14 @@
 ---
 // Sección 3 · «Encontrá dónde estudiar». Criterio público y sin pago: las instituciones con más carreras
-// acreditadas (y con logo). Si en el futuro hay espacios pagados, van aparte y con la etiqueta "Patrocinado".
+// habilitadas (y con logo). Si en el futuro hay espacios pagados, van aparte y con la etiqueta "Patrocinado".
 import LogoInstitucion from '../LogoInstitucion.astro';
 import { RUTAS } from '../../data/carreras';
 import { INSTITUCIONES, RUTA_INSTITUCIONES, URL_ANEAES, cifrasDe, logoDe, nombreDepartamento, ofertasDe, rutaInstitucion, sitioDe } from '../../data/catalogo';
 import { RUTAS_CONTENIDO } from '../../data/contenido';
 
 const destacadas = INSTITUCIONES
-  .filter((i) => i.acreditadas > 0 && logoDe(i.slug))
-  .sort((a, b) => b.acreditadas - a.acreditadas || b.activas - a.activas)
+  .filter((i) => logoDe(i.slug))
+  .sort((a, b) => cifrasDe(b).carreras - cifrasDe(a).carreras)
   .slice(0, 6)
   .map((i) => {
     // Primero los departamentos donde la institución tiene más carreras.
@@ -44,7 +44,7 @@ const n = (valor: number) => valor.toLocaleString('es-PY');
         <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
           <div class="col-span-2"><dt class="dato-etiqueta">Ubicación</dt><dd class="font-semibold">{i.ubicacion}</dd></div>
           <div><dt class="dato-etiqueta">Carreras disponibles</dt><dd class="font-semibold">{n(cifrasDe(i).carreras)}</dd></div>
-          <div><dt class="dato-etiqueta">Acreditadas</dt><dd class="font-semibold">{n(cifrasDe(i).acreditadas)}</dd></div>
+          <div><dt class="dato-etiqueta">Semáforo</dt><dd class="flex items-center gap-1.5 font-semibold"><span class="semaforo-punto verde"></span>Habilitadas</dd></div>
           <div class="col-span-2"><dt class="dato-etiqueta">Modalidades</dt><dd class="font-semibold">{i.modalidades}</dd></div>
           <div class="col-span-2"><dt class="dato-etiqueta">Admisión</dt><dd class="font-semibold">Requisitos y fechas: <a href={RUTAS_CONTENIDO.admision} class="text-azul hover:underline">cómo ingresar</a></dd></div>
         </dl>
@@ -63,7 +63,7 @@ const n = (valor: number) => valor.toLocaleString('es-PY');
     ))}
   </div>
 
-  <p class="mt-6 text-center text-xs text-gris">Selección: instituciones con más carreras acreditadas por la ANEAES o ARCU-SUR. No es un espacio pagado.</p>
+  <p class="mt-6 text-center text-xs text-gris">Selección: instituciones con más carreras habilitadas en el registro oficial. No es un espacio pagado.</p>
   <div class="mt-6 text-center">
     <a href={RUTA_INSTITUCIONES} class="inline-flex items-center gap-3 rounded-full bg-marino px-7 py-4 text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-rojo-accesible">
       Ver todas las instituciones <span class="grid size-7 place-items-center rounded-full bg-white/15">→</span>

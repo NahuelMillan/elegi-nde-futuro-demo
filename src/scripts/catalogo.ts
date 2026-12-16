@@ -45,7 +45,7 @@ function escucharFiltros(raiz: HTMLElement, aplicar: () => void): void {
   aplicar();
 }
 
-/** Página /instituciones/: texto, tipo, gestión, departamento y "solo con carreras acreditadas". */
+/** Página /instituciones/: texto, tipo, gestión y departamento. */
 export function iniciarCatalogoInstituciones(raiz: HTMLElement): void {
   const tarjetas = [...raiz.querySelectorAll<HTMLElement>('[data-institucion]')];
   const contador = raiz.querySelector<HTMLElement>('[data-contador]');

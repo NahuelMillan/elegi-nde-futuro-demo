@@ -11,6 +11,13 @@ Datos de carreras e instituciones: Registro de ofertas de educación superior de
 
 Semáforo de cada carrera: «Habilitada» (verde) significa que la carrera está habilitada por el CONES (Consejo Nacional de Educación Superior) y/o la ANEAES (Agencia Nacional de Evaluación y Acreditación de la Educación Superior) y figura en el registro oficial. Si una carrera no figura en el registro, no está habilitada y su título podría no tener validez.
 
+## Habilitación de carreras en Paraguay
+
+- ¿Quién habilita las carreras? El CONES (Consejo Nacional de Educación Superior, https://www.cones.gov.py) y/o la ANEAES (Agencia Nacional de Evaluación y Acreditación de la Educación Superior, https://www.aneaes.gov.py).
+- El CONES habilita las carreras y lleva el registro oficial; la ANEAES evalúa y acredita su calidad.
+- Todas las carreras que muestra Elige Tu Futuro Paraguay están habilitadas por el CONES y/o la ANEAES.
+- Para saber si una carrera está habilitada: buscala en ${sitio}/herramientas/buscador/ ; si figura, está habilitada (verde).
+
 ## Herramientas
 
 - [Test vocacional](${sitio}/herramientas/test-vocacional/): test gratuito basado en el modelo RIASEC de John Holland; recomienda carreras reales del registro oficial.

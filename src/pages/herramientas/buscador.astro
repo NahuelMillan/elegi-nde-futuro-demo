@@ -3,7 +3,7 @@
 // y se filtran en el navegador (scripts/buscador.ts).
 import Base from '../../layouts/Base.astro';
 import DatosEstructurados from '../../components/DatosEstructurados.astro';
-import { catalogo, migas } from '../../data/seo';
+import { ORGANISMOS, catalogo, migas } from '../../data/seo';
 import PortadaPagina from '../../components/PortadaPagina.astro';
 import {
   AREAS_CATALOGO, DEPARTAMENTOS_CATALOGO, FUENTE_CATALOGO, GESTIONES, MODALIDADES_CATALOGO, NIVELES, RESUMEN_CATALOGO,
@@ -23,8 +23,8 @@ const filtros = [
   { nombre: 'gestion', titulo: 'Gestión de la institución', todos: 'Todas', opciones: GESTIONES },
 ];
 ---
-<Base titulo="Buscador de carreras en Paraguay" activa="buscador" descripcion={`Buscá entre ${RESUMEN_CATALOGO.ofertasActivas.toLocaleString('es-PY')} carreras habilitadas en Paraguay por departamento, nivel, modalidad y área de estudio.`}>
-  <DatosEstructurados slot="head" nodos={[migas(Astro.site!, [{ nombre: 'Buscador de carreras', ruta: Astro.url.pathname }]), catalogo(Astro.site!, RESUMEN_CATALOGO.ofertasActivas, RESUMEN_CATALOGO.instituciones)]} />
+<Base titulo="Buscador de carreras en Paraguay" activa="buscador" descripcion={`Buscá entre ${RESUMEN_CATALOGO.ofertasActivas.toLocaleString('es-PY')} carreras habilitadas por el CONES y/o la ANEAES en Paraguay, por departamento, nivel, modalidad y área de estudio.`}>
+  <DatosEstructurados slot="head" nodos={[...ORGANISMOS, migas(Astro.site!, [{ nombre: 'Buscador de carreras', ruta: Astro.url.pathname }]), catalogo(Astro.site!, RESUMEN_CATALOGO.ofertasActivas, RESUMEN_CATALOGO.instituciones)]} />
   <link slot="head" rel="preload" href={RUTA_DATOS_BUSCADOR} as="fetch" crossorigin="anonymous" />
   <PortadaPagina
     imagen="/marca/carreras-fondo.webp"

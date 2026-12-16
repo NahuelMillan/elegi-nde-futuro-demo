@@ -19,7 +19,7 @@ const cifras = [
 const niveles = (i: (typeof INSTITUCIONES)[number]) =>
   [['Universitarias', i.grado], ['Tecnicaturas', i.tecnico], ['Profesorados', i.docente], ['Posgrados', i.posgrado]].filter(([, n]) => Number(n) > 0);
 ---
-<Base titulo="Universidades e institutos en Paraguay" activa="instituciones" descripcion="Catálogo de universidades e institutos de Paraguay con sus carreras habilitadas, por departamento, tipo de institución y acreditación.">
+<Base titulo="Universidades e institutos en Paraguay" activa="instituciones" descripcion="Catálogo de universidades e institutos de Paraguay con sus carreras habilitadas por el CONES y/o la ANEAES, por departamento y tipo de institución.">
   <PortadaPagina
     imagen="/marca/instituciones-fondo.webp"
     lineas={['Tu próxima etapa', 'comienza donde', 'vos elijas']}

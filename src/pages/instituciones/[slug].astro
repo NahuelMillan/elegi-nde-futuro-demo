@@ -46,7 +46,7 @@ const resumen = `${i.nombre} es ${/^universidad/i.test(i.tipo) ? 'una' : 'un'} $
 // Para Google: título y descripción cortos (Google corta ~60 y ~155 caracteres). El resumen completo se ve en la página.
 const lugarCorto = homonimas.length > 1 ? lugar : i.departamentos.length === 1 ? departamentos : 'Paraguay';
 const tituloPagina = `${i.nombre}: ${ofertas.length} ${ofertas.length === 1 ? 'carrera' : 'carreras'} en ${lugarCorto}`;
-const descripcionCorta = `${i.tipo}${i.gestion ? ` de gestión ${gestionTexto}` : ''} con ${ofertas.length} ${ofertas.length === 1 ? 'carrera habilitada' : 'carreras habilitadas'} en ${lugarCorto}. Requisitos, modalidades y cómo pedir información.`;
+const descripcionCorta = `${i.tipo}${i.gestion ? ` de gestión ${gestionTexto}` : ''} con ${ofertas.length} ${ofertas.length === 1 ? 'carrera habilitada' : 'carreras habilitadas'} por el CONES y/o la ANEAES en ${lugarCorto}. Requisitos, modalidades y cómo pedir información.`;
 const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 text-sm font-semibold focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/20';
 ---
 <Base titulo={tituloPagina} activa="instituciones" descripcion={descripcionCorta}>

@@ -22,7 +22,7 @@ const ICONOS_CONTACTO = {
 };
 
 interface Props { titulo: string; descripcion?: string; activa?: PaginaActiva }
-const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay. Test vocacional, buscador y semáforo regulatorio.', activa } = Astro.props;
+const { titulo, descripcion = 'Elige Tu Futuro Paraguay: descubrí qué te apasiona, explorá carreras y encontrá universidades e institutos en Paraguay. Test vocacional, buscador de carreras habilitadas por el CONES y/o la ANEAES y semáforo de habilitación.', activa } = Astro.props;
 // Páginas de primer nivel (/becas/, /contacto/…): migas Inicio › Página para Google. Las más profundas las arman ellas mismas.
 const segmentos = Astro.url.pathname.split('/').filter(Boolean);
 const migasAutomaticas = segmentos.length === 1 && Astro.site ? migas(Astro.site, [{ nombre: titulo.split(':')[0], ruta: Astro.url.pathname }]) : null;

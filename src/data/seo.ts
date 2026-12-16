@@ -14,8 +14,33 @@ type Nodo = Record<string, unknown>;
 const url = (ruta: string, sitio: URL) => new URL(ruta, sitio).href;
 const idOrganizacion = (sitio: URL) => `${url('/', sitio)}#organizacion`;
 
+/** Quién habilita y quién acredita las carreras en Paraguay. Van en el inicio, el buscador y cada institución
+ *  para que buscadores e IA relacionen «carrera habilitada» con el CONES y/o la ANEAES. */
+export const HABILITACION_TEXTO = 'Las carreras están habilitadas por el CONES (Consejo Nacional de Educación Superior) y/o la ANEAES (Agencia Nacional de Evaluación y Acreditación de la Educación Superior).';
+const CONES: Nodo = {
+  '@type': 'GovernmentOrganization',
+  '@id': 'https://www.cones.gov.py/#organizacion',
+  name: 'Consejo Nacional de Educación Superior',
+  alternateName: 'CONES',
+  url: 'https://www.cones.gov.py/',
+  description: 'Organismo de Paraguay que habilita las carreras de educación superior y lleva su registro oficial.',
+  areaServed: { '@type': 'Country', name: 'Paraguay' },
+};
+const ANEAES: Nodo = {
+  '@type': 'GovernmentOrganization',
+  '@id': 'https://www.aneaes.gov.py/#organizacion',
+  name: 'Agencia Nacional de Evaluación y Acreditación de la Educación Superior',
+  alternateName: 'ANEAES',
+  url: 'https://www.aneaes.gov.py/',
+  description: 'Organismo de Paraguay que evalúa y acredita la calidad de las carreras de educación superior.',
+  areaServed: { '@type': 'Country', name: 'Paraguay' },
+};
+export const ORGANISMOS: Nodo[] = [CONES, ANEAES];
+const refOrganismos = [{ '@id': CONES['@id'] }, { '@id': ANEAES['@id'] }];
+
 /** Quiénes somos y cómo buscar dentro del sitio (va en el inicio). */
 export const organizacionYSitio = (sitio: URL): Nodo[] => [
+  ...ORGANISMOS,
   {
     '@type': 'Organization',
     '@id': idOrganizacion(sitio),
@@ -24,9 +49,10 @@ export const organizacionYSitio = (sitio: URL): Nodo[] => [
     url: url('/', sitio),
     logo: url(LOGO, sitio),
     image: url(IMAGEN, sitio),
-    description: 'Plataforma gratuita de orientación vocacional para Paraguay: test vocacional, buscador de carreras habilitadas y catálogo de universidades e institutos.',
+    description: 'Plataforma gratuita de orientación vocacional para Paraguay: test vocacional, buscador de carreras habilitadas por el CONES y/o la ANEAES y catálogo de universidades e institutos.',
     areaServed: { '@type': 'Country', name: 'Paraguay' },
     knowsLanguage: 'es-PY',
+    knowsAbout: ['Orientación vocacional', 'Carreras habilitadas en Paraguay', 'Habilitación de carreras', 'CONES', 'ANEAES', 'Arancel Cero'],
   },
   {
     '@type': 'WebSite',
@@ -35,6 +61,8 @@ export const organizacionYSitio = (sitio: URL): Nodo[] => [
     url: url('/', sitio),
     inLanguage: 'es-PY',
     publisher: { '@id': idOrganizacion(sitio) },
+    description: `Orientación vocacional y carreras de educación superior en Paraguay. ${HABILITACION_TEXTO}`,
+    mentions: refOrganismos,
     potentialAction: {
       '@type': 'SearchAction',
       target: { '@type': 'EntryPoint', urlTemplate: `${url(RUTAS.buscador, sitio)}?q={search_term_string}` },
@@ -65,6 +93,7 @@ export const institucion = (
 ): Nodo[] => {
   const id = `${url(ruta, sitio)}#institucion`;
   return [
+    ...ORGANISMOS,
     {
       '@type': /universidad/i.test(i.tipo) ? 'CollegeOrUniversity' : 'EducationalOrganization',
       '@id': id,
@@ -72,13 +101,14 @@ export const institucion = (
       url: url(ruta, sitio),
       ...(sitioOficial ? { sameAs: [sitioOficial] } : {}),
       ...(logo ? { logo: url(logo, sitio) } : {}),
-      description: `${i.tipo}${i.gestion ? ` de gestión ${({ Privado: 'privada', Oficial: 'oficial' } as Record<string, string>)[i.gestion] ?? i.gestion.toLowerCase()}` : ''} con ${ofertas.length} carreras activas habilitadas en Paraguay.`,
+      description: `${i.tipo}${i.gestion ? ` de gestión ${({ Privado: 'privada', Oficial: 'oficial' } as Record<string, string>)[i.gestion] ?? i.gestion.toLowerCase()}` : ''} con ${ofertas.length} carreras activas habilitadas por el CONES y/o la ANEAES en Paraguay.`,
       address: { '@type': 'PostalAddress', addressCountry: 'PY', ...(departamentos[0] ? { addressRegion: departamentos[0] } : {}) },
       areaServed: departamentos.map((d) => ({ '@type': 'AdministrativeArea', name: d })),
     },
     {
       '@type': 'ItemList',
       name: `Carreras de ${i.nombre}`,
+      description: `Carreras activas de ${i.nombre}, habilitadas por el CONES y/o la ANEAES.`,
       numberOfItems: ofertas.length,
       itemListElement: ofertas.slice(0, 200).map((o, n) => ({
         '@type': 'ListItem',
@@ -122,5 +152,6 @@ export const catalogo = (sitio: URL, ofertasActivas: number, instituciones: numb
   dateModified: FECHA_DATOS,
   spatialCoverage: { '@type': 'Place', name: 'Paraguay' },
   creator: { '@id': idOrganizacion(sitio) },
-  keywords: ['carreras', 'universidades', 'institutos', 'educación superior', 'Paraguay', 'CONES', 'ANEAES'],
+  keywords: ['carreras habilitadas', 'universidades', 'institutos', 'educación superior', 'Paraguay', 'CONES', 'ANEAES', 'habilitación', 'acreditación'],
+  about: refOrganismos,
 });

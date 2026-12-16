@@ -8,16 +8,17 @@
     "dev": "astro dev --open",
     "build": "astro build",
     "preview": "astro preview --open",
+    "start": "node ./dist/server/entry.mjs",
+    "probar-produccion": "npm install && astro build && node --env-file-if-exists=.env -e \"process.env.PORT='4330';import('./dist/server/entry.mjs')\"",
     "astro": "astro",
-    "subir": "git rm -r -f --ignore-unmatch --quiet src/components/carreras/PortadaCarreras.astro src/styles/secciones/carreras.css src/pages/carrera src/components/CarreraCard.astro src/components/Semaforo.astro src/scripts/tarjeta.ts public/robots.txt public/llms.txt && git add -A && git commit -m \"Actualización del sitio\" && git push origin pre-prod",
+    "subir": "git rm -r -f --ignore-unmatch --quiet src/components/carreras/PortadaCarreras.astro src/styles/secciones/carreras.css src/pages/carrera src/components/CarreraCard.astro src/components/Semaforo.astro src/scripts/tarjeta.ts public/robots.txt public/llms.txt && git rm -r --cached --ignore-unmatch --quiet .vercel && git add -A && git commit -m \"Actualización del sitio\" && git push origin pre-prod",
     "etl": "python -m pip install --quiet --disable-pip-version-check pandas openpyxl pdfplumber & python etl/aneaes_en_proceso.py & python etl/catalogo_a_json.py",
-    "publicar": "vercel --prod",
     "subir-prod": "git checkout main && git pull --ff-only origin main && git merge --no-edit pre-prod && git push origin main && git checkout pre-prod",
-    "todo-a-produccion": "npm run subir && npm run subir-prod && npm run publicar",
+    "todo-a-produccion": "npm run subir && npm run subir-prod",
     "logos": "node etl/logos/descargar_logos.mjs"
   },
   "dependencies": {
-    "@astrojs/vercel": "^8.0.0",
+    "@astrojs/node": "^9.0.0",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/montserrat": "^5.1.0",
     "@fontsource/poppins": "^5.1.0",
@@ -27,5 +28,8 @@
   },
   "overrides": {
     "rollup": "npm:@rollup/wasm-node@^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

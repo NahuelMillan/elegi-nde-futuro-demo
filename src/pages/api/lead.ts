@@ -1,7 +1,7 @@
 // Recibe un lead de la página (solicitud, test o contacto).
 // Si el .env tiene N8N_LEADS_URL y N8N_LEADS_TOKEN, lo reenvía al webhook de n8n (que lo guarda en la planilla).
 // Si no, lo escribe directo en Google Sheets con la cuenta de servicio (GOOGLE_SA_*).
-// Corre en el servidor (no se genera estática): en localhost con `npm run dev` y en Vercel como función.
+// Corre en el servidor (no se genera estática): en localhost con `npm run dev` y en Hostinger dentro del servidor Node.
 import type { APIRoute } from 'astro';
 import { agregarFila, type FilaPlanilla } from '../../lib/planilla';
 import { enviarAN8n, n8nConfigurado } from '../../lib/n8n';

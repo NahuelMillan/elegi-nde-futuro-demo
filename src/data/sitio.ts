@@ -81,5 +81,5 @@ export const COLUMNAS_PIE: { titulo: string; enlaces: EnlaceSitio[] }[] = [
 /** Contacto: ícono (trazo fucsia) + texto. El sitio web es el que figura en las piezas del kit. */
 export const CONTACTO: { icono: 'personas' | 'web'; texto: string; href?: string }[] = [
   { icono: 'personas', texto: 'Contactanos', href: RUTAS_CONTENIDO.contacto },
-  { icono: 'web', texto: 'eligetufuturoparaguay.py' },
+  { icono: 'web', texto: 'eligetufuturo.com.py', href: 'https://eligetufuturo.com.py/' },
 ];

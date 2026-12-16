@@ -13,14 +13,17 @@ Usa el kit de marca ETF_PY (carpeta `public/marca/`): logo a color y en blanco, 
 
 ## Cómo correrla
 
-Requiere Node.js 18.20 o superior.
+Requiere Node.js 22 o superior.
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321
-npm run build     # sitio estático en dist/
-npm run preview   # sirve dist/
+npm run dev                 # http://localhost:4321
+npm run build               # compila en dist/ (páginas estáticas + servidor Node)
+npm start                   # sirve dist/ con node ./dist/server/entry.mjs
+npm run probar-produccion   # instala, compila y levanta el servidor como en Hostinger (lee el .env)
 ```
+
+Variables de entorno: ver `.env.example`.
 
 ## Páginas
 
@@ -58,8 +61,13 @@ etl/                      Carga del catálogo y scripts SQL de Supabase
 
 ## Publicar
 
-En VS Code, panel **NPM Scripts** → **todo-a-produccion**: sube a `pre-prod`, pasa a `main` y publica en Vercel.
-Si cambia el dominio, se cambia solo `site` en `astro.config.mjs` (el mapa del sitio, `robots.txt` y `llms.txt` se generan con él).
+El sitio se publica en **https://eligetufuturo.com.py**, en Hostinger (app web Node.js), con despliegue automático desde GitHub.
+
+En VS Code, panel **NPM Scripts** → **todo-a-produccion**: sube a `pre-prod` y hace merge a `main`.
+El merge a `main` es lo que publica: Hostinger clona el repo, corre `npm run build` y reinicia la app (entrada `dist/server/entry.mjs`).
+Volver atrás: hPanel → Despliegues → Retroceder.
+
+El dominio sale de `PUBLIC_SITE_URL` (o, si falta, de `site` en `astro.config.mjs`); con él se generan el mapa del sitio, `robots.txt`, `llms.txt` y los datos estructurados.
 
 ## Abrir y correr en VS Code (Windows)
 

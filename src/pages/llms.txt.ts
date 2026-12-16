@@ -7,9 +7,9 @@ export const GET: APIRoute = ({ site }) => {
 
 > Plataforma gratuita de orientación vocacional para jóvenes de Paraguay: test vocacional, buscador de carreras habilitadas y catálogo de universidades e institutos de educación superior. Es la versión paraguaya de EligeTuFuturo.cl.
 
-Datos de carreras e instituciones: Registro de ofertas de educación superior de Paraguay (MEC / CONES), datos al 9 de diciembre de 2026. Incluye más de 10.500 carreras activas de 521 universidades e institutos, con nivel, modalidad, departamento y ciudad. Todas están habilitadas por el CONES.
+Datos de carreras e instituciones: Registro de ofertas de educación superior de Paraguay (MEC / CONES), datos al 9 de diciembre de 2026. Incluye más de 10.500 carreras activas de 521 universidades e institutos, con nivel, modalidad, departamento y ciudad. Todas están habilitadas por el CONES y/o la ANEAES.
 
-Semáforo de cada carrera: «Habilitada» (verde) significa que figura en el registro oficial del CONES. Si una carrera no figura en el registro, no está habilitada y su título podría no tener validez.
+Semáforo de cada carrera: «Habilitada» (verde) significa que la carrera está habilitada por el CONES (Consejo Nacional de Educación Superior) y/o la ANEAES (Agencia Nacional de Evaluación y Acreditación de la Educación Superior) y figura en el registro oficial. Si una carrera no figura en el registro, no está habilitada y su título podría no tener validez.
 
 ## Herramientas
 

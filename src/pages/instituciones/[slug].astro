@@ -42,7 +42,7 @@ const cifras = [
 ];
 // Resumen en una frase: es lo primero que leen Google y los asistentes de IA.
 const gestionTexto = ({ Privado: 'privada', Oficial: 'oficial' } as Record<string, string>)[i.gestion] ?? i.gestion.toLowerCase();
-const resumen = `${i.nombre} es ${/^universidad/i.test(i.tipo) ? 'una' : 'un'} ${i.tipo.toLowerCase()}${i.gestion ? ` de gestión ${gestionTexto}` : ''} de Paraguay con ${ofertas.length} ${ofertas.length === 1 ? 'carrera activa habilitada' : 'carreras activas habilitadas'} por el CONES en ${departamentos}. Datos del registro oficial al ${FECHA_DATOS_TEXTO}.`;
+const resumen = `${i.nombre} es ${/^universidad/i.test(i.tipo) ? 'una' : 'un'} ${i.tipo.toLowerCase()}${i.gestion ? ` de gestión ${gestionTexto}` : ''} de Paraguay con ${ofertas.length} ${ofertas.length === 1 ? 'carrera activa habilitada' : 'carreras activas habilitadas'} por el CONES y/o la ANEAES en ${departamentos}. Datos del registro oficial al ${FECHA_DATOS_TEXTO}.`;
 // Para Google: título y descripción cortos (Google corta ~60 y ~155 caracteres). El resumen completo se ve en la página.
 const lugarCorto = homonimas.length > 1 ? lugar : i.departamentos.length === 1 ? departamentos : 'Paraguay';
 const tituloPagina = `${i.nombre}: ${ofertas.length} ${ofertas.length === 1 ? 'carrera' : 'carreras'} en ${lugarCorto}`;
@@ -122,7 +122,7 @@ const campo = 'w-full rounded-xl border border-gray-200 bg-fondo px-3.5 py-2.5 t
         ))}
       </>
     )}
-    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras de esta lista están habilitadas por el CONES (verde). Si una carrera no figura en el registro, no está habilitada.</p>
+    <p class="mt-10 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras de esta lista están habilitadas por el CONES y/o la ANEAES (verde). Si una carrera no figura en el registro, no está habilitada.</p>
   </div>
 </Base>
 

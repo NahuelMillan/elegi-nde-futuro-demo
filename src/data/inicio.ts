@@ -39,7 +39,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   { titulo: 'Becas y financiamiento', gancho: 'Que la falta de información no frene tus planes.', descripcion: 'Conocé oportunidades de becas y opciones de apoyo económico para continuar tus estudios.', icono: 'arancel', boton: 'Explorar becas', enlace: RUTAS_CONTENIDO.becas },
   { titulo: 'Mercado laboral', gancho: 'Conocé las oportunidades de tu futura profesión.', descripcion: 'Descubrí en qué podrías trabajar y explorá información sobre el campo laboral de distintas carreras.', icono: 'mercado', boton: 'Explorar profesiones', enlace: RUTAS_CONTENIDO.mercado },
   { titulo: 'Eventos y charlas', gancho: 'Conocé más sobre tu futuro.', descripcion: 'Encontrá ferias educativas, charlas vocacionales y actividades de universidades e institutos.', icono: 'familias', boton: 'Ver eventos', enlace: RUTAS_CONTENIDO.eventos },
-  { titulo: 'Semáforo de habilitación', gancho: '¿Habilitada o no habilitada?', descripcion: 'Mirá si la carrera figura en el registro oficial del CONES antes de inscribirte.', icono: 'semaforo', boton: 'Entender el semáforo', enlace: '#semaforo' },
+  { titulo: 'Semáforo de habilitación', gancho: '¿Habilitada o no habilitada?', descripcion: 'Mirá si la carrera está habilitada por el CONES y/o la ANEAES antes de inscribirte.', icono: 'semaforo', boton: 'Entender el semáforo', enlace: '#semaforo' },
 ];
 
 export interface PreguntaFrecuente {
@@ -50,7 +50,7 @@ export interface PreguntaFrecuente {
 export const PREGUNTAS_FRECUENTES: PreguntaFrecuente[] = [
   { pregunta: '¿Qué es Elige Tu Futuro Paraguay?', respuesta: 'Es la versión paraguaya de EligeTuFuturo.cl: una plataforma gratuita con test vocacional, buscador de carreras y un semáforo que dice si cada carrera está habilitada.' },
   { pregunta: '¿Cómo sé qué carrera estudiar en Paraguay?', respuesta: 'Empezá por el test vocacional: son 12 preguntas basadas en el modelo RIASEC. Después revisá en cada ficha el semáforo, la modalidad, el arancel y las fechas de ingreso.' },
-  { pregunta: '¿Qué significa el semáforo?', respuesta: 'Te dice si una carrera está habilitada. Habilitada (verde): figura en el registro oficial del CONES. No habilitada (rojo): no figura en el registro; su título podría no tener validez, así que pedile a la institución la resolución de habilitación antes de inscribirte.' },
+  { pregunta: '¿Qué significa el semáforo?', respuesta: 'Te dice si una carrera está habilitada. Habilitada (verde): está habilitada por el CONES y/o la ANEAES y figura en el registro oficial. No habilitada (rojo): no está habilitada por el CONES ni por la ANEAES y no figura en el registro; su título podría no tener validez, así que pedile a la institución la resolución de habilitación antes de inscribirte.' },
   { pregunta: '¿La plataforma tiene costo?', respuesta: 'No. Es gratis para el estudiante. Las instituciones pueden pagar por visibilidad, pero eso no cambia el test ni el semáforo.' },
 ];
 

@@ -85,7 +85,17 @@
   .acceso-portada { width: 200px; height: 84px; min-height: 0; padding: 0; font-size: 16px; line-height: 24px; }
   .acceso-portada img { width: 45px; height: 45px; }
 }
-@container (min-width: 848px) { .accesos-portada { max-width: 848px; } }
+/* Si la columna mide 560 px o más, las 4 tarjetas van en una fila y se achican en proporción
+   (a 848 px quedan exactas al diseño: tarjeta de 200 × 84, ícono de 45 px, texto de 16 px) */
+@container (min-width: 560px) {
+  .accesos-portada { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.9cqi, 16px); max-width: 848px; }
+  .acceso-portada {
+    width: auto; height: auto; min-height: clamp(60px, 9.9cqi, 84px); padding: 0 clamp(4px, 1cqi, 10px);
+    gap: clamp(6px, 1.2cqi, 10px); font-size: clamp(12px, 1.9cqi, 16px); line-height: 1.35;
+  }
+  .acceso-portada img { width: clamp(26px, 5.3cqi, 45px); height: clamp(26px, 5.3cqi, 45px); }
+  .acceso-portada span { min-width: 0; }
+}
 
 /* Búsqueda rápida bajo la portada */
 .busqueda-inicio {

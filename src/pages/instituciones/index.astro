@@ -13,7 +13,7 @@ const etiqueta = 'text-xs font-extrabold uppercase tracking-widest text-gris';
 const cifras = [
   { valor: RESUMEN_CATALOGO.instituciones, texto: 'Instituciones' },
   { valor: RESUMEN_CATALOGO.universidades, texto: 'Universidades' },
-  { valor: RESUMEN_CATALOGO.ofertasActivas, texto: 'Carreras activas' },
+  { valor: RESUMEN_CATALOGO.instituciones - RESUMEN_CATALOGO.universidades, texto: 'Institutos y centros' },
   { valor: RESUMEN_CATALOGO.ofertasActivas, texto: 'Carreras habilitadas' },
 ];
 const niveles = (i: (typeof INSTITUCIONES)[number]) =>

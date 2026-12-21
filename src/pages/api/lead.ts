@@ -28,6 +28,23 @@ const RIASEC: Record<string, string> = {
   R: 'Realista', I: 'Investigativo', A: 'Artístico', S: 'Social', E: 'Emprendedor', C: 'Convencional',
 };
 
+/** Casillas obligatorias de cada formulario: las mismas que exige Supabase (05_contenido_esquema.sql y 07_test_vocacional.sql). */
+const CONSENTIMIENTOS: Record<Tabla, readonly string[]> = {
+  solicitudes_informacion: ['acepta_privacidad', 'acepta_contacto'],
+  resultados_test: ['acepta_terminos'],
+  mensajes_contacto: ['acepta_privacidad'],
+};
+
+/** Motivo por el que falta el consentimiento, o null si está completo. Solo vale `true`, no "true" ni 1. */
+function consentimientoFaltante(tabla: Tabla, f: Record<string, unknown>): string | null {
+  if (CONSENTIMIENTOS[tabla].some((casilla) => f[casilla] !== true)) return 'Falta aceptar las condiciones del formulario';
+  // El formulario de contacto no pregunta la edad.
+  if (tabla !== 'mensajes_contacto' && f.es_menor !== false && f.autorizacion_tutor !== true) {
+    return 'Falta la autorización de la madre, el padre o el tutor';
+  }
+  return null;
+}
+
 /** Texto limpio y con largo máximo; cualquier otro tipo queda vacío. */
 const texto = (v: unknown, max = 500): string =>
   typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max)
@@ -65,6 +82,10 @@ export const POST: APIRoute = async ({ request }) => {
   if (!TABLAS.includes(tabla)) return respuesta(400, 'Formulario no reconocido');
   const f = cuerpo.fila ?? {};
   const extra = cuerpo.extra ?? {};
+
+  // Sin consentimiento no se guarda ni se reenvía nada (RF-13, CA-14).
+  const faltante = consentimientoFaltante(tabla, f);
+  if (faltante) return respuesta(400, faltante);
 
   const email = texto(f.email, 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respuesta(400, 'Correo inválido');

@@ -93,14 +93,14 @@ const ico = (n: keyof typeof ICONOS) => ICONOS[n];
 
       <!-- 5 · Resultado -->
       <section data-paso="resultado" hidden>
-        <div class="grid gap-6 rounded-[28px] bg-noche p-6 text-white md:grid-cols-[1fr_1.15fr] md:p-8">
-          <div>
+        <div class="grid gap-6 overflow-hidden rounded-[28px] bg-noche p-5 text-white sm:p-6 md:grid-cols-[1fr_1.15fr] md:p-8">
+          <div class="min-w-0">
             <h2 data-titulo-resultado tabindex="-1" class="text-xl font-extrabold text-white/80 outline-none"></h2>
             <p class="mt-3 text-xs font-extrabold uppercase tracking-widest text-lila-claro">Tu perfil vocacional</p>
-            <p data-perfil-nombre class="degradado-2 mt-1 text-4xl font-black uppercase italic leading-none tracking-tight"></p>
+            <p data-perfil-nombre lang="es" class="degradado-2 mt-1 pr-2 text-[clamp(1.55rem,7.5vw,2.25rem)] font-black uppercase italic leading-[1.05] tracking-tight [overflow-wrap:anywhere] md:text-4xl"></p>
             <p data-perfil-texto class="mt-4 text-white/75"></p>
           </div>
-          <div data-perfil-barras class="grid content-center gap-2.5"></div>
+          <div data-perfil-barras class="grid min-w-0 content-center gap-2.5"></div>
         </div>
         <div class="mt-10 flex flex-wrap items-end justify-between gap-3">
           <h3 class="text-3xl font-black uppercase italic tracking-tight text-tinta">Esto es lo que va con <span class="text-violeta">vos</span></h3>

@@ -277,11 +277,11 @@ export function iniciarTest(raiz: HTMLElement): void {
     $('[data-titulo-resultado]').textContent = `¡Listo, ${estado.datos.nombre.split(' ')[0]}!`;
     $('[data-perfil-nombre]').textContent = perfil[segunda] > 0 ? `${DIMENSIONES[primera].nombre} + ${DIMENSIONES[segunda].nombre}` : DIMENSIONES[primera].nombre;
     $('[data-perfil-texto]').textContent = `${DIMENSIONES[primera].descripcion} ${perfil[segunda] > 0 ? `Además, ${DIMENSIONES[segunda].descripcion.charAt(0).toLowerCase()}${DIMENSIONES[segunda].descripcion.slice(1)}` : ''}`;
-    $('[data-perfil-barras]').innerHTML = orden.map((l, k) => `<div class="flex items-center gap-3">
+    $('[data-perfil-barras]').innerHTML = orden.map((l, k) => `<div class="flex min-w-0 items-center gap-2 sm:gap-3">
       <span class="grid size-9 shrink-0 place-items-center rounded-xl font-black ${k < 2 ? 'bg-violeta text-white' : 'bg-white/10 text-white'}">${l}</span>
-      <span class="w-28 shrink-0 text-sm font-semibold text-white">${DIMENSIONES[l].nombre}</span>
-      <span class="h-2.5 flex-1 overflow-hidden rounded-full bg-white/10"><span class="block h-full rounded-full bg-linear-to-r from-azul to-rojo" style="width:${Math.round((perfil[l] / total) * 100)}%"></span></span>
-      <span class="w-10 shrink-0 text-right text-xs font-bold text-white/70">${Math.round((perfil[l] / total) * 100)}%</span></div>`).join('');
+      <span class="w-[6.5rem] shrink-0 truncate text-sm font-semibold text-white sm:w-28">${DIMENSIONES[l].nombre}</span>
+      <span class="h-2.5 min-w-8 flex-1 overflow-hidden rounded-full bg-white/10"><span class="block h-full rounded-full bg-linear-to-r from-azul to-rojo" style="width:${Math.round((perfil[l] / total) * 100)}%"></span></span>
+      <span class="w-11 shrink-0 text-right text-xs font-bold tabular-nums text-white/70">${Math.round((perfil[l] / total) * 100)}%</span></div>`).join('');
     $('[data-recomendadas]').innerHTML = recomendadas.length
       ? recomendadas.map((r, i) => tarjetaCarrera(r, perfil, i === 0)).join('')
       : '<p class="vacio sm:col-span-2">Uy, con lo que elegiste no encontramos carreras. Probá de nuevo y marcá «Me da lo mismo» en alguna pregunta: así te mostramos más opciones.</p>';

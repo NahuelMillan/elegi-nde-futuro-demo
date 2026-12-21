@@ -18,18 +18,18 @@
     "logos": "node etl/logos/descargar_logos.mjs"
   },
   "dependencies": {
-    "@astrojs/node": "^9.0.0",
+    "@astrojs/node": "^11.2.1",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/montserrat": "^5.1.0",
     "@fontsource/poppins": "^5.1.0",
-    "@tailwindcss/vite": "^4.1.0",
-    "astro": "^5.0.0",
-    "tailwindcss": "^4.1.0"
-  },
-  "overrides": {
-    "rollup": "npm:@rollup/wasm-node@^4.0.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.23.4"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }

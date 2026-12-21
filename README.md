@@ -13,7 +13,7 @@ Usa el kit de marca ETF_PY (carpeta `public/marca/`): logo a color y en blanco, 
 
 ## Cómo correrla
 
-Requiere Node.js 22 o superior.
+Requiere Node.js 22.23.4 o superior (lo pide Astro 7).
 
 ```bash
 npm install
@@ -78,7 +78,7 @@ El dominio sale de `PUBLIC_SITE_URL` (o, si falta, de `site` en `astro.config.mj
    - `npm run dev` → se abre solo el navegador en http://localhost:4321
 4. Atajo: `Ctrl + Shift + B` corre la tarea "2. Correr la web". Para detenerla, `Ctrl + C` en la terminal.
 
-Nota: `package.json` fuerza la versión WebAssembly de Rollup (`overrides`) para que Smart App Control de Windows no bloquee el binario nativo.
+Nota: `package.json` fuerza `css-what` 8.1 o superior (`overrides`) porque `svgo`, que llega con Astro, todavía pide una versión con vulnerabilidades. Se puede quitar cuando `svgo` la actualice.
 
 ## Estructura del código (clean code)
 

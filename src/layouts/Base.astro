@@ -19,6 +19,7 @@ import { migas } from '../data/seo';
 const ICONOS_CONTACTO = {
   personas: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
   web: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10',
+  instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37M17.5 6.5h.01',
 };
 
 interface Props { titulo: string; descripcion?: string; activa?: PaginaActiva }
@@ -121,7 +122,7 @@ const migasAutomaticas = segmentos.length === 1 && Astro.site ? migas(Astro.site
             {CONTACTO.map((item) => (
               <li class="flex items-center gap-3">
                 <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-fucsia" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={ICONOS_CONTACTO[item.icono]} /></svg>
-                {item.href ? <a href={item.href} class="transition hover:text-white">{item.texto}</a> : item.texto}
+                {item.href ? <a href={item.href} class="transition hover:text-white" {...(item.externo ? { target: '_blank', rel: 'noopener me' } : {})}>{item.texto}</a> : item.texto}
               </li>
             ))}
           </ul>

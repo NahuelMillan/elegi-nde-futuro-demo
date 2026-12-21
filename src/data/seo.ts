@@ -9,6 +9,8 @@ import { conTildes } from './textos';
 export const NOMBRE_SITIO = 'Elige Tu Futuro Paraguay';
 const IMAGEN = '/marca/og-imagen.jpg';
 const LOGO = '/marca/logo-etf-py.svg';
+/** Perfiles oficiales en redes. Agregá acá Facebook, TikTok, etc. cuando existan. */
+export const REDES_SOCIALES = ['https://www.instagram.com/eligetufuturo.com.py/'];
 
 type Nodo = Record<string, unknown>;
 const url = (ruta: string, sitio: URL) => new URL(ruta, sitio).href;
@@ -47,6 +49,7 @@ export const organizacionYSitio = (sitio: URL): Nodo[] => [
     name: NOMBRE_SITIO,
     alternateName: ['Elige tu futuro Paraguay', 'EligeTuFuturo Paraguay', 'Elegí tu futuro Paraguay', 'Elegí Nde Futuro'],
     url: url('/', sitio),
+    sameAs: REDES_SOCIALES,
     logo: url(LOGO, sitio),
     image: url(IMAGEN, sitio),
     description: 'Plataforma gratuita de orientación vocacional para Paraguay: test vocacional, buscador de carreras habilitadas por el CONES y/o la ANEAES y catálogo de universidades e institutos.',

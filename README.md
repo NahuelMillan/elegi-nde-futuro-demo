@@ -61,10 +61,18 @@ etl/                      Carga del catálogo y scripts SQL de Supabase
 
 ## Publicar
 
-El sitio se publica en **https://eligetufuturo.com.py**, en Hostinger (app web Node.js), con despliegue automático desde GitHub.
+El sitio se publica en **https://eligetufuturo.com.py**, en Hostinger (app web Node.js), **subiendo un zip a mano**. El push a GitHub guarda el código, pero no publica el sitio.
 
-En VS Code, panel **NPM Scripts** → **todo-a-produccion**: sube a `pre-prod` y hace merge a `main`.
-El merge a `main` es lo que publica: Hostinger clona el repo, corre `npm run build` y reinicia la app (entrada `dist/server/entry.mjs`).
+1. En VS Code, panel **NPM Scripts** → **todo-a-produccion**: sube a `pre-prod` y hace merge a `main`.
+2. En la terminal, generá el zip con lo que quedó en `main` (no incluye `.env`, `node_modules` ni `dist`):
+
+   ```powershell
+   git archive --format=zip -o "$HOME\Downloads\etf-main-$(git rev-parse --short main).zip" main
+   ```
+
+3. En hPanel → eligetufuturo.com.py → **Despliegues**, subí ese zip sin descomprimirlo y sin cambiar la configuración (Astro, Node 22.x, directorio `./`) ni las variables de entorno. Hostinger lo compila y reinicia la app (entrada `dist/server/entry.mjs`).
+4. Cuando diga **Se ha completado**, comprobá los cambios en el sitio.
+
 Volver atrás: hPanel → Despliegues → Retroceder.
 
 El dominio sale de `PUBLIC_SITE_URL` (o, si falta, de `site` en `astro.config.mjs`); con él se generan el mapa del sitio, `robots.txt`, `llms.txt` y los datos estructurados.

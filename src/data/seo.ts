@@ -74,6 +74,21 @@ export const organizacionYSitio = (sitio: URL): Nodo[] => [
   },
 ];
 
+/** Página «Quiénes somos»: explica qué es la marca en Paraguay y su relación con EligeTuFuturo.cl (Chile). */
+export const SITIO_CHILE = 'https://eligetufuturo.cl/';
+export const paginaNosotros = (sitio: URL, ruta: string, descripcion: string): Nodo => ({
+  '@type': 'AboutPage',
+  '@id': `${url(ruta, sitio)}#pagina`,
+  url: url(ruta, sitio),
+  name: `Quiénes somos · ${NOMBRE_SITIO}`,
+  description: descripcion,
+  inLanguage: 'es-PY',
+  isPartOf: { '@id': `${url('/', sitio)}#sitio` },
+  about: { '@id': idOrganizacion(sitio) },
+  mainEntity: { '@id': idOrganizacion(sitio) },
+  relatedLink: [SITIO_CHILE],
+});
+
 /** Migas de pan: Inicio › Sección › Página. */
 export const migas = (sitio: URL, pasos: { nombre: string; ruta: string }[]): Nodo => ({
   '@type': 'BreadcrumbList',

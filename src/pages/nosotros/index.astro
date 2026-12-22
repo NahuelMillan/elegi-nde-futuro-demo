@@ -1,0 +1,71 @@
+---
+// Quiénes somos: qué es Elige Tu Futuro Paraguay y en qué se diferencia de EligeTuFuturo.cl (Chile).
+// Frases cortas y explícitas a propósito: buscadores y asistentes de IA las citan tal cual.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import DatosEstructurados from '../../components/DatosEstructurados.astro';
+import { organizacionYSitio, paginaNosotros, preguntasFrecuentes, SITIO_CHILE } from '../../data/seo';
+import { RUTAS } from '../../data/carreras';
+import { FECHA_DATOS_TEXTO, FUENTE_OFICIAL, RESUMEN_CATALOGO, RUTA_INSTITUCIONES } from '../../data/catalogo';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+
+const carreras = RESUMEN_CATALOGO.ofertasActivas.toLocaleString('es-PY');
+const instituciones = RESUMEN_CATALOGO.instituciones.toLocaleString('es-PY');
+const descripcion = 'Elige Tu Futuro Paraguay es una plataforma gratuita de orientación vocacional para estudiantes de Paraguay. Es la versión paraguaya de EligeTuFuturo.cl (Chile): comparten la marca, pero son sitios distintos para mercados distintos.';
+
+const PREGUNTAS = [
+  {
+    pregunta: '¿Qué es Elige Tu Futuro Paraguay?',
+    respuesta: `Es una plataforma gratuita de orientación vocacional para estudiantes de Paraguay. Tiene un test vocacional, un buscador de carreras habilitadas por el CONES y/o la ANEAES y un catálogo de ${instituciones} universidades e institutos del país.`,
+  },
+  {
+    pregunta: '¿Elige Tu Futuro Paraguay es lo mismo que EligeTuFuturo.cl?',
+    respuesta: 'No. Elige Tu Futuro Paraguay es la versión paraguaya de la plataforma chilena EligeTuFuturo.cl. Comparten la marca y la idea, pero son sitios distintos: EligeTuFuturo.cl es para estudiantes de Chile y eligetufuturo.com.py es para estudiantes de Paraguay, con carreras, instituciones y datos oficiales paraguayos.',
+  },
+  {
+    pregunta: '¿De dónde salen los datos de carreras e instituciones?',
+    respuesta: `Del ${FUENTE_OFICIAL}, con datos al ${FECHA_DATOS_TEXTO}. Incluye ${carreras} carreras activas, todas habilitadas por el CONES y/o la ANEAES.`,
+  },
+  {
+    pregunta: '¿Elige Tu Futuro Paraguay tiene costo?',
+    respuesta: 'No, es gratis para los estudiantes. Las instituciones pueden pagar por visibilidad, y esos espacios se muestran con la etiqueta «Patrocinado», pero eso no cambia los resultados del test vocacional ni el semáforo de habilitación.',
+  },
+];
+---
+<Base titulo="Quiénes somos" descripcion={descripcion}>
+  <DatosEstructurados slot="head" nodos={[...organizacionYSitio(Astro.site!), paginaNosotros(Astro.site!, Astro.url.pathname, descripcion), preguntasFrecuentes(PREGUNTAS)]} />
+  <PortadaSeccion
+    etiqueta="Quiénes somos"
+    titulo="Elige Tu Futuro Paraguay"
+    bajada="Una plataforma gratuita para que estudiantes de Paraguay descubran qué les apasiona y elijan dónde estudiar con información oficial."
+    boton={{ texto: 'Hacé el test vocacional', href: RUTAS.test }}
+  />
+  <div class="mx-auto max-w-3xl px-5 pt-10">
+    <div class="prosa">
+      <h2>Qué es Elige Tu Futuro Paraguay</h2>
+      <p><strong>Elige Tu Futuro Paraguay</strong> (eligetufuturo.com.py) es una plataforma gratuita de orientación vocacional pensada para estudiantes de Paraguay. Reúne en un solo lugar:</p>
+      <ul>
+        <li>Un <a href={RUTAS.test} class="font-bold text-azul underline">test vocacional</a> gratuito basado en el modelo RIASEC.</li>
+        <li>Un <a href={RUTAS.buscador} class="font-bold text-azul underline">buscador de carreras</a> con {carreras} carreras activas, todas habilitadas por el CONES y/o la ANEAES.</li>
+        <li>Un <a href={RUTA_INSTITUCIONES} class="font-bold text-azul underline">catálogo de {instituciones} universidades e institutos</a> de todo el país.</li>
+        <li>Información sobre <a href={RUTAS_CONTENIDO.admision} class="font-bold text-azul underline">admisión</a>, <a href={RUTAS_CONTENIDO.becas} class="font-bold text-azul underline">becas y Arancel Cero</a> y <a href={RUTAS_CONTENIDO.mercado} class="font-bold text-azul underline">mercado laboral</a>.</li>
+      </ul>
+
+      <h2>Nuestra relación con EligeTuFuturo.cl</h2>
+      <p>Elige Tu Futuro Paraguay es la <strong>versión paraguaya</strong> de la plataforma chilena <a href={SITIO_CHILE} class="font-bold text-azul underline" target="_blank" rel="noopener">EligeTuFuturo.cl</a>. Somos parte de la misma red y compartimos la marca y la idea, pero somos <strong>sitios distintos para mercados distintos</strong>:</p>
+      <ul>
+        <li><strong>EligeTuFuturo.cl</strong> es para estudiantes de Chile, con carreras e instituciones chilenas.</li>
+        <li><strong>Elige Tu Futuro Paraguay</strong> es para estudiantes de Paraguay, con carreras, instituciones y datos oficiales paraguayos.</li>
+      </ul>
+      <p>Si estudiás en Paraguay, este es tu sitio.</p>
+
+      <h2>De dónde salen nuestros datos</h2>
+      <p>Las carreras e instituciones salen del {FUENTE_OFICIAL}, con datos al {FECHA_DATOS_TEXTO}. El <strong>CONES</strong> (Consejo Nacional de Educación Superior) habilita las carreras y lleva el registro oficial; la <strong>ANEAES</strong> (Agencia Nacional de Evaluación y Acreditación de la Educación Superior) evalúa y acredita su calidad. Por eso cada carrera muestra un semáforo: verde si está habilitada.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      {PREGUNTAS.map((p) => (<><h3>{p.pregunta}</h3><p>{p.respuesta}</p></>))}
+
+      <p>¿Encontraste un dato que hay que corregir? <a href={RUTAS_CONTENIDO.contacto} class="font-bold text-azul underline">Escribinos</a>.</p>
+    </div>
+  </div>
+</Base>

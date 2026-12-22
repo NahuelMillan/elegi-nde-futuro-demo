@@ -5,7 +5,7 @@ import { NOTICIAS, RUTAS_CONTENIDO } from '../data/contenido';
 
 const PAGINAS_FIJAS = [
   '/', '/herramientas/test-vocacional/', '/herramientas/buscador/', '/instituciones/', '/admision/', '/becas/',
-  '/mercado-laboral/', '/eventos/', '/noticias/', '/contacto/', '/solicitar-informacion/', '/privacidad/', '/terminos/',
+  '/mercado-laboral/', '/eventos/', '/noticias/', '/contacto/', '/solicitar-informacion/', '/nosotros/', '/privacidad/', '/terminos/',
 ];
 
 export const GET: APIRoute = ({ site }) => {

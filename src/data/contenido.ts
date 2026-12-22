@@ -21,6 +21,7 @@ export const RUTAS_CONTENIDO = {
   publicidad: '/contacto/?tipo=publicidad',
   privacidad: '/privacidad/',
   terminos: '/terminos/',
+  nosotros: '/nosotros/',
   solicitar: (slugInstitucion?: string) => `/solicitar-informacion/${slugInstitucion ? `?institucion=${slugInstitucion}` : ''}`,
 } as const;
 

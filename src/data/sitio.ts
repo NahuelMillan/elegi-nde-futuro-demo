@@ -70,6 +70,7 @@ export const COLUMNAS_PIE: { titulo: string; enlaces: EnlaceSitio[] }[] = [
   {
     titulo: 'Información',
     enlaces: [
+      { texto: 'Quiénes somos', href: RUTAS_CONTENIDO.nosotros },
       { texto: 'Contacto', href: RUTAS_CONTENIDO.contacto },
       { texto: 'Preguntas frecuentes', href: '/#preguntas' },
       { texto: 'Política de privacidad', href: RUTAS_CONTENIDO.privacidad },

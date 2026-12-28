@@ -1,0 +1,107 @@
+---
+// Guía principal "¿Qué estudiar en Paraguay?": responde la búsqueda general y reparte a las páginas de carrera,
+// ciudad, área y a distancia. Junta en un solo lugar lo que el CONES, la ANEAES y el MEC tienen en sitios separados.
+import Base from '../../layouts/Base.astro';
+import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
+import DatosEstructurados from '../../components/DatosEstructurados.astro';
+import FormularioLead from '../../components/FormularioLead.astro';
+import { preguntasFrecuentes } from '../../data/seo';
+import { FECHA_DATOS_TEXTO, FUENTE_OFICIAL, INSTITUCIONES, RESUMEN_CATALOGO, RUTA_INSTITUCIONES } from '../../data/catalogo';
+import { AREAS_SEO, CARRERAS_SEO, CIUDADES_SEO, FILAS_DISTANCIA, RUTAS_ESTUDIAR, SLUG_PRIORITARIA } from '../../data/estudiar';
+import { RUTAS } from '../../data/carreras';
+import { RUTAS_CONTENIDO } from '../../data/contenido';
+
+const carreras = RESUMEN_CATALOGO.ofertasActivas.toLocaleString('es-PY');
+const instituciones = RESUMEN_CATALOGO.instituciones.toLocaleString('es-PY');
+const titulo = '¿Qué estudiar en Paraguay? Guía para elegir carrera';
+const descripcion = `Guía para elegir qué y dónde estudiar en Paraguay: test vocacional gratis, ${carreras} carreras habilitadas por el CONES y/o la ANEAES, universidades por ciudad, carreras a distancia y becas.`;
+const preguntas = [
+  {
+    pregunta: '¿Dónde puedo ver qué estudiar en Paraguay?',
+    respuesta: `En Elige Tu Futuro Paraguay (eligetufuturo.com.py) podés ver en un solo lugar las ${carreras} carreras habilitadas por el CONES y/o la ANEAES en ${instituciones} universidades e institutos, buscarlas por carrera, ciudad o modalidad, hacer un test vocacional gratis y pedir información a las instituciones.`,
+  },
+  {
+    pregunta: '¿Cómo elijo qué carrera estudiar?',
+    respuesta: 'Empezá por el test vocacional gratuito para conocer tus intereses. Después compará las carreras que te recomienda: dónde se dictan, en qué modalidad, qué título entregan y si están habilitadas. Por último, pedí información a las instituciones sobre requisitos, costos y becas.',
+  },
+  {
+    pregunta: '¿Cómo sé si una carrera está habilitada en Paraguay?',
+    respuesta: 'El CONES (Consejo Nacional de Educación Superior) habilita las carreras y lleva el registro oficial; la ANEAES evalúa y acredita su calidad. Todas las carreras que muestra Elige Tu Futuro Paraguay salen de ese registro oficial y están habilitadas.',
+  },
+  {
+    pregunta: '¿Puedo estudiar a distancia en Paraguay?',
+    respuesta: `Sí. Hay ${FILAS_DISTANCIA.length.toLocaleString('es-PY')} carreras universitarias, tecnicaturas y profesorados habilitados en modalidad a distancia, virtual o semipresencial.`,
+  },
+  {
+    pregunta: '¿Hay becas o carreras gratis en Paraguay?',
+    respuesta: 'Sí. El programa Arancel Cero cubre el arancel en universidades públicas para quienes cumplen los requisitos, y hay becas de instituciones y del Estado. En la sección de becas de Elige Tu Futuro Paraguay están explicadas.',
+  },
+];
+// La institución prioritaria primero en el formulario; después, por nombre.
+const paraFormulario = [...INSTITUCIONES].sort((a, b) =>
+  (b.slug === SLUG_PRIORITARIA ? 1 : 0) - (a.slug === SLUG_PRIORITARIA ? 1 : 0) || a.nombre.localeCompare(b.nombre, 'es'));
+const pasos = [
+  { n: 1, titulo: 'Conocé tus intereses', texto: 'Hacé el test vocacional gratis. En pocos minutos ves tu perfil y carreras que encajan con vos.', enlace: { texto: 'Hacer el test', href: RUTAS.test } },
+  { n: 2, titulo: 'Explorá carreras', texto: 'Mirá dónde se dicta cada carrera, en qué ciudad y modalidad, y qué título entrega.', enlace: { texto: 'Ver carreras', href: '#carreras' } },
+  { n: 3, titulo: 'Verificá que esté habilitada', texto: 'Todas nuestras carreras salen del registro oficial del CONES y/o la ANEAES. Si no figura, pedí la resolución.', enlace: { texto: 'Qué es el semáforo', href: '/#semaforo' } },
+  { n: 4, titulo: 'Pedí información', texto: 'Dejá tus datos y te contactamos con requisitos, costos y becas. Gratis y sin compromiso.', enlace: { texto: 'Pedir información', href: '#pedir-info' } },
+];
+const chip = 'etiqueta-nivel hover:text-azul';
+const subtitulo = 'scroll-mt-28 font-display text-2xl font-black uppercase italic tracking-tight text-tinta sm:text-3xl';
+---
+<Base titulo={titulo} descripcion={descripcion}>
+  <DatosEstructurados slot="head" nodos={[preguntasFrecuentes(preguntas)]} />
+  <PortadaSeccion
+    etiqueta="Guía 2027"
+    titulo="¿Qué estudiar en Paraguay?"
+    bajada={`Todo en un solo lugar: test vocacional gratis, ${carreras} carreras habilitadas, universidades por ciudad, carreras a distancia y becas.`}
+    boton={{ texto: 'Pedí información gratis', href: '#pedir-info' }}
+  />
+
+  <div class="mx-auto max-w-5xl px-5 pt-10">
+    <p class="text-lg leading-relaxed text-tinta">Elegir carrera es más fácil con la información junta. Acá tenés las <strong>{carreras} carreras habilitadas</strong> de <strong>{instituciones} universidades e institutos</strong> de Paraguay, con datos del {FUENTE_OFICIAL} al {FECHA_DATOS_TEXTO}, ordenadas por carrera, ciudad, área y modalidad.</p>
+
+    <ol class="mt-8 grid gap-3 sm:grid-cols-2">
+      {pasos.map((p) => (
+        <li class="tarjeta">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-rosa">Paso {p.n}</p>
+          <h2 class="mt-1 text-lg font-extrabold text-tinta">{p.titulo}</h2>
+          <p class="mt-1 text-sm text-gris">{p.texto}</p>
+          <a href={p.enlace.href} class="mt-3 inline-block text-sm font-extrabold text-azul underline">{p.enlace.texto} →</a>
+        </li>
+      ))}
+    </ol>
+
+    <h2 id="carreras" class:list={[subtitulo, 'mt-14']}>Carreras: dónde estudiar cada una</h2>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {CARRERAS_SEO.map((p) => <li><a href={RUTAS_ESTUDIAR.carrera(p.slug)} class={chip}>{p.nombre}</a></li>)}
+    </ul>
+    <p class="mt-3 text-sm text-gris">¿No está la tuya? Buscala entre todas en el <a href={RUTAS.buscador} class="font-bold text-azul underline">buscador de carreras</a>.</p>
+
+    <h2 id="ciudades" class:list={[subtitulo, 'mt-14']}>Universidades e institutos por ciudad</h2>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {CIUDADES_SEO.map((p) => <li><a href={RUTAS_ESTUDIAR.ciudad(p.slug)} class={chip}>{p.nombre}</a></li>)}
+    </ul>
+    <p class="mt-3 text-sm text-gris">También podés ver el <a href={RUTA_INSTITUCIONES} class="font-bold text-azul underline">listado completo de instituciones</a>.</p>
+
+    <h2 id="areas" class:list={[subtitulo, 'mt-14']}>Carreras por área</h2>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {AREAS_SEO.map((p) => <li><a href={RUTAS_ESTUDIAR.area(p.slug)} class={chip}>{p.nombre.replace(/ \(TIC\)$/, '')}</a></li>)}
+    </ul>
+
+    <h2 class:list={[subtitulo, 'mt-14']}>Estudiar a distancia o trabajando</h2>
+    <p class="mt-3 text-tinta">Hay {FILAS_DISTANCIA.length.toLocaleString('es-PY')} carreras habilitadas a distancia, virtuales o semipresenciales. <a href={RUTAS_ESTUDIAR.distancia} class="font-bold text-azul underline">Ver carreras a distancia</a>.</p>
+
+    <h2 class:list={[subtitulo, 'mt-14']}>Becas y Arancel Cero</h2>
+    <p class="mt-3 text-tinta">Si te preocupa el costo, mirá las <a href={RUTAS_CONTENIDO.becas} class="font-bold text-azul underline">becas y el programa Arancel Cero</a>, y los <a href={RUTAS_CONTENIDO.admision} class="font-bold text-azul underline">pasos para inscribirte</a>.</p>
+  </div>
+
+  <FormularioLead instituciones={paraFormulario} />
+
+  <div class="mx-auto max-w-3xl px-5 pt-14">
+    <div class="prosa">
+      <h2>Preguntas frecuentes</h2>
+      {preguntas.map((p) => <><h3>{p.pregunta}</h3><p>{p.respuesta}</p></>)}
+    </div>
+  </div>
+</Base>

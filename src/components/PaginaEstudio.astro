@@ -1,0 +1,118 @@
+---
+// Plantilla de las páginas para captar búsquedas (carrera, ciudad, área, a distancia): instituciones que la dictan,
+// botón de lead en cada una, formulario, preguntas frecuentes y datos estructurados.
+import Base from '../layouts/Base.astro';
+import PortadaSeccion from './contenido/PortadaSeccion.astro';
+import DatosEstructurados from './DatosEstructurados.astro';
+import FormularioLead from './FormularioLead.astro';
+import { migas, preguntasFrecuentes } from '../data/seo';
+import { FUENTE_CATALOGO, nombreDepartamento, rutaInstitucion } from '../data/catalogo';
+import { NOMBRE_NIVEL_CORTO, RUTAS_ESTUDIAR, masFrecuentes, resumenDe, type Fila } from '../data/estudiar';
+import { conTildes } from '../data/textos';
+
+interface Props {
+  /** Título para Google (pestaña). */
+  titulo: string;
+  descripcion: string;
+  etiqueta: string;
+  h1: string;
+  bajada: string;
+  intro: string;
+  filas: Fila[];
+  preguntas: { pregunta: string; respuesta: string }[];
+  /** Paso de la miga entre la guía y esta página. */
+  seccion?: { nombre: string; ruta: string };
+  /** Carrera escrita de antemano en el formulario. */
+  carrera?: string;
+  /** En páginas de ciudad o área se muestran las carreras de cada institución; en las de carrera, la ciudad. */
+  mostrarCarreras?: boolean;
+  relacionados?: { titulo: string; enlaces: { texto: string; href: string }[] }[];
+}
+const { titulo, descripcion, etiqueta, h1, bajada, intro, filas, preguntas, seccion, carrera, mostrarCarreras = false, relacionados = [] } = Astro.props;
+const r = resumenDe(filas);
+const sitio = Astro.site!;
+const pasos = [{ nombre: 'Qué estudiar', ruta: RUTAS_ESTUDIAR.guia }, ...(seccion ? [seccion] : []), { nombre: h1, ruta: Astro.url.pathname }];
+const listaInstituciones = {
+  '@type': 'ItemList',
+  name: h1,
+  numberOfItems: r.instituciones,
+  itemListElement: r.grupos.slice(0, 100).map((g, n) => ({
+    '@type': 'ListItem', position: n + 1, name: g.institucion.nombre, url: new URL(rutaInstitucion(g.institucion.slug), sitio).href,
+  })),
+};
+const cifras = [
+  { valor: r.instituciones, texto: r.instituciones === 1 ? 'Institución' : 'Instituciones' },
+  { valor: r.carreras, texto: r.carreras === 1 ? 'Carrera habilitada' : 'Carreras habilitadas' },
+  r.ciudades.length > 1
+    ? { valor: r.ciudades.length, texto: 'Ciudades' }
+    : { valor: r.modalidades.length, texto: r.modalidades.length === 1 ? 'Modalidad' : 'Modalidades' },
+  { valor: r.distancia, texto: 'A distancia o semipresencial' },
+];
+---
+<Base titulo={titulo} descripcion={descripcion}>
+  <DatosEstructurados slot="head" nodos={[
+    // Base.astro ya arma las migas de las páginas de primer nivel (/carreras-a-distancia/).
+    ...(Astro.url.pathname.split('/').filter(Boolean).length > 1 ? [migas(sitio, pasos)] : []),
+    listaInstituciones, preguntasFrecuentes(preguntas),
+  ]} />
+  <PortadaSeccion etiqueta={etiqueta} titulo={h1} bajada={bajada} boton={{ texto: 'Pedí información gratis', href: '#pedir-info' }} />
+
+  <div class="mx-auto max-w-5xl px-5 pt-10">
+    <nav aria-label="Migas de pan" class="text-xs font-semibold text-gris">
+      <a href="/" class="hover:text-azul">Inicio</a> <span aria-hidden="true">›</span>
+      {pasos.slice(0, -1).map((p) => <><a href={p.ruta} class="hover:text-azul">{p.nombre}</a> <span aria-hidden="true">›</span> </>)}
+      <span aria-current="page">{h1}</span>
+    </nav>
+    <p class="mt-6 text-lg leading-relaxed text-tinta">{intro}</p>
+    <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {cifras.map((c) => <div class="catalogo-cifra"><strong>{c.valor.toLocaleString('es-PY')}</strong><span>{c.texto}</span></div>)}
+    </div>
+
+    <h2 class="mt-12 font-display text-2xl font-black uppercase italic tracking-tight text-tinta sm:text-3xl">Dónde estudiar</h2>
+    <ul class="mt-5 grid gap-3">
+      {r.grupos.map((g) => {
+        const ciudades = masFrecuentes(g.ofertas.map((o) => o.distrito.trim()), 3);
+        const modalidades = masFrecuentes(g.ofertas.map((o) => o.modalidad));
+        const niveles = masFrecuentes(g.ofertas.map((o) => o.nivel)).map((n) => NOMBRE_NIVEL_CORTO[n] ?? n);
+        const nombres = masFrecuentes(g.ofertas.map((o) => conTildes(o.carrera.trim())));
+        return (
+          <li class="oferta">
+            <div class="min-w-0">
+              <a href={rutaInstitucion(g.institucion.slug)} class="font-extrabold leading-snug text-tinta hover:text-azul">{g.institucion.nombre}</a>
+              <p class="mt-1 text-sm text-gris">
+                {g.institucion.tipo}{g.institucion.gestion && ` · ${g.institucion.gestion}`} · {ciudades.join(', ') || g.institucion.departamentos.map(nombreDepartamento).join(', ')}
+              </p>
+              {mostrarCarreras && (
+                <p class="mt-1 text-sm text-tinta/80">{nombres.slice(0, 4).join(' · ')}{nombres.length > 4 && ` · y ${nombres.length - 4} más`}</p>
+              )}
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                <span class="semaforo verde">Habilitada</span>
+                {niveles.map((n) => <span class="etiqueta-nivel">{n}</span>)}
+                {modalidades.map((m) => <span class="etiqueta-nivel">{m}</span>)}
+              </div>
+            </div>
+            <a href="#pedir-info" data-pedir={g.institucion.id} data-carrera={carrera} class="boton-tarjeta shrink-0">Pedir información</a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="mt-6 text-xs text-gris">{FUENTE_CATALOGO} Todas las carreras de esta lista están habilitadas por el CONES y/o la ANEAES.</p>
+  </div>
+
+  <FormularioLead instituciones={r.grupos.map((g) => g.institucion)} carrera={carrera} />
+
+  <div class="mx-auto max-w-3xl px-5 pt-14">
+    <div class="prosa">
+      <h2>Preguntas frecuentes</h2>
+      {preguntas.map((p) => <><h3>{p.pregunta}</h3><p>{p.respuesta}</p></>)}
+    </div>
+    {relacionados.map((bloque) => (
+      <section class="mt-10">
+        <h2 class="font-display text-xl font-black uppercase italic tracking-tight text-tinta">{bloque.titulo}</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {bloque.enlaces.map((e) => <li><a href={e.href} class="etiqueta-nivel hover:text-azul">{e.texto}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

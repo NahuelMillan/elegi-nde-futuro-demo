@@ -1,0 +1,55 @@
+---
+// "Carreras de <área> en Paraguay": una página por área de estudio.
+import PaginaEstudio from '../../components/PaginaEstudio.astro';
+import { AREAS_SEO, RUTAS_ESTUDIAR, enumerar, resumenDe, rutaCarrera, type PaginaEstudio as Pagina } from '../../data/estudiar';
+import { RUTAS } from '../../data/carreras';
+
+export function getStaticPaths() {
+  return AREAS_SEO.map((pagina) => ({ params: { slug: pagina.slug }, props: { pagina } }));
+}
+interface Props { pagina: Pagina }
+const { pagina } = Astro.props;
+const area = pagina.nombre.replace(/ \(TIC\)$/, '');
+const r = resumenDe(pagina.filas);
+const carreras = r.nombresCarrera.slice(0, 10);
+const plural = (n: number, uno: string, varios: string) => `${n.toLocaleString('es-PY')} ${n === 1 ? uno : varios}`;
+
+const preguntas = [
+  {
+    pregunta: `¿Qué carreras de ${area} hay en Paraguay?`,
+    respuesta: `Hay ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')} del área ${area} en Paraguay. Las que más se ofrecen son ${enumerar(carreras.slice(0, 6))}.`,
+  },
+  {
+    pregunta: `¿Dónde estudiar carreras de ${area} en Paraguay?`,
+    respuesta: `Se dictan en ${plural(r.instituciones, 'institución', 'instituciones')}, sobre todo en ${enumerar(r.ciudades.slice(0, 5))}. Algunas opciones son ${enumerar(r.grupos.slice(0, 3).map((g) => g.institucion.nombre))}.`,
+  },
+  {
+    pregunta: `¿Hay carreras de ${area} a distancia?`,
+    respuesta: r.distancia > 0
+      ? `Sí, hay ${plural(r.distancia, 'opción', 'opciones')} a distancia, virtual o semipresencial.`
+      : `Según el registro oficial, por ahora las carreras de esta área son presenciales.`,
+  },
+  {
+    pregunta: `¿Cómo sé si una carrera de ${area} me conviene?`,
+    respuesta: `Hacé el test vocacional gratuito de Elige Tu Futuro Paraguay: te muestra tu perfil y te recomienda carreras reales del registro oficial. Después podés pedir información a las instituciones desde esta página.`,
+  },
+];
+const enlacesCarreras = carreras.map((x) => ({ texto: x, href: rutaCarrera(x) })).filter((e): e is { texto: string; href: string } => !!e.href);
+---
+<PaginaEstudio
+  titulo={`Carreras de ${area} en Paraguay: dónde estudiar`}
+  descripcion={`${plural(r.carreras, 'carrera', 'carreras')} de ${area} habilitadas en Paraguay, en ${plural(r.instituciones, 'institución', 'instituciones')}. Compará opciones y pedí información gratis.`}
+  etiqueta="Áreas de estudio"
+  h1={`Carreras de ${area}`}
+  bajada={`Carreras habilitadas del área ${area} en todo Paraguay. Compará instituciones y pedí información gratis.`}
+  intro={`En Paraguay hay ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')} del área ${area}, en ${plural(r.instituciones, 'institución', 'instituciones')} de ${plural(r.departamentos.length, 'departamento', 'departamentos')}. Entre las más elegidas están ${enumerar(carreras.slice(0, 4))}.`}
+  filas={pagina.filas}
+  preguntas={preguntas}
+  seccion={{ nombre: 'Áreas', ruta: RUTAS_ESTUDIAR.guia + '#areas' }}
+  mostrarCarreras
+  relacionados={[
+    { titulo: `Carreras de ${area}`, enlaces: enlacesCarreras },
+    { titulo: 'Otras áreas', enlaces: AREAS_SEO.filter((p) => p.slug !== pagina.slug).map((p) => ({ texto: p.nombre.replace(/ \(TIC\)$/, ''), href: RUTAS_ESTUDIAR.area(p.slug) })) },
+    { titulo: '¿No sabés qué elegir?', enlaces: [{ texto: 'Hacé el test vocacional gratis', href: RUTAS.test }] },
+  ]}
+/>

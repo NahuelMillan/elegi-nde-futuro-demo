@@ -1,0 +1,62 @@
+---
+// "Dónde estudiar <carrera> en Paraguay": una página por carrera con 5 o más ofertas habilitadas.
+import PaginaEstudio from '../../components/PaginaEstudio.astro';
+import { CARRERAS_SEO, CIUDADES_SEO, NOMBRE_NIVEL_CORTO, RUTAS_ESTUDIAR, enumerar, resumenDe, slugDe, type PaginaEstudio as Pagina } from '../../data/estudiar';
+import { RUTAS } from '../../data/carreras';
+
+export function getStaticPaths() {
+  return CARRERAS_SEO.map((pagina) => ({ params: { slug: pagina.slug }, props: { pagina } }));
+}
+interface Props { pagina: Pagina }
+const { pagina } = Astro.props;
+const c = pagina.nombre;
+const r = resumenDe(pagina.filas);
+const ciudades = r.ciudades.slice(0, 5);
+const niveles = r.niveles.map((n) => NOMBRE_NIVEL_CORTO[n] ?? n);
+const top = r.grupos.slice(0, 3).map((g) => g.institucion.nombre);
+const plural = (n: number, uno: string, varios: string) => `${n.toLocaleString('es-PY')} ${n === 1 ? uno : varios}`;
+
+const preguntas = [
+  {
+    pregunta: `¿Dónde puedo estudiar ${c} en Paraguay?`,
+    respuesta: `${c} se dicta en ${plural(r.instituciones, 'institución habilitada', 'instituciones habilitadas')} por el CONES y/o la ANEAES, en ciudades como ${enumerar(ciudades)}. Algunas opciones son ${enumerar(top)}. En Elige Tu Futuro Paraguay podés ver todas y pedir información gratis.`,
+  },
+  {
+    pregunta: `¿Se puede estudiar ${c} a distancia o de forma virtual?`,
+    respuesta: r.distancia > 0
+      ? `Sí. Hay ${plural(r.distancia, 'opción', 'opciones')} de ${c} en modalidad a distancia, virtual o semipresencial. Las modalidades disponibles son: ${enumerar(r.modalidades)}.`
+      : `Según el registro oficial, por ahora ${c} se dicta en modalidad ${enumerar(r.modalidades).toLowerCase()}. No figuran opciones a distancia.`,
+  },
+  {
+    pregunta: `¿${c} es una carrera universitaria o una tecnicatura?`,
+    respuesta: `En Paraguay, ${c} se ofrece como ${enumerar(niveles)}. Revisá en cada institución el título que entrega y la duración.`,
+  },
+  {
+    pregunta: `¿Cómo sé si la carrera de ${c} está habilitada?`,
+    respuesta: `Todas las opciones de esta página figuran en el registro oficial de carreras habilitadas por el CONES y/o la ANEAES. Si una institución te ofrece ${c} y no aparece en el registro, pedile la resolución de habilitación antes de inscribirte.`,
+  },
+  {
+    pregunta: `¿Cómo pido información para estudiar ${c}?`,
+    respuesta: `Completá el formulario de esta página con tus datos y la institución que te interesa. Es gratis y te contactamos con información sobre requisitos de ingreso, costos y becas.`,
+  },
+];
+const otras = CARRERAS_SEO.filter((p) => p.slug !== pagina.slug).slice(0, 24);
+const ciudadesConPagina = new Set(CIUDADES_SEO.map((p) => p.nombre));
+---
+<PaginaEstudio
+  titulo={`Dónde estudiar ${c} en Paraguay: ${r.instituciones} ${r.instituciones === 1 ? 'opción' : 'opciones'}`}
+  descripcion={`${c} en Paraguay: ${plural(r.instituciones, 'institución habilitada', 'instituciones habilitadas')} en ${enumerar(ciudades.slice(0, 3))}. Modalidades, títulos y cómo pedir información gratis.`}
+  etiqueta="Dónde estudiar"
+  h1={`${c} en Paraguay`}
+  bajada={`Todas las universidades e institutos habilitados donde podés estudiar ${c}. Compará y pedí información gratis.`}
+  intro={`${c} se puede estudiar en ${plural(r.instituciones, 'institución', 'instituciones')} de Paraguay, con ${plural(r.carreras, 'opción habilitada', 'opciones habilitadas')} por el CONES y/o la ANEAES en ${enumerar(ciudades)}. Elegí la que te quede mejor y pedí información sin compromiso.`}
+  filas={pagina.filas}
+  preguntas={preguntas}
+  seccion={{ nombre: 'Carreras', ruta: RUTAS_ESTUDIAR.guia + '#carreras' }}
+  carrera={c}
+  relacionados={[
+    { titulo: `Estudiar ${c} por ciudad`, enlaces: ciudades.filter((x) => ciudadesConPagina.has(x)).map((x) => ({ texto: x, href: RUTAS_ESTUDIAR.ciudad(slugDe(x)) })) },
+    { titulo: 'Otras carreras', enlaces: otras.map((p) => ({ texto: p.nombre, href: RUTAS_ESTUDIAR.carrera(p.slug) })) },
+    { titulo: '¿No sabés qué elegir?', enlaces: [{ texto: 'Hacé el test vocacional gratis', href: RUTAS.test }, { texto: 'Carreras a distancia', href: RUTAS_ESTUDIAR.distancia }] },
+  ]}
+/>

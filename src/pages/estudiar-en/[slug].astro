@@ -1,0 +1,60 @@
+---
+// "Universidades y carreras en <ciudad>": una página por ciudad con oferta suficiente.
+import PaginaEstudio from '../../components/PaginaEstudio.astro';
+import { CARRERAS_SEO, CIUDADES_SEO, RUTAS_ESTUDIAR, enumerar, resumenDe, rutaCarrera, type PaginaEstudio as Pagina } from '../../data/estudiar';
+import { RUTAS } from '../../data/carreras';
+
+export function getStaticPaths() {
+  return CIUDADES_SEO.map((pagina) => ({ params: { slug: pagina.slug }, props: { pagina } }));
+}
+interface Props { pagina: Pagina }
+const { pagina } = Astro.props;
+const ciudad = pagina.nombre;
+const r = resumenDe(pagina.filas);
+const departamento = r.departamentos[0];
+const universidades = r.grupos.filter((g) => /^universidad/i.test(g.institucion.tipo)).map((g) => g.institucion.nombre);
+const carreras = r.nombresCarrera.slice(0, 8);
+const plural = (n: number, uno: string, varios: string) => `${n.toLocaleString('es-PY')} ${n === 1 ? uno : varios}`;
+
+const preguntas = [
+  {
+    pregunta: `¿Qué universidades hay en ${ciudad}?`,
+    respuesta: universidades.length
+      ? `En ${ciudad} (${departamento}) hay ${plural(universidades.length, 'universidad', 'universidades')} con carreras habilitadas, entre ellas ${enumerar(universidades.slice(0, 5))}. En total son ${plural(r.instituciones, 'institución', 'instituciones')} de educación superior, contando institutos.`
+      : `En ${ciudad} (${departamento}) hay ${plural(r.instituciones, 'institución', 'instituciones')} de educación superior con carreras habilitadas, como ${enumerar(r.grupos.slice(0, 5).map((g) => g.institucion.nombre))}.`,
+  },
+  {
+    pregunta: `¿Qué carreras se pueden estudiar en ${ciudad}?`,
+    respuesta: `En ${ciudad} hay ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')}. Algunas de las que más se ofrecen son ${enumerar(carreras)}.`,
+  },
+  {
+    pregunta: `¿Hay carreras a distancia o semipresenciales en ${ciudad}?`,
+    respuesta: r.distancia > 0
+      ? `Sí, hay ${plural(r.distancia, 'opción', 'opciones')} a distancia, virtual o semipresencial con sede en ${ciudad}.`
+      : `Según el registro oficial, las carreras con sede en ${ciudad} son presenciales. Si buscás estudiar a distancia, mirá las carreras a distancia de todo el país.`,
+  },
+  {
+    pregunta: `¿Cómo pido información para estudiar en ${ciudad}?`,
+    respuesta: `Completá el formulario de esta página y elegí la institución que te interesa. Es gratis y te contactamos con información sobre carreras, requisitos y costos.`,
+  },
+];
+const otrasCiudades = CIUDADES_SEO.filter((p) => p.slug !== pagina.slug);
+const enlacesCarreras = carreras.map((x) => ({ texto: x, href: rutaCarrera(x) })).filter((e): e is { texto: string; href: string } => !!e.href);
+---
+<PaginaEstudio
+  titulo={`Universidades y carreras en ${ciudad}: ${r.instituciones} instituciones`}
+  descripcion={`Dónde estudiar en ${ciudad}, ${departamento}: ${plural(r.instituciones, 'universidad o instituto', 'universidades e institutos')} y ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')}. Pedí información gratis.`}
+  etiqueta={`Estudiar en ${departamento}`}
+  h1={`Estudiar en ${ciudad}`}
+  bajada={`Universidades, institutos y carreras habilitadas en ${ciudad}. Compará opciones y pedí información gratis.`}
+  intro={`En ${ciudad} (${departamento}) podés estudiar en ${plural(r.instituciones, 'institución', 'instituciones')} de educación superior, con ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')} por el CONES y/o la ANEAES: carreras universitarias, tecnicaturas y profesorados.`}
+  filas={pagina.filas}
+  preguntas={preguntas}
+  seccion={{ nombre: 'Ciudades', ruta: RUTAS_ESTUDIAR.guia + '#ciudades' }}
+  mostrarCarreras
+  relacionados={[
+    { titulo: `Carreras populares en ${ciudad}`, enlaces: enlacesCarreras },
+    { titulo: 'Otras ciudades', enlaces: otrasCiudades.map((p) => ({ texto: p.nombre, href: RUTAS_ESTUDIAR.ciudad(p.slug) })) },
+    { titulo: '¿No sabés qué elegir?', enlaces: [{ texto: 'Hacé el test vocacional gratis', href: RUTAS.test }] },
+  ]}
+/>

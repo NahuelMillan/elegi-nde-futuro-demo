@@ -2,6 +2,7 @@
 import { RUTAS } from './carreras';
 import { RUTA_INSTITUCIONES } from './catalogo';
 import { RUTAS_CONTENIDO } from './contenido';
+import { RUTAS_ESTUDIAR } from './estudiar';
 
 export interface EnlaceSitio {
   texto: string;
@@ -26,9 +27,11 @@ export const MENU: { titulo: string; activa: PaginaActiva[]; enlaces: Required<E
     titulo: 'Carreras e instituciones',
     activa: ['buscador', 'instituciones'],
     enlaces: [
+      { texto: 'Qué estudiar en Paraguay', href: RUTAS_ESTUDIAR.guia },
       { texto: 'Buscador de carreras', href: RUTAS.buscador },
       { texto: 'Todas las carreras', href: `${RUTAS.buscador}#buscador` },
       { texto: 'Universidades e institutos', href: RUTA_INSTITUCIONES },
+      { texto: 'Carreras a distancia', href: RUTAS_ESTUDIAR.distancia },
     ],
   },
   {
@@ -60,6 +63,7 @@ export const COLUMNAS_PIE: { titulo: string; enlaces: EnlaceSitio[] }[] = [
     titulo: 'Explorá',
     enlaces: [
       { texto: 'Test vocacional', href: RUTAS.test },
+      { texto: 'Qué estudiar en Paraguay', href: RUTAS_ESTUDIAR.guia },
       { texto: 'Carreras', href: RUTAS.buscador },
       { texto: 'Universidades e institutos', href: RUTA_INSTITUCIONES },
       { texto: 'Becas', href: RUTAS_CONTENIDO.becas },

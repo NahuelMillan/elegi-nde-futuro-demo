@@ -1,14 +1,19 @@
 ---
-// Política de privacidad. BORRADOR: debe revisarlo un abogado antes de publicar el sitio real.
+// Política de privacidad oficial de Elige Tu Futuro Paraguay.
+// Marco legal: Ley N° 7593/2025 "De Protección de Datos Personales en la República del Paraguay".
 import Base from '../../layouts/Base.astro';
 import PortadaSeccion from '../../components/contenido/PortadaSeccion.astro';
 import { RUTAS_CONTENIDO } from '../../data/contenido';
+
+const LEY_URL = 'https://www.bacn.gov.py/leyes-paraguayas/12924/ley-n-75932025-de-proteccion-de-datos-personales-en-la-republica-del-paraguay';
 ---
-<Base titulo="Política de privacidad" descripcion="Cómo Elige Tu Futuro Paraguay trata los datos que enviás en sus formularios.">
+<Base titulo="Política de privacidad" descripcion="Política de privacidad oficial de Elige Tu Futuro Paraguay, conforme a la Ley N° 7593/2025 de Protección de Datos Personales.">
   <PortadaSeccion etiqueta="Legal" titulo="Política de privacidad" bajada="Qué datos pedimos, para qué los usamos y qué podés hacer con ellos." />
   <div class="mx-auto max-w-3xl px-5 pt-10">
-    <p class="aviso">Borrador para revisión legal. Este texto todavía no es la política oficial.</p>
+    <p class="text-sm text-gris">Política oficial de Elige Tu Futuro Paraguay · Última actualización: 28 de diciembre de 2026</p>
     <div class="prosa mt-8">
+      <h2>Marco legal</h2>
+      <p>Tratamos tus datos conforme a la <a href={LEY_URL} target="_blank" rel="noopener" class="font-bold text-azul underline">Ley N° 7593/2025 «De Protección de Datos Personales en la República del Paraguay»</a> (texto oficial publicado por la Biblioteca y Archivo Central del Congreso Nacional), promulgada el 27 de noviembre de 2025, y a los artículos 33 (derecho a la intimidad) y 135 (hábeas data) de la Constitución Nacional. La autoridad de control es la Agencia Nacional de Protección de Datos Personales, dependiente del Ministerio de Tecnologías de la Información y Comunicación (MITIC).</p>
       <h2>Qué datos pedimos</h2>
       <p>Para usar el test vocacional y el buscador no te pedimos datos personales. Solo los pedimos cuando completás un formulario: tu nombre, correo, y si querés, teléfono, departamento, situación de estudio y un mensaje.</p>
       <h2>Para qué los usamos</h2>
@@ -16,11 +21,15 @@ import { RUTAS_CONTENIDO } from '../../data/contenido';
         <li>Solicitar información: le pasamos tus datos únicamente a la institución que elegiste, para que te contacte.</li>
         <li>Contacto: para responder tu consulta.</li>
       </ul>
-      <p>No vendemos tus datos ni los usamos para cambiar los resultados del test o del buscador.</p>
+      <p>Solo usamos tus datos con tu consentimiento y para estos fines. No vendemos tus datos ni los usamos para cambiar los resultados del test o del buscador.</p>
       <h2>Menores de 18 años</h2>
-      <p>Si tenés menos de 18 años, solo podés enviar una solicitud de información con el conocimiento y el acuerdo de tu madre, padre o tutor.</p>
+      <p>Si tenés menos de 18 años, solo podés enviar una solicitud de información con el conocimiento y el acuerdo de tu madre, padre o tutor. Los datos de niños, niñas y adolescentes reciben una protección reforzada según la ley.</p>
       <h2>Tus derechos</h2>
-      <p>Podés pedirnos ver, corregir o borrar tus datos, o retirar tu consentimiento, escribiéndonos desde la página de <a href={RUTAS_CONTENIDO.contacto} class="font-bold text-azul underline">contacto</a>.</p>
+      <p>Según la Ley N° 7593/2025, tenés derecho a acceder a tus datos, rectificarlos, pedir que los borremos (cancelación o supresión), oponerte a su uso, pedir su portabilidad y retirar tu consentimiento cuando quieras. Para ejercerlos, escribinos desde la página de <a href={RUTAS_CONTENIDO.contacto} class="font-bold text-azul underline">contacto</a>.</p>
+      <h2>Correos que te enviamos</h2>
+      <p>Cuando pedís información o terminás el test vocacional, te enviamos un correo de confirmación con lo que pediste. Usamos el servicio Resend para enviarlo.</p>
+      <h2>Medición del sitio</h2>
+      <p>Usamos Google Analytics y Microsoft Clarity para saber cómo se usa el sitio (qué páginas se visitan, desde dónde se llega y dónde se hace clic) y así mejorarlo. Estas herramientas usan cookies y datos de navegación, pero no les enviamos tu nombre, correo ni teléfono. Podés bloquear estas cookies desde la configuración de tu navegador.</p>
       <h2>Publicidad</h2>
       <p>Los espacios pagados por instituciones se muestran con la etiqueta «Patrocinado».</p>
     </div>

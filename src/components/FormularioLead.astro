@@ -1,0 +1,88 @@
+---
+// Formulario de lead para cualquier página: guarda en solicitudes_informacion (Supabase) y copia a la planilla/n8n
+// por /api/lead/, igual que /solicitar-informacion/. Los botones [data-pedir="<id>"] de la página eligen la
+// institución y bajan hasta acá.
+import type { Institucion } from '../data/catalogo';
+import { DEPARTAMENTOS_BD, RUTAS_CONTENIDO, SITUACIONES } from '../data/contenido';
+
+interface Props {
+  instituciones: Pick<Institucion, 'id' | 'nombre' | 'slug'>[];
+  /** Carrera que ya viene escrita (páginas de carrera). */
+  carrera?: string;
+  titulo?: string;
+  bajada?: string;
+}
+const {
+  instituciones,
+  carrera = '',
+  titulo = 'Pedí información gratis',
+  bajada = 'Dejanos tus datos y te contactamos con información sobre carreras, requisitos de ingreso, costos y becas. Es gratis y no te compromete a inscribirte.',
+} = Astro.props;
+---
+<section id="pedir-info" class="mx-auto mt-14 max-w-3xl scroll-mt-28 px-5">
+  <div class="rounded-3xl bg-linear-to-br from-marino to-azul p-6 text-white sm:p-8">
+    <p class="text-xs font-extrabold uppercase tracking-widest text-rosa">Gratis · Sin compromiso</p>
+    <h2 class="mt-2 font-display text-3xl font-black uppercase italic leading-tight tracking-tight">{titulo}</h2>
+    <p class="mt-3 text-sm text-white/85">{bajada}</p>
+  </div>
+  <form class="tarjeta -mt-4 grid gap-5" data-tabla="solicitudes_informacion" data-lead data-gracias="¡Listo! Recibimos tu solicitud. Te vamos a escribir a tu correo con la información." novalidate>
+    <label class="campo-form"><span>Institución que te interesa</span>
+      <select name="institucion_codigo" data-numero required data-institucion>
+        {instituciones.map((i, n) => <option value={i.id} data-slug={i.slug} selected={n === 0}>{i.nombre}</option>)}
+      </select>
+    </label>
+    <label class="campo-form"><span>Carrera que te interesa{carrera ? '' : ' (opcional)'}</span><input name="carrera" data-extra maxlength="200" value={carrera} placeholder="Ej.: Enfermería" /></label>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="campo-form"><span>Nombre y apellido</span><input name="nombre" required minlength="2" maxlength="120" autocomplete="name" /></label>
+      <label class="campo-form"><span>Correo</span><input name="email" type="email" required autocomplete="email" /></label>
+      <label class="campo-form"><span>Teléfono o WhatsApp</span><input name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="Ej.: 0981 123 456" /></label>
+      <label class="campo-form"><span>Departamento</span>
+        <select name="departamento_id" data-numero><option value="">Elegí</option>{DEPARTAMENTOS_BD.map((d) => <option value={d.id}>{d.nombre}</option>)}</select>
+      </label>
+    </div>
+    <label class="campo-form"><span>Tu situación</span>
+      <select name="situacion"><option value="">Elegí</option>{SITUACIONES.map((s) => <option value={s.valor}>{s.texto}</option>)}</select>
+    </label>
+    <div class="grid gap-3 rounded-2xl bg-fondo-claro p-4">
+      <label class="casilla"><input type="checkbox" name="es_menor" /> Tengo menos de 18 años</label>
+      <div data-si="es_menor" hidden>
+        <label class="casilla"><input type="checkbox" name="autorizacion_tutor" data-requerido /> Mi madre, padre o tutor sabe que envío este formulario y está de acuerdo.</label>
+      </div>
+      <label class="casilla"><input type="checkbox" name="acepta_contacto" required /> Quiero que me contacten por correo, teléfono o WhatsApp con información para estudiar.</label>
+      <label class="casilla"><input type="checkbox" name="acepta_privacidad" required /> Leí la <a href={RUTAS_CONTENIDO.privacidad} class="font-bold text-azul underline" target="_blank" rel="noopener">política de privacidad</a>.</label>
+    </div>
+    <input type="hidden" name="origen" value="" data-origen />
+    <p data-estado hidden role="status"></p>
+    <button type="submit" class="boton-enviar justify-self-start">Quiero recibir información</button>
+  </form>
+</section>
+
+<script>
+  import { conectarCondicionales, iniciarFormulario } from '../scripts/formularios';
+  const formulario = document.querySelector<HTMLFormElement>('form[data-lead]');
+  if (formulario) {
+    const select = formulario.querySelector<HTMLSelectElement>('[data-institucion]');
+    // ?institucion=<slug> en la dirección elige esa institución.
+    const slug = new URLSearchParams(location.search).get('institucion');
+    const opcion = select && slug ? [...select.options].find((o) => o.dataset.slug === slug) : undefined;
+    if (select && opcion) select.value = opcion.value;
+    formulario.querySelector<HTMLInputElement>('[data-origen]')!.value = location.pathname;
+    // Botones "Pedir información" de cada institución: la eligen y bajan al formulario.
+    document.querySelectorAll<HTMLElement>('[data-pedir]').forEach((boton) => {
+      boton.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (select) select.value = boton.dataset.pedir!;
+        const carrera = boton.dataset.carrera;
+        if (carrera) formulario.querySelector<HTMLInputElement>('[name="carrera"]')!.value = carrera;
+        document.getElementById('pedir-info')?.scrollIntoView({ behavior: 'smooth' });
+        formulario.querySelector<HTMLInputElement>('[name="nombre"]')?.focus({ preventScroll: true });
+      });
+    });
+    conectarCondicionales(formulario);
+    iniciarFormulario(formulario, (fila, f) => {
+      const carrera = f.querySelector<HTMLInputElement>('[name="carrera"]')!.value.trim();
+      if (carrera) fila.mensaje = `Carrera: ${carrera}${fila.mensaje ? `\n${fila.mensaje}` : ''}`;
+      return fila;
+    });
+  }
+</script>

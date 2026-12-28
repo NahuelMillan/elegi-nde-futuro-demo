@@ -4,7 +4,7 @@
 import { FECHA_DATOS, FUENTE_OFICIAL, type Institucion, type Oferta } from './catalogo';
 import { RUTAS } from './carreras';
 import type { Noticia } from './contenido';
-import { conTildes } from './textos';
+import { conTildes, nombreVisible } from './textos';
 
 export const NOMBRE_SITIO = 'Elige Tu Futuro Paraguay';
 const IMAGEN = '/marca/og-imagen.jpg';
@@ -115,7 +115,8 @@ export const institucion = (
     {
       '@type': /universidad/i.test(i.tipo) ? 'CollegeOrUniversity' : 'EducationalOrganization',
       '@id': id,
-      name: i.nombre,
+      name: nombreVisible(i.nombre),
+      ...(nombreVisible(i.nombre) !== i.nombre ? { alternateName: i.nombre } : {}),
       url: url(ruta, sitio),
       ...(sitioOficial ? { sameAs: [sitioOficial] } : {}),
       ...(logo ? { logo: url(logo, sitio) } : {}),

@@ -14,6 +14,7 @@ import { RUTAS } from '../data/carreras';
 import { COLUMNAS_PIE, CONTACTO, LEMA_PIE, MENU, NOMBRE_PIE, type PaginaActiva } from '../data/sitio';
 import { FUENTE_CATALOGO } from '../data/catalogo';
 import DatosEstructurados from '../components/DatosEstructurados.astro';
+import Analitica from '../components/Analitica.astro';
 import { migas } from '../data/seo';
 
 const ICONOS_CONTACTO = {
@@ -51,6 +52,7 @@ const migasAutomaticas = segmentos.length === 1 && Astro.site ? migas(Astro.site
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     {migasAutomaticas && <DatosEstructurados nodos={[migasAutomaticas]} />}
     <slot name="head" />
+    <Analitica />
   </head>
   <body class="min-h-screen bg-fondo">
     <a href="#contenido" class="saltar">Saltar al contenido</a>

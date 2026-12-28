@@ -5,6 +5,7 @@
 import type { APIRoute } from 'astro';
 import { agregarFila, type FilaPlanilla } from '../../lib/planilla';
 import { enviarAN8n, n8nConfigurado } from '../../lib/n8n';
+import { avisarLeadNuevo, confirmarAlEstudiante, correoConfigurado, type DatosLead } from '../../lib/correo';
 
 /** Clave de origen que entiende el nodo «Normalizar Lead» de n8n. */
 const ORIGEN_N8N = {
@@ -119,6 +120,7 @@ export const POST: APIRoute = async ({ request }) => {
     fila.institucion = texto(recomendadas[0]?.institucion, 200);
   }
 
+  let errorPlanilla: string | null = null;
   try {
     if (n8nConfigurado()) {
       await enviarAN8n({
@@ -139,11 +141,23 @@ export const POST: APIRoute = async ({ request }) => {
     } else {
       await agregarFila(fila);
     }
-    return respuesta(200, 'Registrado');
   } catch (error) {
     console.error('[api/lead]', error);
     // En localhost (npm run dev) se muestra el motivo exacto; en producción, solo un mensaje genérico.
     const detalle = import.meta.env.DEV && error instanceof Error ? ` · ${error.message}` : '';
-    return respuesta(502, `No se pudo guardar en la planilla${detalle}`);
+    errorPlanilla = `No se pudo guardar en la planilla${detalle}`;
   }
+
+  // Correos con Resend: confirmación al estudiante y aviso interno. El lead ya quedó en Supabase (lo guarda el
+  // navegador), así que se envían aunque falle la copia a la planilla; si fallan los correos, no se pierde nada.
+  if (correoConfigurado() && tabla !== 'mensajes_contacto') {
+    const datos: DatosLead = {
+      tipo: tabla === 'resultados_test' ? 'test' : 'solicitud',
+      nombre: fila.nombre ?? '', email: fila.email ?? '', telefono: fila.telefono, carrera: fila.carrera,
+      institucion: fila.institucion, carrerasInteres: fila.carreras_interes, perfil: fila.perfil_riasec, urlOrigen: fila.url_origen,
+    };
+    const resultados = await Promise.allSettled([confirmarAlEstudiante(datos), avisarLeadNuevo(datos)]);
+    resultados.forEach((r) => { if (r.status === 'rejected') console.error('[api/lead] correo', r.reason); });
+  }
+  return errorPlanilla ? respuesta(502, errorPlanilla) : respuesta(200, 'Registrado');
 };

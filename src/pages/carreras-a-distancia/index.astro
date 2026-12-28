@@ -1,0 +1,48 @@
+---
+// "Carreras a distancia en Paraguay": a distancia, virtual o semipresencial.
+import PaginaEstudio from '../../components/PaginaEstudio.astro';
+import { FILAS_DISTANCIA, RUTAS_ESTUDIAR, enumerar, resumenDe, rutaCarrera } from '../../data/estudiar';
+import { RUTAS } from '../../data/carreras';
+
+const r = resumenDe(FILAS_DISTANCIA);
+const carreras = r.nombresCarrera.slice(0, 10);
+const plural = (n: number, uno: string, varios: string) => `${n.toLocaleString('es-PY')} ${n === 1 ? uno : varios}`;
+const preguntas = [
+  {
+    pregunta: '¿Qué carreras se pueden estudiar a distancia en Paraguay?',
+    respuesta: `Hay ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')} en modalidad a distancia, virtual o semipresencial. Algunas de las más ofrecidas son ${enumerar(carreras.slice(0, 6))}.`,
+  },
+  {
+    pregunta: '¿Qué universidades tienen carreras a distancia en Paraguay?',
+    respuesta: `Ofrecen carreras a distancia o semipresenciales ${plural(r.instituciones, 'institución', 'instituciones')}, entre ellas ${enumerar(r.grupos.slice(0, 5).map((g) => g.institucion.nombre))}.`,
+  },
+  {
+    pregunta: '¿Un título a distancia vale lo mismo que uno presencial?',
+    respuesta: 'Si la carrera está habilitada por el CONES y/o la ANEAES, el título es válido en cualquier modalidad. Todas las carreras de esta página figuran en el registro oficial de carreras habilitadas.',
+  },
+  {
+    pregunta: '¿Qué diferencia hay entre a distancia, virtual y semipresencial?',
+    respuesta: 'A distancia y virtual se cursan casi todo en línea; semipresencial combina clases en línea con algunas clases o exámenes en la sede. Preguntale a cada institución cuántas veces hay que ir.',
+  },
+  {
+    pregunta: '¿Cómo pido información sobre una carrera a distancia?',
+    respuesta: 'Completá el formulario de esta página y elegí la institución. Es gratis y te contactamos con información sobre requisitos, costos y becas.',
+  },
+];
+const enlacesCarreras = carreras.map((x) => ({ texto: x, href: rutaCarrera(x) })).filter((e): e is { texto: string; href: string } => !!e.href);
+---
+<PaginaEstudio
+  titulo="Carreras a distancia en Paraguay: virtuales y semipresenciales"
+  descripcion={`${plural(r.carreras, 'carrera', 'carreras')} a distancia, virtuales y semipresenciales habilitadas en Paraguay, en ${plural(r.instituciones, 'institución', 'instituciones')}. Estudiá trabajando. Pedí información gratis.`}
+  etiqueta="Estudiá desde donde estés"
+  h1="Carreras a distancia en Paraguay"
+  bajada="Carreras habilitadas a distancia, virtuales y semipresenciales: ideales si trabajás o vivís lejos de la sede."
+  intro={`Si trabajás o vivís lejos de una sede, en Paraguay tenés ${plural(r.carreras, 'carrera habilitada', 'carreras habilitadas')} que se pueden cursar a distancia, de forma virtual o semipresencial, en ${plural(r.instituciones, 'institución', 'instituciones')}.`}
+  filas={FILAS_DISTANCIA}
+  preguntas={preguntas}
+  mostrarCarreras
+  relacionados={[
+    { titulo: 'Carreras populares a distancia', enlaces: enlacesCarreras },
+    { titulo: '¿No sabés qué elegir?', enlaces: [{ texto: 'Hacé el test vocacional gratis', href: RUTAS.test }, { texto: 'Guía: qué estudiar en Paraguay', href: RUTAS_ESTUDIAR.guia }] },
+  ]}
+/>

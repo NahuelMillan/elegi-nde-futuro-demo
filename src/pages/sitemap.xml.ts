@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { INSTITUCIONES, rutaInstitucion } from '../data/catalogo';
 import { NOTICIAS, RUTAS_CONTENIDO } from '../data/contenido';
+import { AREAS_SEO, CARRERAS_SEO, CIUDADES_SEO, RUTAS_ESTUDIAR } from '../data/estudiar';
 
 const PAGINAS_FIJAS = [
   '/', '/herramientas/test-vocacional/', '/herramientas/buscador/', '/instituciones/', '/admision/', '/becas/',
@@ -11,6 +12,10 @@ const PAGINAS_FIJAS = [
 export const GET: APIRoute = ({ site }) => {
   const rutas = [
     ...PAGINAS_FIJAS,
+    RUTAS_ESTUDIAR.guia, RUTAS_ESTUDIAR.distancia,
+    ...CARRERAS_SEO.map((p) => RUTAS_ESTUDIAR.carrera(p.slug)),
+    ...CIUDADES_SEO.map((p) => RUTAS_ESTUDIAR.ciudad(p.slug)),
+    ...AREAS_SEO.map((p) => RUTAS_ESTUDIAR.area(p.slug)),
     ...INSTITUCIONES.map((i) => rutaInstitucion(i.slug)),
     ...NOTICIAS.map((n) => RUTAS_CONTENIDO.noticia(n.slug)),
   ];
